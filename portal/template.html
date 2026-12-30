@@ -94,7 +94,8 @@ const paths={
 const ic=name=>'<svg class="ico" aria-hidden="true" viewBox="0 0 24 24" fill="'+(name==='github'?'currentColor':'none')+'" stroke="'+(name==='github'?'none':'currentColor')+'" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"><path d="'+(paths[name]||paths.backend)+'"/></svg>';
 const external=(url,title,cls='')=>'<a class="'+cls+'" href="'+esc(url)+'" target="_blank" rel="noopener noreferrer">'+title+'</a>';
 const read=k=>{try{return localStorage.getItem('ngr.eng.'+k)}catch{return null}},save=(k,v)=>{try{localStorage.setItem('ngr.eng.'+k,v)}catch{}};
-let lang=read('language')==='en'?'en':'ru',dark=read('theme')!=='light',group='all',limit=6,showAll=false;
+const requestedLanguage=new URLSearchParams(location.search).get('lang');
+let lang=['en','ru'].includes(requestedLanguage)?requestedLanguage:(read('language')==='en'?'en':'ru'),dark=read('theme')!=='light',group='all',limit=6,showAll=false;
 const t=(ru,en)=>lang==='ru'?ru:en;
 const categories={all:['Все','All'],testing:['Тестирование','Testing'],access:['Доступ','Access'],backend:['Бэкенд','Backend'],data:['Данные','Data'],devops:['DevOps','DevOps'],astra:['Astra Linux','Astra Linux'],other:['Прочее','Other']};
 const catName=k=>t(...(categories[k]||categories.other)),addr=p=>base+'/'+p.name;
@@ -156,7 +157,13 @@ function render(){
  $('links').innerHTML=external('https://www.ngrsoftlab.ru/',t('Сайт компании','Company')+' ↗︎')+external(base+'/.github/blob/main/profile/community/README'+t('.ru','')+'.md',t('Как поучаствовать','Get involved')+' ↗︎')+external('https://hh.ru/employer/5403296',t('Вакансии','Careers')+' ↗︎');
  renderProjects();renderArticles();appearance()
 }
-$('lang').onclick=()=>{lang=lang==='ru'?'en':'ru';save('language',lang);render()};
+$('lang').onclick=()=>{lang=lang==='ru'?'en':'ru';save('language',lang);
+ const url=new URL(location.href);
+ if(url.searchParams.has('lang')){
+  url.searchParams.set('lang',lang);
+  try{history.replaceState(null,'',url.href)}catch{}
+ }
+ render()};
 $('theme').onclick=()=>{dark=!dark;save('theme',dark?'dark':'light');appearance()};
 function toggle(state){$('nav').classList.toggle('open',state);$('menu').setAttribute('aria-expanded',String(state));$('menu').innerHTML=ic(state?'close':'menu')}
 $('menu').onclick=()=>toggle(!$('nav').classList.contains('open'));$('nav').onclick=()=>toggle(false);
