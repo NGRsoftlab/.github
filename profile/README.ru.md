@@ -102,6 +102,29 @@
 | [ngr-nats-client](https://github.com/NGRsoftlab/ngr-nats-client) | [v1.0.0](https://github.com/NGRsoftlab/ngr-nats-client/releases/tag/v1.0.0) | 28.07.2026 |
 | [ngr-sysloger](https://github.com/NGRsoftlab/ngr-sysloger) | [v1.1.3](https://github.com/NGRsoftlab/ngr-sysloger/releases/tag/v1.1.3) | 04.02.2026 |
 
+## Инженерные публикации
+
+- [ClickHouse или OpenSearch для SIEM&#63; Запись событий и корреляция](https://www.ngrsoftlab.ru/tpost/od42b24sy1-mifi-i-legendi-siem-na-clickhouse) — Илья Одинцов
+- [Прокси, киоск или изолированный браузер&#63; Веб-сессии в Infrascope](https://www.ngrsoftlab.ru/tpost/yuttt1vla1-modul-izolirovannih-prilozhenii-bezopasn) — Алексей Дашков
+- [От правила корреляции к сценарию реагирования в Git с Alertix 3.9](https://www.ngrsoftlab.ru/tpost/yvfy5k4g81-siem-vmesto-irp-kak-rabotaet-avtomatizir) — Илья Одинцов
+
+<details>
+<summary>Другие материалы NGR Softlab</summary>
+
+- [Как выдавать секреты приложениям в распределённой инфраструктуре](https://www.ngrsoftlab.ru/tpost/olrfzyad71-masshtabirovanie-pam-effektivnoe-upravle) — Дмитрий Симак
+- [Как компании используют NTA и NDR в 2026 году](https://www.ngrsoftlab.ru/page395263009.html) — Результаты исследования &#183; Полный отчёт по почте
+
+</details>
+
+<details>
+<summary>Дискуссии и обзоры в СМИ</summary>
+
+- [Как оценить ресурсы и масштабировать SIEM. Обсуждение с экспертами NGR Softlab](https://cisoclub.ru/praktika-primenenija-siem/) — CISOCLUB &#183; 2024
+- [Обзор Infrascope 25.1 — сессии, пароли и доступ к базам данных](https://www.anti-malware.ru/reviews/Infrascope-25-1) — Anti-Malware.ru &#183; 2025
+- [Обзор Dataplan 1.10 — поведенческая аналитика и анализ ролей](https://www.anti-malware.ru/reviews/Dataplan-1-10) — Anti-Malware.ru &#183; 2024
+
+</details>
+
 <!-- catalog:end -->
 
 <!-- Здесь можно добавить ссылки на опубликованные инженерные статьи. -->
