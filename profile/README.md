@@ -9,7 +9,7 @@
 </p>
 <!-- stats:end -->
 
-<p align="center"><a href="https://www.ngrsoftlab.ru/">Website</a> · <a href="https://github.com/orgs/NGRsoftlab/repositories">All repositories</a></p>
+<p align="center"><a href="https://www.ngrsoftlab.ru/">Website</a> · <a href="https://ngrsoftlab.github.io/.github/"><strong>NGR Softlab Engineering</strong></a> · <a href="https://github.com/orgs/NGRsoftlab/repositories">All repositories</a></p>
 
 <!-- inline-ru:start (generated from profile/README.ru.md) -->
 <details>
@@ -22,6 +22,8 @@
 В **NGR Softlab** мы создаём продукты для информационной безопасности. Здесь собраны наши инструменты для тестирования систем защиты, интеграции со службами каталогов и автоматизации инфраструктуры.
 
 ## Каталог разработок
+
+**[Найти проект по задаче или языку →](https://ngrsoftlab.github.io/.github/?lang=ru#projects)**
 
 
 
@@ -239,6 +241,8 @@
 We build cybersecurity software at **NGR Softlab**. Here you can find tools we use to test security systems, integrate directory services and automate infrastructure.
 
 ## Project catalog
+
+**[Find a project by task or language →](https://ngrsoftlab.github.io/.github/?lang=en#projects)**
 
 <!-- catalog:start -->
 

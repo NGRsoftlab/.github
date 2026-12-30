@@ -10,6 +10,8 @@
 
 ## Каталог разработок
 
+**[Найти проект по задаче или языку →](https://ngrsoftlab.github.io/.github/?lang=ru#projects)**
+
 <!-- catalog:start -->
 
 | Тестирование | Примеры на Go |
