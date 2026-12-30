@@ -1,198 +1,349 @@
 {
   "Eventra": {
     "group": "testing",
-    "en": "Generate synthetic events and network traffic to test SIEM and NDR pipelines.",
-    "ru": "Генерируйте события и сетевой трафик для проверки SIEM и NDR.",
+    "en": "Test a SIEM or NDR with synthetic events and traffic from a web UI.",
+    "ru": "Проверить SIEM или NDR на тестовых событиях и трафике через веб-интерфейс.",
     "about_hash": "19ff7da71a6bbbca",
-    "language": "Go"
+    "language": "Go",
+    "guide": {
+      "anchor": "быстрый-старт",
+      "en": "Quick start",
+      "ru": "Быстрый старт"
+    }
   },
   "FileStorm": {
     "group": "testing",
-    "en": "Generate files of different sizes and formats to load-test file processing.",
-    "ru": "Создавайте файлы разных размеров и форматов для нагрузочных тестов.",
+    "en": "Load-test file processing with a mix of sizes and formats.",
+    "ru": "Проверить обработку потока файлов разных размеров и форматов.",
     "about_hash": "74d7bde4a1725783",
-    "language": "Go"
+    "language": "Go",
+    "guide": {
+      "anchor": "выбор-нагрузки",
+      "en": "Load profiles",
+      "ru": "Выбор нагрузки"
+    }
   },
   "Allure-Hub": {
     "group": "testing",
     "en": "Keep Allure reports on your own server and compare runs across branches.",
-    "ru": "Храните отчёты Allure на своём сервере и сравнивайте прогоны разных веток.",
+    "ru": "Хранить историю отчётов Allure и сравнивать прогоны разных веток.",
     "about_hash": "9a431946f9698903",
-    "language": "Python"
+    "language": "Python",
+    "guide": {
+      "anchor": "подключение-gitlab-ci",
+      "en": "GitLab CI",
+      "ru": "GitLab CI"
+    }
   },
   "pulsar": {
     "group": "testing",
-    "en": "Send Syslog or NetFlow v5 traffic from the command line. Experimental.",
-    "ru": "Создавайте нагрузку Syslog или NetFlow v5 из командной строки. Экспериментальный проект.",
+    "en": "Generate Syslog or NetFlow v5 traffic from the CLI. Pre-alpha.",
+    "ru": "Генерировать Syslog или NetFlow v5 из командной строки. Стадия pre-alpha.",
     "about_hash": "0bfe60e3287710ef",
-    "language": "Go"
+    "language": "Go",
+    "guide": {
+      "anchor": "usage",
+      "en": "CLI usage",
+      "ru": "Пример запуска"
+    }
   },
   "ldapper": {
     "group": "access",
-    "en": "Use one Go API for Active Directory, OpenLDAP and FreeIPA.",
-    "ru": "Подключайтесь к Active Directory, OpenLDAP и FreeIPA через единый API на Go.",
+    "en": "Query Active Directory, OpenLDAP or FreeIPA through one Go API.",
+    "ru": "Работать с Active Directory, OpenLDAP и FreeIPA через единый API на Go.",
     "about_hash": "4c63132311db88ea",
-    "language": "Go"
+    "language": "Go",
+    "guide": {
+      "anchor": "shipped-adapters",
+      "en": "LDAP adapters",
+      "ru": "Адаптеры LDAP"
+    }
   },
   "mailer": {
     "group": "backend",
-    "en": "Send email concurrently over a pool of SMTP connections.",
-    "ru": "Отправляйте письма параллельно через пул SMTP-соединений.",
+    "en": "Send email concurrently over pooled SMTP connections.",
+    "ru": "Отправлять письма параллельно через пул SMTP-соединений.",
     "about_hash": "096aa140d9dcc757",
-    "language": "Go"
+    "language": "Go",
+    "guide": {
+      "anchor": "attachments",
+      "en": "Attachments",
+      "ru": "Вложения"
+    }
   },
   "rexec": {
     "group": "access",
-    "en": "Run commands locally or over SSH, parse results and transfer files.",
-    "ru": "Выполняйте команды локально и по SSH, разбирайте результаты и передавайте файлы.",
+    "en": "Run commands locally or over SSH and transfer files via SCP or SFTP.",
+    "ru": "Выполнять команды локально и по SSH, передавать файлы по SCP или SFTP.",
     "about_hash": "13a7abf5e1bf4798",
-    "language": "Go"
+    "language": "Go",
+    "guide": {
+      "anchor": "file-transfers",
+      "en": "File transfers",
+      "ru": "Передача файлов"
+    }
   },
   "ngr-nested": {
     "group": "backend",
     "en": "Read and update nested data structures in Go.",
-    "ru": "Читайте и изменяйте данные во вложенных структурах Go.",
+    "ru": "Читать и изменять данные во вложенных структурах Go.",
     "about_hash": "39abcdecf085ca4b",
-    "language": "Go"
+    "language": "Go",
+    "guide": {
+      "anchor": "func-fromjsonstring",
+      "en": "Read JSON",
+      "ru": "Чтение JSON"
+    }
   },
   "ngr-sysloger": {
     "group": "data",
-    "en": "Send events in Syslog and CEF formats.",
-    "ru": "Отправляйте события в форматах Syslog и CEF.",
+    "en": "Send Syslog events from a Go service with optional CEF formatting.",
+    "ru": "Отправлять события Syslog из Go-сервиса с поддержкой формата CEF.",
     "about_hash": "c30f8342fb74c2bd",
-    "language": "Go"
+    "language": "Go",
+    "guide": {
+      "anchor": "example-see-_test-files",
+      "en": "CEF example",
+      "ru": "Пример CEF"
+    }
   },
   "ngr-dbpool": {
     "group": "backend",
-    "en": "Cache database connections for reuse.",
-    "ru": "Повторно используйте подключения к базам данных.",
+    "en": "Reuse sqlx database connections.",
+    "ru": "Повторно использовать подключения к БД через sqlx.",
     "about_hash": "e3b0c44298fc1c14",
-    "language": "Go"
+    "language": "Go",
+    "guide": {
+      "anchor": "example",
+      "en": "Connection cache",
+      "ru": "Пример с sqlx"
+    }
   },
   "ngr-cacher": {
     "group": "backend",
-    "en": "Cache application data in memory.",
-    "ru": "Кешируйте данные приложения в памяти.",
-    "about_hash": "e3b0c44298fc1c14",
-    "language": "Go"
+    "en": "Cache application data in memory with expiration times.",
+    "ru": "Кешировать данные в памяти и задавать срок их хранения.",
+    "about_hash": "e4e7bf1f8f753eda",
+    "language": "Go",
+    "guide": {
+      "anchor": "with-refresh-example",
+      "en": "Refresh entries",
+      "ru": "Обновление кеша"
+    }
   },
   "ngr-logging": {
     "group": "backend",
     "en": "Use a common logging interface across Go services.",
-    "ru": "Ведите журналы в разных Go-сервисах через общий интерфейс.",
+    "ru": "Унифицировать запись логов в Go-сервисах.",
     "about_hash": "fe4ce1316b2ed056",
-    "language": "Go"
+    "language": "Go",
+    "guide": {
+      "anchor": "examples",
+      "en": "Examples",
+      "ru": "Примеры"
+    }
   },
   "ngr-nats-client": {
     "group": "data",
-    "en": "Publish messages and manage streams and consumers in NATS JetStream.",
-    "ru": "Публикуйте сообщения и управляйте потоками и потребителями NATS JetStream.",
+    "en": "Publish messages and manage NATS JetStream streams and consumers.",
+    "ru": "Публиковать сообщения и управлять потоками и потребителями NATS JetStream.",
     "about_hash": "ad92b6fdba8700ad",
-    "language": "Go"
+    "language": "Go",
+    "guide": {
+      "anchor": "consumer-group",
+      "en": "Consumer groups",
+      "ru": "Группы потребителей"
+    }
   },
   "ssh-executor": {
     "group": "access",
-    "en": "Execute commands and transfer files over SSH.",
-    "ru": "Выполняйте команды и передавайте файлы по SSH.",
+    "en": "Use the ssh-executor API for command output and SCP transfers.",
+    "ru": "Получить вывод удалённой команды или отправить файл по SCP через ssh-executor.",
     "about_hash": "048922bbfb6989e0",
-    "language": "Go"
+    "language": "Go",
+    "guide": {
+      "anchor": "examples",
+      "en": "SSH examples",
+      "ru": "Примеры SSH"
+    }
   },
   "ngr-logstash-filter-jetstream": {
     "group": "data",
     "en": "Enrich Logstash events with values from JetStream KV.",
-    "ru": "Обогащайте события Logstash данными из JetStream KV.",
+    "ru": "Обогащать события Logstash данными из JetStream KV.",
     "about_hash": "e3b0c44298fc1c14",
-    "language": "Ruby"
+    "language": "Ruby",
+    "guide": {
+      "anchor": "basic-get-operations",
+      "en": "KV lookup",
+      "ru": "Чтение из KV"
+    }
   },
   "Image-builder": {
     "group": "devops",
-    "en": "Build minimal container images from scratch.",
-    "ru": "Собирайте минимальные контейнерные образы с нуля.",
+    "en": "Build a minimal Astra Linux base image from scratch.",
+    "ru": "Собрать минимальный базовый образ Astra Linux с нуля.",
     "about_hash": "1a4aa42cabf537c8",
-    "language": "Shell"
+    "language": "Shell",
+    "guide": {
+      "anchor": "how-to-work-with",
+      "en": "Build guide",
+      "ru": "Инструкция"
+    }
   },
   "Nexus-publisher-toolkit": {
     "group": "devops",
-    "en": "Manage repositories and artifacts in Sonatype Nexus.",
-    "ru": "Управляйте репозиториями и артефактами в Sonatype Nexus.",
+    "en": "Manage repositories and import artifacts into Sonatype Nexus.",
+    "ru": "Управлять репозиториями и импортировать артефакты в Sonatype Nexus.",
     "about_hash": "a7c7e560b947672c",
-    "language": "Shell"
+    "language": "Shell",
+    "guide": {
+      "anchor": "create-repositories",
+      "en": "Create repositories",
+      "ru": "Создание репозитория"
+    }
   },
   "Astra-golang-image": {
     "group": "astra",
-    "en": "Go base image.",
-    "ru": "Базовый образ Go.",
+    "en": "Use a Go base image.",
+    "ru": "Использовать базовый образ Go.",
     "about_hash": "b4ee90f3845d9558",
-    "language": "Shell"
+    "language": "Shell",
+    "guide": {
+      "anchor": "how-to-use-this-image",
+      "en": "Use the image",
+      "ru": "Использование"
+    },
+    "section": "base"
   },
   "Astra-python-image": {
     "group": "astra",
-    "en": "Python base image.",
-    "ru": "Базовый образ Python.",
+    "en": "Use a Python base image.",
+    "ru": "Использовать базовый образ Python.",
     "about_hash": "fc2ef43fcb9840b0",
-    "language": "Shell"
+    "language": "Shell",
+    "guide": {
+      "anchor": "extra-pip-and-python-args",
+      "en": "Python and pip",
+      "ru": "Python и pip"
+    },
+    "section": "base"
   },
   "Astra-nodejs-image": {
     "group": "astra",
-    "en": "Node.js base image.",
-    "ru": "Базовый образ Node.js.",
+    "en": "Use a Node.js base image.",
+    "ru": "Использовать базовый образ Node.js.",
     "about_hash": "f1357c5131412b6e",
-    "language": "Shell"
+    "language": "Shell",
+    "guide": {
+      "anchor": "how-to-use-this-image",
+      "en": "Use the image",
+      "ru": "Использование"
+    },
+    "section": "base"
   },
   "Astra-axiomjdk-image": {
     "group": "astra",
-    "en": "Java runtime with Axiom JDK.",
-    "ru": "Среда выполнения Java с Axiom JDK.",
+    "en": "Choose a Java environment with Axiom JDK.",
+    "ru": "Выбрать среду Java с Axiom JDK.",
     "about_hash": "6cc2b524e5802068",
-    "language": "Shell"
+    "language": "Shell",
+    "guide": {
+      "anchor": "image-variants",
+      "en": "Image variants",
+      "ru": "Варианты образа"
+    },
+    "section": "base"
   },
   "Astra-NGINX-scratch": {
     "group": "astra",
-    "en": "Minimal NGINX image built from scratch.",
-    "ru": "Минимальный образ NGINX на базе scratch.",
+    "en": "Run NGINX in a minimal image built from scratch.",
+    "ru": "Запустить NGINX в минимальном образе на базе scratch.",
     "about_hash": "091818e9964d62a7",
-    "language": "Shell"
+    "language": "Shell",
+    "guide": {
+      "anchor": "how-to-use-this-image",
+      "en": "Run NGINX",
+      "ru": "Запуск NGINX"
+    },
+    "section": "services"
   },
   "Astra-apache-httpd": {
     "group": "astra",
-    "en": "Apache HTTP Server image.",
-    "ru": "Образ Apache HTTP Server.",
+    "en": "Configure Apache HTTP Server.",
+    "ru": "Настроить Apache HTTP Server.",
     "about_hash": "7d265e8d6575747f",
-    "language": "Shell"
+    "language": "Shell",
+    "guide": {
+      "anchor": "configuration",
+      "en": "Configuration",
+      "ru": "Настройка"
+    },
+    "section": "services"
   },
   "Astra-postgrespro-image": {
     "group": "astra",
-    "en": "Postgres Pro database image.",
-    "ru": "Образ СУБД Postgres Pro.",
+    "en": "Run Postgres Pro in a container.",
+    "ru": "Развернуть Postgres Pro в контейнере.",
     "about_hash": "aae2545aace06854",
-    "language": "Shell"
+    "language": "Shell",
+    "guide": {
+      "anchor": "how-to-run-this",
+      "en": "Start the database",
+      "ru": "Запуск СУБД"
+    },
+    "section": "services"
   },
   "Astra-docker-image": {
     "group": "astra",
-    "en": "Docker CLI and Docker-in-Docker environment.",
-    "ru": "Окружение Docker CLI и Docker-in-Docker.",
+    "en": "Use Docker CLI or Docker-in-Docker in CI.",
+    "ru": "Использовать Docker CLI или Docker-in-Docker в CI.",
     "about_hash": "0e084dd093e2dd6f",
-    "language": "Shell"
+    "language": "Shell",
+    "guide": {
+      "anchor": "how-to-use-in-ci",
+      "en": "CI example",
+      "ru": "Пример для CI"
+    },
+    "section": "services"
   },
   "Astra-golang-build-utils-image": {
     "group": "astra",
-    "en": "Go build environment.",
-    "ru": "Среда сборки проектов на Go.",
+    "en": "Prepare a Go build environment.",
+    "ru": "Подготовить среду сборки для Go.",
     "about_hash": "d31609297669f00d",
-    "language": "Shell"
+    "language": "Shell",
+    "guide": {
+      "anchor": "assembly-requirements",
+      "en": "Requirements",
+      "ru": "Требования"
+    },
+    "section": "build"
   },
   "Astra-python-build-utils-image": {
     "group": "astra",
-    "en": "Python build environment.",
-    "ru": "Среда сборки проектов на Python.",
+    "en": "Prepare a Python build environment.",
+    "ru": "Подготовить среду сборки для Python.",
     "about_hash": "b38a3ff862d3243b",
-    "language": "Makefile"
+    "language": "Makefile",
+    "guide": {
+      "anchor": "assembly-variables",
+      "en": "Build variables",
+      "ru": "Переменные сборки"
+    },
+    "section": "build"
   },
   "Astra-nodejs-build-utils-image": {
     "group": "astra",
-    "en": "Node.js build environment.",
-    "ru": "Среда сборки проектов на Node.js.",
+    "en": "Prepare a Node.js build environment.",
+    "ru": "Подготовить среду сборки для Node.js.",
     "about_hash": "c9d2fc4b4cfafca0",
-    "language": "Makefile"
+    "language": "Makefile",
+    "guide": {
+      "anchor": "assembly-requirements",
+      "en": "Requirements",
+      "ru": "Требования"
+    },
+    "section": "build"
   }
 }

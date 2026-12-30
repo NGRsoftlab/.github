@@ -221,24 +221,67 @@ def task_links(rows, lang):
     return table + [""]
 
 
+# The catalog doubles as a task picker. New repositories need no manual entry.
+TASKS = {
+    "testing": ("Test a security system or compare test runs", "Проверить систему защиты или сравнить прогоны тестов"),
+    "access": ("Connect to LDAP or work over SSH", "Подключиться к LDAP или работать по SSH"),
+    "backend": ("Add email, caching or logging to a service", "Добавить в сервис почту, кеш или логирование"),
+    "data": ("Send or enrich events with Syslog, NATS or Logstash", "Передавать и обогащать события в Syslog, NATS и Logstash"),
+    "devops": ("Build an image or publish artifacts to Nexus", "Собрать образ или загрузить артефакты в Nexus"),
+    "astra": ("Choose an Astra Linux container", "Выбрать контейнер на Astra Linux"),
+}
+ASTRA_SECTIONS = {
+    "base": ("Base images for applications", "Базовые образы для приложений"),
+    "build": ("Build environments", "Среды сборки"),
+    "services": ("Servers, databases and Docker", "Серверы, базы данных и Docker"),
+    "other": ("Other images", "Другие образы"),
+}
+
+
+def guide_link(name, item, lang):
+    guide = item.get("guide")
+    if not guide:
+        return "—"
+    anchor = guide["anchor"]
+    if not re.fullmatch(r"[\w-]+", anchor):
+        raise ValueError(f"Invalid README anchor for {name}")
+    label = plain(guide[("en", "ru")[lang]])
+    if not label:
+        raise ValueError(f"Missing link text for {name}")
+    return f"[{label}]({URL}/{name}#{anchor})"
+
+
 def render(rows, lang):
-    labels = [("Project", "Purpose", "Language"), ("Проект", "Назначение", "Язык")][lang]
+    labels = (("Project", "Task", "In the README"), ("Проект", "Задача", "В README"))[lang]
     count = sum(map(len, rows.values()))
     if lang:
         noun = "проектов" if count % 100 in (11, 12, 13, 14) else {1:"проект", 2:"проекта", 3:"проекта", 4:"проекта"}.get(count % 10, "проектов")
-        lines = [f"**{count} {noun}** · Раскройте раздел, чтобы выбрать инструмент."]
+        title = f"**Что хотите сделать?** · {count} {noun}"
     else:
-        lines = [f"**{count} {'project' if count == 1 else 'projects'}** · Expand a section to explore the tools."]
-    lines = task_links(rows, lang) + lines
+        title = f"**What do you want to do?** · {count} {'project' if count == 1 else 'projects'}"
+    lines = task_links(rows, lang) + [title]
+    known = {name.casefold(): meta for name, meta in PROJECTS.items()}
     for key, entries in rows.items():
         if not entries:
             continue
-        title = GROUPS[key][lang]
-        lines += ["", "<details>", f'<summary><img src="{ASSETS}/icons/{key}.svg" width="20" height="20" alt=""> &nbsp;<strong>{title}</strong> · {len(entries)}</summary>', "",
-                  "| " + " | ".join(labels) + " |", "|---|---|---|"]
+        heading = TASKS.get(key, GROUPS[key])[lang]
+        lines += ["", "<details>", f'<summary><img src="{ASSETS}/icons/{key}.svg" width="20" height="20" alt=""> &nbsp;<strong>{heading}</strong> · {len(entries)}</summary>', ""]
+        sections = {s: [] for s in ASTRA_SECTIONS} if key == "astra" else {"other": []}
         for _, name, language, texts in sorted(entries, key=lambda x:(x[0],x[1].casefold())):
-            lines.append(f"| [{name}]({URL}/{name}) | {texts[lang]} | {language} |")
-        lines += ["", "</details>"]
+            item = known.get(name.casefold(), {})
+            section = item.get("section", "other")
+            project = f"[{name}]({URL}/{name})"
+            if language != "—":
+                project += f" · {language}"
+            link = guide_link(name, item, lang)
+            sections.get(section, sections["other"]).append(f"| {project} | {texts[lang]} | {link} |")
+        for section, table in sections.items():
+            if not table:
+                continue
+            if key == "astra":
+                lines += [f"**{ASTRA_SECTIONS[section][lang]}**", ""]
+            lines += ["| " + " | ".join(labels) + " |", "|---|---|---|", *table, ""]
+        lines += ["</details>"]
     return "\n".join(lines)
 
 
@@ -415,6 +458,89 @@ def insights_block(entries, lang):
     return "\n".join(lines)
 
 
+# The profile links open drafts in this repository only. Do not put these
+# prompts in .github/ISSUE_TEMPLATE, which other repositories can inherit.
+FEEDBACK = (
+    (
+        ("Report a broken link or catalog error", "Profile correction",
+         "Page or project URL\n\nSection and language\n\nWhat is wrong?\n\nSuggested fix or working link"),
+        ("Suggest an article", "Article suggestion",
+         "Title and public URL\n\nAuthor or publisher and language\n\nWhat engineering problem does it address?\n\nRelated NGR Softlab project (if any)"),
+        ("Share how you use a tool", "Use case",
+         "Project and version\n\nWhat task were you working on?\n\nHow did you use the tool?\n\nWhat changed? An anonymized example is enough."),
+    ),
+    (
+        ("Сообщить о битой ссылке или ошибке в каталоге", "Правка профиля",
+         "Ссылка на страницу или проект\n\nРаздел и язык\n\nЧто не так?\n\nКак исправить или куда должна вести ссылка?"),
+        ("Предложить статью", "Статья для профиля",
+         "Название и публичная ссылка\n\nАвтор или издание и язык материала\n\nКакую инженерную задачу разбирает статья?\n\nСвязанный проект NGR Softlab, если есть"),
+        ("Рассказать об использовании инструмента", "Опыт использования",
+         "Проект и версия\n\nКакую задачу вы решали?\n\nКак применили инструмент?\n\nЧто изменилось? Достаточно обезличенного примера."),
+    ),
+)
+FEEDBACK_BEGIN = "<!-- feedback:start -->"
+FEEDBACK_END = "<!-- feedback:end -->"
+
+
+def feedback_block(lang):
+    warning = (
+        "Public issue. Omit secrets, customer data and vulnerability details.",
+        "Заявка будет публичной. Не указывайте секреты, данные заказчиков и детали уязвимостей.",
+    )[lang]
+    lines = [FEEDBACK_BEGIN, (
+        "Each link opens a draft for a public issue in [NGRsoftlab/.github](" + URL + "/.github/issues).",
+        "Каждая ссылка открывает черновик публичной заявки в [NGRsoftlab/.github](" + URL + "/.github/issues).",
+    )[lang], ""]
+    for label, title, prompt in FEEDBACK[lang]:
+        fields = "\n\n".join(f"**{line}**\n" for line in prompt.split("\n\n"))
+        body = f"<!-- {warning} -->\n\n{fields}\n"
+        link = f"{URL}/.github/issues/new?title={quote(title, safe='')}&body={quote(body, safe='')}"
+        lines.append(f"- [{label}]({link})")
+    repos = f"https://github.com/orgs/{ORG}/repositories"
+    lines += ["", (
+        f"**Found a bug?** Open the [project’s repository]({repos}) and check its README and Issues. Include the version, a minimal example, and the expected and actual results.",
+        f"**Нашли баг?** Откройте [репозиторий проекта]({repos}) и проверьте README и Issues. Укажите версию, минимальный пример, ожидаемый и фактический результат.",
+    )[lang], "", (
+        "**Security** · Use the project’s private reporting channel for vulnerabilities. Keep secrets and customer data out of public issues.",
+        "**Безопасность** · Об уязвимостях сообщайте только по закрытому каналу проекта. Не публикуйте секреты и данные заказчиков.",
+    )[lang], FEEDBACK_END]
+    return "\n".join(lines)
+
+
+def update_feedback(text, lang):
+    # Work after the catalog only. The English file also contains the embedded
+    # Russian edition, which is rebuilt separately by embed_language().
+    prefix, end, tail = text.partition(END)
+    if not end:
+        raise ValueError("Missing end of catalog")
+    start, stop = FEEDBACK_BEGIN, FEEDBACK_END
+    if start in tail or stop in tail:
+        if tail.count(start) != 1 or tail.count(stop) != 1 or tail.index(start) >= tail.index(stop):
+            raise ValueError("Check feedback markers")
+        tail = tail.partition(start)[0] + feedback_block(lang) + tail.partition(stop)[2]
+    else:
+        # Migrate the original stock paragraph once. Keep any custom copy.
+        heading = ("## Get involved", "## Как поучаствовать")[lang]
+        note = ("<!-- Add links to published engineering articles here. -->",
+                "<!-- Здесь можно добавить ссылки на опубликованные инженерные статьи. -->")[lang]
+        previous = (
+            "Check the project's README, license and releases before adopting it. To report a bug, include the version, a minimal example and the result you expected. For security issues, follow the project's private reporting instructions and keep sensitive details out of public issues.",
+            "Перед внедрением изучите README, лицензию и релизы проекта. Если нашли ошибку, укажите версию, минимальный пример и ожидаемый результат. Об уязвимостях сообщайте по закрытым каналам, указанным в проекте. Не публикуйте конфиденциальные данные в Issues.",
+        )[lang]
+        if tail.count(heading + "\n") != 1:
+            print("Custom footer left unchanged:", heading)
+            return text
+        tail = tail.replace(note + "\n\n", "", 1)
+        before, _, after = tail.partition(heading + "\n")
+        after = after.lstrip("\n")
+        if after == previous or after.startswith(previous + "\n"):
+            after = after[len(previous):]
+        else:
+            after = "\n\n" + after if after else "\n"
+        tail = before + heading + "\n\n" + feedback_block(lang) + after
+    return prefix + end + tail
+
+
 def update_profiles(rows, releases=(), metrics=None):
     paths = [ROOT / "profile" / name for name in ("README.md", "README.ru.md")]
     old = [p.read_text(encoding="utf-8") for p in paths]
@@ -423,6 +549,7 @@ def update_profiles(rows, releases=(), metrics=None):
         replace(text, render(rows, lang) + release_block(releases, lang) + insights_block(articles, lang))
         for lang, text in enumerate(old)
     ]
+    en, ru = update_feedback(en, 0), update_feedback(ru, 1)
     en, ru = seasonal.apply(en, ru)
     updated = [embed_language(en, ru), ru]
     assets = {}
