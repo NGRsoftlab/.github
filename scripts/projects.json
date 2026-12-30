@@ -1,0 +1,198 @@
+{
+  "Eventra": {
+    "group": "testing",
+    "en": "Generate synthetic events and network traffic to test SIEM and NDR pipelines.",
+    "ru": "Генерируйте события и сетевой трафик для проверки SIEM и NDR.",
+    "about_hash": "19ff7da71a6bbbca",
+    "language": "Go"
+  },
+  "FileStorm": {
+    "group": "testing",
+    "en": "Generate files of different sizes and formats to load-test file processing.",
+    "ru": "Создавайте файлы разных размеров и форматов для нагрузочных тестов.",
+    "about_hash": "74d7bde4a1725783",
+    "language": "Go"
+  },
+  "Allure-Hub": {
+    "group": "testing",
+    "en": "Keep Allure reports on your own server and compare runs across branches.",
+    "ru": "Храните отчёты Allure на своём сервере и сравнивайте прогоны разных веток.",
+    "about_hash": "9a431946f9698903",
+    "language": "Python"
+  },
+  "pulsar": {
+    "group": "testing",
+    "en": "Send Syslog or NetFlow v5 traffic from the command line. Experimental.",
+    "ru": "Создавайте нагрузку Syslog или NetFlow v5 из командной строки. Экспериментальный проект.",
+    "about_hash": "0bfe60e3287710ef",
+    "language": "Go"
+  },
+  "ldapper": {
+    "group": "access",
+    "en": "Use one Go API for Active Directory, OpenLDAP and FreeIPA.",
+    "ru": "Подключайтесь к Active Directory, OpenLDAP и FreeIPA через единый API на Go.",
+    "about_hash": "4c63132311db88ea",
+    "language": "Go"
+  },
+  "mailer": {
+    "group": "backend",
+    "en": "Send email concurrently over a pool of SMTP connections.",
+    "ru": "Отправляйте письма параллельно через пул SMTP-соединений.",
+    "about_hash": "096aa140d9dcc757",
+    "language": "Go"
+  },
+  "rexec": {
+    "group": "access",
+    "en": "Run commands locally or over SSH, parse results and transfer files.",
+    "ru": "Выполняйте команды локально и по SSH, разбирайте результаты и передавайте файлы.",
+    "about_hash": "13a7abf5e1bf4798",
+    "language": "Go"
+  },
+  "ngr-nested": {
+    "group": "backend",
+    "en": "Read and update nested data structures in Go.",
+    "ru": "Читайте и изменяйте данные во вложенных структурах Go.",
+    "about_hash": "39abcdecf085ca4b",
+    "language": "Go"
+  },
+  "ngr-sysloger": {
+    "group": "data",
+    "en": "Send events in Syslog and CEF formats.",
+    "ru": "Отправляйте события в форматах Syslog и CEF.",
+    "about_hash": "c30f8342fb74c2bd",
+    "language": "Go"
+  },
+  "ngr-dbpool": {
+    "group": "backend",
+    "en": "Cache database connections for reuse.",
+    "ru": "Повторно используйте подключения к базам данных.",
+    "about_hash": "e3b0c44298fc1c14",
+    "language": "Go"
+  },
+  "ngr-cacher": {
+    "group": "backend",
+    "en": "Cache application data in memory.",
+    "ru": "Кешируйте данные приложения в памяти.",
+    "about_hash": "e3b0c44298fc1c14",
+    "language": "Go"
+  },
+  "ngr-logging": {
+    "group": "backend",
+    "en": "Use a common logging interface across Go services.",
+    "ru": "Ведите журналы в разных Go-сервисах через общий интерфейс.",
+    "about_hash": "fe4ce1316b2ed056",
+    "language": "Go"
+  },
+  "ngr-nats-client": {
+    "group": "data",
+    "en": "Publish messages and manage streams and consumers in NATS JetStream.",
+    "ru": "Публикуйте сообщения и управляйте потоками и потребителями NATS JetStream.",
+    "about_hash": "ad92b6fdba8700ad",
+    "language": "Go"
+  },
+  "ssh-executor": {
+    "group": "access",
+    "en": "Execute commands and transfer files over SSH.",
+    "ru": "Выполняйте команды и передавайте файлы по SSH.",
+    "about_hash": "048922bbfb6989e0",
+    "language": "Go"
+  },
+  "ngr-logstash-filter-jetstream": {
+    "group": "data",
+    "en": "Enrich Logstash events with values from JetStream KV.",
+    "ru": "Обогащайте события Logstash данными из JetStream KV.",
+    "about_hash": "e3b0c44298fc1c14",
+    "language": "Ruby"
+  },
+  "Image-builder": {
+    "group": "devops",
+    "en": "Build minimal container images from scratch.",
+    "ru": "Собирайте минимальные контейнерные образы с нуля.",
+    "about_hash": "1a4aa42cabf537c8",
+    "language": "Shell"
+  },
+  "Nexus-publisher-toolkit": {
+    "group": "devops",
+    "en": "Manage repositories and artifacts in Sonatype Nexus.",
+    "ru": "Управляйте репозиториями и артефактами в Sonatype Nexus.",
+    "about_hash": "a7c7e560b947672c",
+    "language": "Shell"
+  },
+  "Astra-golang-image": {
+    "group": "astra",
+    "en": "Go base image.",
+    "ru": "Базовый образ Go.",
+    "about_hash": "b4ee90f3845d9558",
+    "language": "Shell"
+  },
+  "Astra-python-image": {
+    "group": "astra",
+    "en": "Python base image.",
+    "ru": "Базовый образ Python.",
+    "about_hash": "fc2ef43fcb9840b0",
+    "language": "Shell"
+  },
+  "Astra-nodejs-image": {
+    "group": "astra",
+    "en": "Node.js base image.",
+    "ru": "Базовый образ Node.js.",
+    "about_hash": "f1357c5131412b6e",
+    "language": "Shell"
+  },
+  "Astra-axiomjdk-image": {
+    "group": "astra",
+    "en": "Java runtime with Axiom JDK.",
+    "ru": "Среда выполнения Java с Axiom JDK.",
+    "about_hash": "6cc2b524e5802068",
+    "language": "Shell"
+  },
+  "Astra-NGINX-scratch": {
+    "group": "astra",
+    "en": "Minimal NGINX image built from scratch.",
+    "ru": "Минимальный образ NGINX на базе scratch.",
+    "about_hash": "091818e9964d62a7",
+    "language": "Shell"
+  },
+  "Astra-apache-httpd": {
+    "group": "astra",
+    "en": "Apache HTTP Server image.",
+    "ru": "Образ Apache HTTP Server.",
+    "about_hash": "7d265e8d6575747f",
+    "language": "Shell"
+  },
+  "Astra-postgrespro-image": {
+    "group": "astra",
+    "en": "Postgres Pro database image.",
+    "ru": "Образ СУБД Postgres Pro.",
+    "about_hash": "aae2545aace06854",
+    "language": "Shell"
+  },
+  "Astra-docker-image": {
+    "group": "astra",
+    "en": "Docker CLI and Docker-in-Docker environment.",
+    "ru": "Окружение Docker CLI и Docker-in-Docker.",
+    "about_hash": "0e084dd093e2dd6f",
+    "language": "Shell"
+  },
+  "Astra-golang-build-utils-image": {
+    "group": "astra",
+    "en": "Go build environment.",
+    "ru": "Среда сборки проектов на Go.",
+    "about_hash": "d31609297669f00d",
+    "language": "Shell"
+  },
+  "Astra-python-build-utils-image": {
+    "group": "astra",
+    "en": "Python build environment.",
+    "ru": "Среда сборки проектов на Python.",
+    "about_hash": "b38a3ff862d3243b",
+    "language": "Makefile"
+  },
+  "Astra-nodejs-build-utils-image": {
+    "group": "astra",
+    "en": "Node.js build environment.",
+    "ru": "Среда сборки проектов на Node.js.",
+    "about_hash": "c9d2fc4b4cfafca0",
+    "language": "Makefile"
+  }
+}
