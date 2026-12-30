@@ -148,6 +148,8 @@ def update(profile, entries):
 
 
 if __name__ == "__main__":
-    entries = latest()
+    from tools.discussions import monitor
+    monitor.report(github)
+    entries = monitor.insights(latest)
     changed = update(ROOT / "profile", entries)
     print(f"{len(entries)} open Engineering Insights topics, {changed} files changed")
