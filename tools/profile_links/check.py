@@ -31,7 +31,9 @@ LINK = re.compile(r"""\]\(<?([^\s)<>]+)>?(?:\s+"[^"]*")?\)|\b(?:src|href)\s*=\s*
 
 def extract(root):
     found = defaultdict(list)
-    for path in FILES:
+    guides = ("profile/community/README.md", "profile/community/README.ru.md")
+    paths = FILES + guides if (root/"profile/community").is_dir() else FILES
+    for path in paths:
         count = 0
         for line, text in enumerate((root/path).read_text(encoding="utf-8").splitlines(),1):
             for m in LINK.finditer(text):
@@ -44,6 +46,9 @@ def extract(root):
 
 
 def allowed(url):
+    # Only the public employer page is linked. Keep other hh.ru paths out of scope.
+    if url in ("https://hh.ru/employer/5403296", "https://hh.ru/employer/5403296/"):
+        return True
     try:
         p = urlsplit(url)
         return (p.scheme == "https" and p.netloc.lower() in HOSTS
@@ -219,7 +224,7 @@ def display(url):
 def report(found,results,page_count):
     counts=Counter(r.state for r in results.values())
     lines=["# Проверка ссылок NGR Softlab", "",
-           f"Проверены `profile/README.md` и `profile/README.ru.md`. Уникальных адресов — {len(results)}, страниц и файлов для загрузки — {page_count}.",
+           f"Проверены обе версии профиля и доступные памятки в `profile/community/`. Уникальных адресов — {len(results)}, страниц и файлов для загрузки — {page_count}.",
            "", "| Проверка | Количество |","|---|---:|",
            f"| Успешно | {counts['ok']} |", f"| Ошибки | {counts['error']} |",
            f"| Нужна ручная проверка | {counts['warn']} |",
