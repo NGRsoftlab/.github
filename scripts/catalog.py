@@ -105,6 +105,42 @@ def collect(repos):
     return rows
 
 
+# The entries are curated, but visibility follows the live catalog.
+# Each fragment points to a specific example in the project's README.
+GUIDES = (
+    (("Eventra", "что-можно-проверить", "Explore SIEM test scenarios", "Выбрать сценарий проверки SIEM"),
+     ("FileStorm", "первая-задача", "Generate six files in a minute", "Создать шесть файлов за минуту"),
+     ("Allure-Hub", "быстрый-старт", "Host Allure reports with Docker", "Развернуть Allure Hub в Docker")),
+    (("ldapper", "quick-start", "Connect to Active Directory", "Подключиться к Active Directory"),
+     ("mailer", "bulk-send", "Send personalized email in bulk", "Отправить персонализированные письма"),
+     ("rexec", "quick-start", "Upload and verify a file via SSH", "Передать и проверить файл по SSH")),
+)
+
+
+def task_links(rows, lang):
+    """Build direct links without empty columns or references to excluded projects."""
+    available = {name.casefold(): name for entries in rows.values() for _, name, _, _ in entries}
+    headers = (("Testing tools", "Go examples"), ("Тестирование", "Примеры на Go"))[lang]
+    columns = []
+    for title, guides in zip(headers, GUIDES):
+        links = []
+        for project, fragment, en, ru in guides:
+            name = available.get(project.casefold())
+            if name:
+                links.append(f"[{(en, ru)[lang]}]({URL}/{name}#{fragment}) · {name}")
+        if links:
+            columns.append((title, links))
+    if not columns:
+        return []
+    if len(columns) == 1:
+        title, links = columns[0]
+        return [f"**{title}**", ""] + [f"- {link}" for link in links] + [""]
+    table = ["| " + " | ".join(title for title, _ in columns) + " |", "|---|---|"]
+    for i in range(max(len(links) for _, links in columns)):
+        table.append("| " + " | ".join(links[i] if i < len(links) else "" for _, links in columns) + " |")
+    return table + [""]
+
+
 def render(rows, lang):
     labels = [("Project", "Purpose", "Language"), ("Проект", "Назначение", "Язык")][lang]
     count = sum(map(len, rows.values()))
@@ -113,6 +149,7 @@ def render(rows, lang):
         lines = [f"**{count} {noun}** · Раскройте раздел, чтобы выбрать инструмент."]
     else:
         lines = [f"**{count} {'project' if count == 1 else 'projects'}** · Expand a section to explore the tools."]
+    lines = task_links(rows, lang) + lines
     for key, entries in rows.items():
         if not entries:
             continue
