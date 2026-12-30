@@ -156,6 +156,14 @@
 
 
 
+<!-- discussions:start -->
+## Обсуждения на GitHub
+
+- [FileStorm: генератор создал шесть файлов. Почему папка пуста&#63;](https://github.com/orgs/NGRsoftlab/discussions/2) · 30.12.2026
+
+[Все обсуждения](https://github.com/orgs/NGRsoftlab/discussions) · [Вопросы и ответы](https://github.com/orgs/NGRsoftlab/discussions/categories/q-a)
+<!-- discussions:end -->
+
 <!-- activity:start -->
 ## Активность разработки
 
@@ -366,6 +374,14 @@ All linked articles and reviews are in Russian.
 </details>
 
 <!-- catalog:end -->
+
+<!-- discussions:start -->
+## GitHub Discussions
+
+- [FileStorm created six files. Why is the folder empty&#63;](https://github.com/orgs/NGRsoftlab/discussions/2) · 30 Dec 2026
+
+[All discussions](https://github.com/orgs/NGRsoftlab/discussions) · [Q&A](https://github.com/orgs/NGRsoftlab/discussions/categories/q-a)
+<!-- discussions:end -->
 
 <!-- activity:start -->
 ## Development activity
