@@ -46,6 +46,15 @@ def extract(root):
 
 
 def allowed(url):
+    # Profile links point to the portal and its localized project catalog.
+    if url in (
+        "https://ngrsoftlab.github.io/.github/",
+        "https://ngrsoftlab.github.io/.github/?lang=ru",
+        "https://ngrsoftlab.github.io/.github/?lang=en",
+        "https://ngrsoftlab.github.io/.github/?lang=ru#projects",
+        "https://ngrsoftlab.github.io/.github/?lang=en#projects",
+    ):
+        return True
     # Only the public employer page is linked. Keep other hh.ru paths out of scope.
     if url in ("https://hh.ru/employer/5403296", "https://hh.ru/employer/5403296/"):
         return True
@@ -132,11 +141,17 @@ def inspect_body(url, data, mime, final):
         text = data.decode("utf-8", "replace")
         if re.search(r'<title[^>]*>\s*(Just a moment|Access denied|Captcha|Checking your browser|Attention Required)',text,re.I):
             return Result("warn", "Сайт запросил дополнительную проверку")
+        if p.hostname == "ngrsoftlab.github.io":
+            parser = Headings()
+            parser.feed(text)
+            if "projects" not in parser.ids:
+                return Result("error", "На портале нет каталога проектов")
+            return Result("ok", "Доступно", parser.ids)
         if p.hostname == "github.com":
             parser = Headings()
             parser.feed(text)
             return Result("ok", "Доступно", parser.ids, parser.readme)
-    elif p.hostname == "github.com":
+    elif p.hostname in ("github.com", "ngrsoftlab.github.io"):
         return Result("warn", "Вместо страницы GitHub получен другой формат")
     return Result("ok", "Доступно")
 
