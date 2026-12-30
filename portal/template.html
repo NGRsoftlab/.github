@@ -1,12 +1,25 @@
 <!doctype html>
-<html lang="ru" data-theme="dark">
+<html lang="%%LANG%%" data-theme="dark">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>NGR Softlab Engineering · Открытые разработки</title>
-<meta name="description" content="Инструменты NGR Softlab для информационной безопасности, тестирования и инфраструктуры. Открытые проекты, релизы и инженерные статьи.">
+<title>%%TITLE%%</title>
+<meta name="description" content="%%DESCRIPTION%%">
+<meta property="og:site_name" content="NGR Softlab">
 <meta property="og:title" content="NGR Softlab Engineering">
-<meta property="og:description" content="Открытые инструменты, инженерные публикации и релизы NGR Softlab.">
+<meta property="og:description" content="%%DESCRIPTION%%">
 <meta property="og:type" content="website">
+<meta property="og:locale" content="%%LOCALE%%">
+<meta property="og:url" content="%%URL%%">
+<meta property="og:image" content="%%IMAGE%%">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="%%ALT%%">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="NGR Softlab Engineering">
+<meta name="twitter:description" content="%%DESCRIPTION%%">
+<meta name="twitter:image" content="%%IMAGE%%">
+<meta name="twitter:image:alt" content="%%ALT%%">
 <meta name="theme-color" content="#0e0d15">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 134 114'%3E%3Cpath fill='%238347FF' d='M0 0H29L50 25H23V89H63V62L87 89V114H0ZM50 0H134V114H108L87 89H111V25H71V51L50 27Z'/%3E%3C/svg%3E">
 <style>
@@ -66,7 +79,7 @@ dialog{background:var(--pane);color:var(--ink);width:min(510px,92vw);border-radi
 </main>
 <footer><div class="wrap row between"><a href="#top" class="brand"><img alt="NGR Softlab" src="data:image/png;base64,%%LOGO%%"></a><div class="row" id="links"></div></div></footer>
 <dialog id="info" aria-labelledby="modalName"><div id="body"></div></dialog>
-<noscript>Для поиска по проектам включите JavaScript или откройте <a href="https://github.com/NGRsoftlab">GitHub NGR Softlab</a>.</noscript>
+<noscript>%%NOSCRIPT%% <a href="https://github.com/NGRsoftlab">GitHub NGR Softlab</a>.</noscript>
 <template id="manrope-license">%%LICENSE%%</template>
 <script>
 const db=%%DATA%%;
@@ -94,7 +107,8 @@ const paths={
 const ic=name=>'<svg class="ico" aria-hidden="true" viewBox="0 0 24 24" fill="'+(name==='github'?'currentColor':'none')+'" stroke="'+(name==='github'?'none':'currentColor')+'" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"><path d="'+(paths[name]||paths.backend)+'"/></svg>';
 const external=(url,title,cls='')=>'<a class="'+cls+'" href="'+esc(url)+'" target="_blank" rel="noopener noreferrer">'+title+'</a>';
 const read=k=>{try{return localStorage.getItem('ngr.eng.'+k)}catch{return null}},save=(k,v)=>{try{localStorage.setItem('ngr.eng.'+k,v)}catch{}};
-const requestedLanguage=new URLSearchParams(location.search).get('lang');
+const requestedLanguage=new URLSearchParams(location.search).get('lang') ||
+ (document.documentElement.lang==='en'?'en':null);
 let lang=['en','ru'].includes(requestedLanguage)?requestedLanguage:(read('language')==='en'?'en':'ru'),dark=read('theme')!=='light',group='all',limit=6,showAll=false;
 const t=(ru,en)=>lang==='ru'?ru:en;
 const categories={all:['Все','All'],testing:['Тестирование','Testing'],access:['Доступ','Access'],backend:['Бэкенд','Backend'],data:['Данные','Data'],devops:['DevOps','DevOps'],astra:['Astra Linux','Astra Linux'],other:['Прочее','Other']};
@@ -159,7 +173,15 @@ function render(){
 }
 $('lang').onclick=()=>{lang=lang==='ru'?'en':'ru';save('language',lang);
  const url=new URL(location.href);
- if(url.searchParams.has('lang')){
+ if(url.protocol==='https:' || url.protocol==='http:'){
+  // Keep the address copyable in the selected language. Retain the section and campaign parameters.
+  const path=url.pathname.replace(/index[.]html$/,'').replace(/[/]en[/]$/,'/');
+  if(path.endsWith('/')){
+   url.pathname=path+(lang==='en'?'en/':'');
+   url.searchParams.delete('lang');
+   try{history.replaceState(null,'',url.href)}catch{}
+  }
+ }else if(url.searchParams.has('lang')){
   url.searchParams.set('lang',lang);
   try{history.replaceState(null,'',url.href)}catch{}
  }

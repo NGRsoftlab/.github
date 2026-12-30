@@ -1,8 +1,10 @@
-"""Generate one portable static index from public profile sources. Python 3.10+."""
+"""Generate localized static pages and social previews from public profile sources. Python 3.10+."""
 import argparse
 import base64
 import html
 import json
+import hashlib
+import struct
 import re
 import sys
 from pathlib import Path
@@ -79,8 +81,51 @@ def package(repos):
                 articles=c.read_insights(), talks=discussions(en,ru))
 
 
-def render(data):
-    page=(HERE/'template.html').read_text(encoding='utf-8')
+BASE_URL = 'https://ngrsoftlab.github.io/.github/'
+LANGUAGES = {
+    'ru': {
+        'LANG': 'ru', 'LOCALE': 'ru_RU', 'URL': BASE_URL,
+        'TITLE': 'NGR Softlab Engineering · Открытые разработки',
+        'DESCRIPTION': 'Открытые инструменты NGR Softlab для ИБ, тестирования и автоматизации инфраструктуры. Поиск по задачам и языкам, релизы и инженерные статьи.',
+        'ALT': 'NGR Softlab Engineering — открытые инструменты для ИБ, тестирования и автоматизации инфраструктуры.',
+        'NOSCRIPT': 'Для поиска по проектам включите JavaScript или откройте',
+    },
+    'en': {
+        'LANG': 'en', 'LOCALE': 'en_US', 'URL': BASE_URL + 'en/',
+        'TITLE': 'NGR Softlab Engineering · Open source projects',
+        'DESCRIPTION': 'Explore open source tools for cybersecurity, testing and infrastructure automation. Find projects by task or language, browse releases and read engineering articles.',
+        'ALT': 'NGR Softlab Engineering — open source tools for cybersecurity, testing and infrastructure automation.',
+        'NOSCRIPT': 'Enable JavaScript to search projects or visit',
+    },
+}
+
+
+def card(lang):
+    """Use a fresh image address when the artwork changes, independent of catalog updates."""
+    png = (HERE / f'share-{lang}.png').read_bytes()
+    if (png[:8] != bytes.fromhex('89504e470d0a1a0a') or png[12:16] != b'IHDR'
+            or struct.unpack('>II', png[16:24]) != (1200, 630)
+            or not png.endswith(bytes.fromhex('49454e44ae426082'))):
+        raise ValueError(f'Invalid 1200 by 630 share card for {lang}')
+    version = hashlib.sha256(png).hexdigest()[:12]
+    return f'share-{lang}-{version}.png', png
+
+
+def publish(data, out):
+    """Build the original homepage plus a shareable English entry point."""
+    for lang in LANGUAGES:
+        target = out if lang == 'ru' else out / lang
+        target.mkdir(exist_ok=True, parents=True)
+        filename, png = card(lang)
+        (out / filename).write_bytes(png)
+        (target / 'index.html').write_text(render(data, lang), encoding='utf-8')
+
+
+def render(data, lang='ru'):
+    page = (HERE/'template.html').read_text(encoding='utf-8')
+    fields = dict(LANGUAGES[lang], IMAGE=BASE_URL + card(lang)[0])
+    for key, value in fields.items():
+        page = page.replace('%%' + key + '%%', html.escape(value, quote=True))
     raw=json.dumps(data,ensure_ascii=False,separators=(',',':'),allow_nan=False)
     safe=raw.replace('<','\\u003c').replace('>','\\u003e').replace('&','\\u0026')
     for key,filename in [('LOGO','logo.png'),('CYR','fonts/manrope-cyrillic-wght-normal.woff2'),('LAT','fonts/manrope-latin-wght-normal.woff2')]:
@@ -98,7 +143,5 @@ if __name__=='__main__':
     opts=args.parse_args()
     repos=json.loads(opts.snapshot.read_text(encoding='utf-8')) if opts.snapshot else c.fetch()
     data=package(repos)
-    page=render(data)
-    opts.out.mkdir(exist_ok=True,parents=True)
-    (opts.out/'index.html').write_text(page,encoding='utf-8')
+    publish(data, opts.out)
     print({k:len(v) if type(v) is list else v for k,v in data.items()})
