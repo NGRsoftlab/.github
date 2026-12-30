@@ -92,6 +92,16 @@
 
 </details>
 
+## Последние релизы
+
+| Проект | Версия | Дата публикации (UTC) |
+|---|---|---|
+| [Eventra](https://github.com/NGRsoftlab/Eventra) | [v1.1.4](https://github.com/NGRsoftlab/Eventra/releases/tag/v1.1.4) | 18.12.2026 |
+| [mailer](https://github.com/NGRsoftlab/mailer) | [v1.0.0](https://github.com/NGRsoftlab/mailer/releases/tag/v1.0.0) | 24.11.2026 |
+| [ldapper](https://github.com/NGRsoftlab/ldapper) | [v1.0.8](https://github.com/NGRsoftlab/ldapper/releases/tag/v1.0.8) | 23.11.2026 |
+| [ngr-nats-client](https://github.com/NGRsoftlab/ngr-nats-client) | [v1.0.0](https://github.com/NGRsoftlab/ngr-nats-client/releases/tag/v1.0.0) | 28.07.2026 |
+| [ngr-sysloger](https://github.com/NGRsoftlab/ngr-sysloger) | [v1.1.3](https://github.com/NGRsoftlab/ngr-sysloger/releases/tag/v1.1.3) | 04.02.2026 |
+
 <!-- catalog:end -->
 
 <!-- Здесь можно добавить ссылки на опубликованные инженерные статьи. -->
