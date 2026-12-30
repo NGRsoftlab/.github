@@ -78,17 +78,23 @@ def fetch():
     return list(pages(f"orgs/{ORG}/repos?type=public&sort=full_name&direction=asc"))
 
 
-def latest_releases(rows):
+def release_summary(rows):
     """Choose one full release per eligible repository by actual publication time."""
     choices = []
+    count = 0
     for name in sorted(entry[1] for group in rows.values() for entry in group):
         newest = None
+        tags = set()
         for item in pages(f"repos/{ORG}/{name}/releases"):
             if item["draft"] or item["prerelease"] or not item["published_at"]:
                 continue
             tag = item["tag_name"]
             if not isinstance(tag, str) or not tag:
                 raise ValueError("Bad release tag in " + name)
+            if tag in tags:
+                continue
+            tags.add(tag)
+            count += 1
             dt = datetime.fromisoformat(item["published_at"].replace("Z", "+00:00"))
             if dt.tzinfo is None:
                 raise ValueError("Missing UTC offset in " + name)
@@ -98,7 +104,11 @@ def latest_releases(rows):
         if newest:
             choices.append(newest)
     # Stable ties use project name. Commit dates and GitHub's Latest badge are irrelevant.
-    return sorted(choices, key=lambda x: x[0], reverse=True)[:RELEASE_LIMIT]
+    return sorted(choices, key=lambda x: x[0], reverse=True)[:RELEASE_LIMIT], count
+
+
+def latest_releases(rows):
+    return release_summary(rows)[0]
 
 
 def release_block(entries, lang):
@@ -288,15 +298,85 @@ def embed_language(english, russian):
             + body + "\n\n</details>\n" + EN_END + "\n")
 
 
-def update_profiles(rows, releases=()):
+BADGE_START = "<!-- stats:start -->"
+BADGE_END = "<!-- stats:end -->"
+# Small local SVGs use only fixed paths, fixed labels and integer values.
+BADGES = {
+    "projects": ("Projects", "M3 5h7l2 3h9v12H3z M3 11h18"),
+    "languages": ("Languages", "M7 6l-5 6 5 6 M17 6l5 6-5 6 M14 4l-4 16"),
+    "stars": ("Stars", "M12 2l3.05 6.27 6.95 1-5 4.9 1.18 6.83L12 17.76 5.82 21 7 14.17l-5-4.9 6.95-1z"),
+    "releases": ("Releases", "M3 3h9l9 9-9 9-9-9Z M9 7.5a1.5 1.5 0 1 1-3 0 1.5 1.5 0 1 1 3 0"),
+}
+
+
+def statistics(repos, rows, release_count):
+    eligible = {entry[1] for group in rows.values() for entry in group}
+    items = [repo for repo in repos if repo["name"] in eligible]
+    if len(items) != len(eligible) or {r["name"] for r in items} != eligible:
+        raise ValueError("Inconsistent repository list")
+    stars = [r["stargazers_count"] for r in items]
+    if any(type(n) is not int or n < 0 for n in stars):
+        raise ValueError("Invalid stargazer count")
+    languages = {r["language"].strip().casefold() for r in items if r.get("language") and r["language"].strip()}
+    return dict(projects=len(eligible), languages=len(languages), stars=sum(stars), releases=release_count)
+
+
+def badge_svg(key, value):
+    if type(value) is not int or value < 0:
+        raise ValueError("Expected a non-negative badge value")
+    label, path = BADGES[key]
+    number = str(value)
+    split = 105
+    width = split + max(40, 16 + 11 * len(number))
+    return f'''<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="36" viewBox="0 0 {width} 36" role="img" aria-label="{label} {number}">
+  <title>{label} {number}</title>
+  <rect width="{width}" height="36" rx="8" fill="#171120"/>
+  <path d="M{split} 0H{width-8}Q{width} 0 {width} 8V28Q{width} 36 {width-8} 36H{split}Z" fill="#6309D0"/>
+  <path d="{path}" transform="translate(9 9) scale(.75)" fill="none" stroke="#C9A6FF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <g font-family="Arial, Helvetica, sans-serif" fill="#FFFFFF">
+    <text x="33" y="22.5" font-size="12" font-weight="600">{label}</text>
+    <text x="{(split+width)/2:g}" y="23.5" font-size="16" font-weight="700" text-anchor="middle">{number}</text>
+  </g>
+</svg>
+'''
+
+
+def add_badges(text, metrics):
+    assets = {}
+    parts = [BADGE_START, '<p align="center">']
+    for key, (label, _) in BADGES.items():
+        svg = badge_svg(key, metrics[key])
+        assets[ROOT / "profile" / "assets" / "stats" / (key + ".svg")] = svg
+        revision = hashlib.sha256(svg.encode()).hexdigest()[:12]
+        parts.append(f'  <img src="{ASSETS}/stats/{key}.svg?v={revision}" height="36" alt="{label} {metrics[key]}">')
+    parts.extend(["</p>", BADGE_END])
+    block = "\n".join(parts)
+    if BADGE_START in text or BADGE_END in text:
+        if (text.count(BADGE_START) != 1 or text.count(BADGE_END) != 1
+                or text.index(BADGE_START) > text.index(BADGE_END)):
+            raise ValueError("Check stats markers before updating the profile")
+        return text.partition(BADGE_START)[0] + block + text.partition(BADGE_END)[2], assets
+    banner = re.search(r'<p\b[^>]*>\s*<img\b[^>]*banner\.png[^>]*>\s*</p>', text, re.I)
+    pos = banner.end() if banner else 0
+    return text[:pos] + ("\n\n" if pos else "") + block + ("" if pos else "\n\n") + text[pos:], assets
+
+
+def update_profiles(rows, releases=(), metrics=None):
     paths = [ROOT / "profile" / name for name in ("README.md", "README.ru.md")]
     old = [p.read_text(encoding="utf-8") for p in paths]
     en, ru = [replace(text, render(rows, lang) + release_block(releases, lang)) for lang, text in enumerate(old)]
     updated = [embed_language(en, ru), ru]
+    assets = {}
+    if metrics is not None:
+        updated[0], assets = add_badges(updated[0], metrics)
     if updated[0].count(START) != 1 or updated[0].count(END) != 1:
         raise ValueError("Ambiguous catalog markers")
     changes = {p: new for p, prev, new in zip(paths, old, updated) if prev != new}
+    for path, content in assets.items():
+        if not path.exists() or path.read_text(encoding="utf-8") != content:
+            changes[path] = content
     for path, content in changes.items():
+        path.parent.mkdir(parents=True, exist_ok=True)
         path.write_text(content, encoding="utf-8")
     print(f"{sum(map(len,rows.values()))} projects, {len(changes)} files changed")
 
@@ -305,11 +385,15 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--sample", action="store_true", help="Render the bundled snapshot without network access")
     args = parser.parse_args()
-    rows = collect(seed() if args.sample else fetch())
+    repos = seed() if args.sample else fetch()
+    rows = collect(repos)
     # Complete all network reads first. A failed page must never publish a partial list.
-    releases = [] if args.sample else latest_releases(rows)
+    releases, count = ([], 0) if args.sample else release_summary(rows)
+    metrics = None if args.sample else statistics(repos, rows, count)
+    if metrics is not None:
+        print("Profile metrics", metrics)
     print(f"{len(releases)} published releases selected")
-    update_profiles(rows, releases)
+    update_profiles(rows, releases, metrics)
 
 
 if __name__ == "__main__":
