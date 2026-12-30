@@ -4,6 +4,11 @@ import argparse
 import hashlib
 import json
 import re
+import os
+import time
+from datetime import datetime, timezone
+from urllib.error import HTTPError, URLError
+from urllib.parse import quote
 from urllib.request import Request, urlopen
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -35,21 +40,81 @@ SKIP = {".github", ".github-private", "ngr-logstash-output-clickhouse",
         "afc-crs-all-you-need-is-a-fuzzing-brain"}
 
 
-def fetch():
-    repos = []
+RELEASE_LIMIT = 5
+
+
+def request_page(url):
+    headers = {"Accept": "application/vnd.github+json", "User-Agent": "NGR-profile-catalog"}
+    token = os.environ.get("CATALOG_GITHUB_TOKEN")
+    if token:
+        headers["Authorization"] = "Bearer " + token
+    for attempt in range(3):
+        try:
+            with urlopen(Request(url, headers=headers), timeout=20) as response:
+                batch = json.load(response)
+            if not isinstance(batch, list):
+                raise ValueError("Unexpected GitHub response")
+            return batch
+        except HTTPError as exc:
+            if exc.code not in (500, 502, 503, 504) or attempt == 2:
+                raise
+        except (URLError, TimeoutError, ConnectionError):
+            if attempt == 2:
+                raise
+        time.sleep(2 ** attempt)
+
+
+def pages(path):
+    sep = "&" if "?" in path else "?"
     for page in range(1, 101):
-        url = (f"https://api.github.com/orgs/{ORG}/repos?type=public&sort=full_name"
-               f"&direction=asc&per_page=100&page={page}")
-        request = Request(url, headers={"Accept": "application/vnd.github+json",
-                                        "User-Agent": "NGR-profile-catalog"})
-        with urlopen(request, timeout=30) as response:
-            batch = json.load(response)
-        if not isinstance(batch, list):
-            raise ValueError("Unexpected GitHub response")
-        repos.extend(batch)
+        batch = request_page(f"https://api.github.com/{path}{sep}per_page=100&page={page}")
+        yield from batch
         if len(batch) < 100:
-            return repos
+            return
     raise ValueError("Unexpected pagination depth")
+
+
+def fetch():
+    return list(pages(f"orgs/{ORG}/repos?type=public&sort=full_name&direction=asc"))
+
+
+def latest_releases(rows):
+    """Choose one full release per eligible repository by actual publication time."""
+    choices = []
+    for name in sorted(entry[1] for group in rows.values() for entry in group):
+        newest = None
+        for item in pages(f"repos/{ORG}/{name}/releases"):
+            if item["draft"] or item["prerelease"] or not item["published_at"]:
+                continue
+            tag = item["tag_name"]
+            if not isinstance(tag, str) or not tag:
+                raise ValueError("Bad release tag in " + name)
+            dt = datetime.fromisoformat(item["published_at"].replace("Z", "+00:00"))
+            if dt.tzinfo is None:
+                raise ValueError("Missing UTC offset in " + name)
+            when = dt.astimezone(timezone.utc)
+            if newest is None or (when, tag) > (newest[0], newest[2]):
+                newest = (when, name, tag)
+        if newest:
+            choices.append(newest)
+    # Stable ties use project name. Commit dates and GitHub's Latest badge are irrelevant.
+    return sorted(choices, key=lambda x: x[0], reverse=True)[:RELEASE_LIMIT]
+
+
+def release_block(entries, lang):
+    if not entries:
+        return ""
+    title = ("Latest releases", "Последние релизы")[lang]
+    header = ("| Project | Release | Published (UTC) |",
+              "| Проект | Версия | Дата публикации (UTC) |")[lang]
+    lines = ["", "", "## " + title, "", header, "|---|---|---|"]
+    for when, name, tag in entries:
+        project = f"{URL}/{name}"
+        link = f"{project}/releases/tag/{quote(tag, safe='')}"
+        label = re.sub(r"[^a-zA-Z0-9.+-]", lambda m: f"&#{ord(m[0])};", tag)
+        day = when.strftime(("%Y-%m-%d", "%d.%m.%Y")[lang])
+        lines.append(f"| [{name}]({project}) | [{label}]({link}) | {day} |")
+    return "\n".join(lines)
 
 
 def signature(text):
@@ -223,10 +288,10 @@ def embed_language(english, russian):
             + body + "\n\n</details>\n" + EN_END + "\n")
 
 
-def update_profiles(rows):
+def update_profiles(rows, releases=()):
     paths = [ROOT / "profile" / name for name in ("README.md", "README.ru.md")]
     old = [p.read_text(encoding="utf-8") for p in paths]
-    en, ru = [replace(text, render(rows, lang)) for lang, text in enumerate(old)]
+    en, ru = [replace(text, render(rows, lang) + release_block(releases, lang)) for lang, text in enumerate(old)]
     updated = [embed_language(en, ru), ru]
     if updated[0].count(START) != 1 or updated[0].count(END) != 1:
         raise ValueError("Ambiguous catalog markers")
@@ -241,7 +306,10 @@ def main():
     parser.add_argument("--sample", action="store_true", help="Render the bundled snapshot without network access")
     args = parser.parse_args()
     rows = collect(seed() if args.sample else fetch())
-    update_profiles(rows)
+    # Complete all network reads first. A failed page must never publish a partial list.
+    releases = [] if args.sample else latest_releases(rows)
+    print(f"{len(releases)} published releases selected")
+    update_profiles(rows, releases)
 
 
 if __name__ == "__main__":
