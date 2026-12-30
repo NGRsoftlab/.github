@@ -1,0 +1,47 @@
+name: Update development activity
+
+on:
+  schedule:
+    - cron: '7 4 * * *'
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/activity.yml'
+      - 'tools/activity/**'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: profile-catalog
+  cancel-in-progress: false
+
+jobs:
+  activity:
+    if: github.repository == 'NGRsoftlab/.github' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: main
+      - name: Run offline tests
+        run: python3 -B -m unittest discover -s tools/activity -v
+      - name: Build development activity charts
+        env:
+          CATALOG_GITHUB_TOKEN: ${{ github.token }}
+        run: python3 -B tools/activity/refresh.py
+      - name: Commit only changed activity files
+        shell: bash
+        run: |
+          set -euo pipefail
+          git add -- profile/README.md profile/README.ru.md profile/assets/activity/activity-{en,ru}-{light,dark}.svg
+          if git diff --cached --quiet; then
+            echo "Activity is up to date"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Update public project activity"
+          git push origin HEAD:main
