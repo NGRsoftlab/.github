@@ -4,7 +4,7 @@
 <p align="center">
   <img src="https://raw.githubusercontent.com/NGRsoftlab/.github/main/profile/assets/stats/projects.svg?v=a4f3fd88e84b" height="36" alt="Projects 28">
   <img src="https://raw.githubusercontent.com/NGRsoftlab/.github/main/profile/assets/stats/languages.svg?v=201da47a7b79" height="36" alt="Languages 5">
-  <img src="https://raw.githubusercontent.com/NGRsoftlab/.github/main/profile/assets/stats/stars.svg?v=bfb2d6658823" height="36" alt="Stars 63">
+  <img src="https://raw.githubusercontent.com/NGRsoftlab/.github/main/profile/assets/stats/stars.svg?v=e73f8480d7ab" height="36" alt="Stars 80">
   <img src="https://raw.githubusercontent.com/NGRsoftlab/.github/main/profile/assets/stats/releases.svg?v=7e6f5d4baf1a" height="36" alt="Releases 59">
 </p>
 <!-- stats:end -->
