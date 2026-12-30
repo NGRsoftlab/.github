@@ -1,6 +1,109 @@
 <p align="center"><img src="https://raw.githubusercontent.com/NGRsoftlab/.github/main/profile/assets/banner.png" width="100%" alt="NGR Softlab Engineering — Security, Testing, Infrastructure"></p>
 
-<p align="center"><strong>English</strong> · <a href="https://github.com/NGRsoftlab/.github/blob/main/profile/README.ru.md">Русский</a>　 |　 <a href="https://www.ngrsoftlab.ru/">Website</a> · <a href="https://github.com/orgs/NGRsoftlab/repositories">All repositories</a></p>
+<p align="center"><a href="https://www.ngrsoftlab.ru/">Website</a> · <a href="https://github.com/orgs/NGRsoftlab/repositories">All repositories</a></p>
+
+<!-- inline-ru:start (generated from profile/README.ru.md) -->
+<details>
+<summary><strong>Русский</strong></summary>
+
+В **NGR Softlab** мы создаём продукты для информационной безопасности. Здесь собраны наши инструменты для тестирования систем защиты, интеграции со службами каталогов и автоматизации инфраструктуры.
+
+## Каталог разработок
+
+
+
+**28 проектов** · Раскройте раздел, чтобы выбрать инструмент.
+
+<details>
+<summary><img src="https://raw.githubusercontent.com/NGRsoftlab/.github/main/profile/assets/icons/testing.svg" width="20" height="20" alt=""> &nbsp;<strong>Тестирование систем защиты и QA</strong> · 4</summary>
+
+| Проект | Назначение | Язык |
+|---|---|---|
+| [Eventra](https://github.com/NGRsoftlab/Eventra) | Генерируйте события и сетевой трафик для проверки SIEM и NDR. | Go |
+| [FileStorm](https://github.com/NGRsoftlab/FileStorm) | Создавайте файлы разных размеров и форматов для нагрузочных тестов. | Go |
+| [Allure-Hub](https://github.com/NGRsoftlab/Allure-Hub) | Храните отчёты Allure на своём сервере и сравнивайте прогоны разных веток. | Python |
+| [pulsar](https://github.com/NGRsoftlab/pulsar) | Создавайте нагрузку Syslog или NetFlow v5 из командной строки. Экспериментальный проект. | Go |
+
+</details>
+
+<details>
+<summary><img src="https://raw.githubusercontent.com/NGRsoftlab/.github/main/profile/assets/icons/access.svg" width="20" height="20" alt=""> &nbsp;<strong>Службы каталогов и удалённый доступ</strong> · 3</summary>
+
+| Проект | Назначение | Язык |
+|---|---|---|
+| [ldapper](https://github.com/NGRsoftlab/ldapper) | Подключайтесь к Active Directory, OpenLDAP и FreeIPA через единый API на Go. | Go |
+| [rexec](https://github.com/NGRsoftlab/rexec) | Выполняйте команды локально и по SSH, разбирайте результаты и передавайте файлы. | Go |
+| [ssh-executor](https://github.com/NGRsoftlab/ssh-executor) | Выполняйте команды и передавайте файлы по SSH. | Go |
+
+</details>
+
+<details>
+<summary><img src="https://raw.githubusercontent.com/NGRsoftlab/.github/main/profile/assets/icons/backend.svg" width="20" height="20" alt=""> &nbsp;<strong>Библиотеки для бэкенда</strong> · 5</summary>
+
+| Проект | Назначение | Язык |
+|---|---|---|
+| [mailer](https://github.com/NGRsoftlab/mailer) | Отправляйте письма параллельно через пул SMTP-соединений. | Go |
+| [ngr-nested](https://github.com/NGRsoftlab/ngr-nested) | Читайте и изменяйте данные во вложенных структурах Go. | Go |
+| [ngr-dbpool](https://github.com/NGRsoftlab/ngr-dbpool) | Повторно используйте подключения к базам данных. | Go |
+| [ngr-cacher](https://github.com/NGRsoftlab/ngr-cacher) | Lib with little in-memory cacher | Go |
+| [ngr-logging](https://github.com/NGRsoftlab/ngr-logging) | Ведите журналы в разных Go-сервисах через общий интерфейс. | Go |
+
+</details>
+
+<details>
+<summary><img src="https://raw.githubusercontent.com/NGRsoftlab/.github/main/profile/assets/icons/data.svg" width="20" height="20" alt=""> &nbsp;<strong>События и обработка данных</strong> · 3</summary>
+
+| Проект | Назначение | Язык |
+|---|---|---|
+| [ngr-sysloger](https://github.com/NGRsoftlab/ngr-sysloger) | Отправляйте события в форматах Syslog и CEF. | Go |
+| [ngr-nats-client](https://github.com/NGRsoftlab/ngr-nats-client) | Публикуйте сообщения и управляйте потоками и потребителями NATS JetStream. | Go |
+| [ngr-logstash-filter-jetstream](https://github.com/NGRsoftlab/ngr-logstash-filter-jetstream) | Обогащайте события Logstash данными из JetStream KV. | Ruby |
+
+</details>
+
+<details>
+<summary><img src="https://raw.githubusercontent.com/NGRsoftlab/.github/main/profile/assets/icons/devops.svg" width="20" height="20" alt=""> &nbsp;<strong>Сборка и развёртывание</strong> · 2</summary>
+
+| Проект | Назначение | Язык |
+|---|---|---|
+| [Image-builder](https://github.com/NGRsoftlab/Image-builder) | Собирайте минимальные контейнерные образы с нуля. | Shell |
+| [Nexus-publisher-toolkit](https://github.com/NGRsoftlab/Nexus-publisher-toolkit) | Управляйте репозиториями и артефактами в Sonatype Nexus. | Shell |
+
+</details>
+
+<details>
+<summary><img src="https://raw.githubusercontent.com/NGRsoftlab/.github/main/profile/assets/icons/astra.svg" width="20" height="20" alt=""> &nbsp;<strong>Контейнеры на Astra Linux</strong> · 11</summary>
+
+| Проект | Назначение | Язык |
+|---|---|---|
+| [Astra-golang-image](https://github.com/NGRsoftlab/Astra-golang-image) | Базовый образ Go. | Shell |
+| [Astra-python-image](https://github.com/NGRsoftlab/Astra-python-image) | Базовый образ Python. | Shell |
+| [Astra-nodejs-image](https://github.com/NGRsoftlab/Astra-nodejs-image) | Базовый образ Node.js. | Shell |
+| [Astra-axiomjdk-image](https://github.com/NGRsoftlab/Astra-axiomjdk-image) | Среда выполнения Java с Axiom JDK. | Shell |
+| [Astra-NGINX-scratch](https://github.com/NGRsoftlab/Astra-NGINX-scratch) | Минимальный образ NGINX на базе scratch. | Shell |
+| [Astra-apache-httpd](https://github.com/NGRsoftlab/Astra-apache-httpd) | Образ Apache HTTP Server. | Shell |
+| [Astra-postgrespro-image](https://github.com/NGRsoftlab/Astra-postgrespro-image) | Образ СУБД Postgres Pro. | Shell |
+| [Astra-docker-image](https://github.com/NGRsoftlab/Astra-docker-image) | Окружение Docker CLI и Docker-in-Docker. | Shell |
+| [Astra-golang-build-utils-image](https://github.com/NGRsoftlab/Astra-golang-build-utils-image) | Среда сборки проектов на Go. | Shell |
+| [Astra-python-build-utils-image](https://github.com/NGRsoftlab/Astra-python-build-utils-image) | Среда сборки проектов на Python. | Makefile |
+| [Astra-nodejs-build-utils-image](https://github.com/NGRsoftlab/Astra-nodejs-build-utils-image) | Среда сборки проектов на Node.js. | Makefile |
+
+</details>
+
+
+
+<!-- Здесь можно добавить ссылки на опубликованные инженерные статьи. -->
+
+## Как поучаствовать
+
+Перед внедрением изучите README, лицензию и релизы проекта. Если нашли ошибку, укажите версию, минимальный пример и ожидаемый результат. Об уязвимостях сообщайте по закрытым каналам, указанным в проекте. Не публикуйте конфиденциальные данные в Issues.
+
+</details>
+<!-- inline-ru:end -->
+
+<!-- inline-en:start -->
+<details open>
+<summary><strong>English</strong></summary>
 
 We build cybersecurity software at **NGR Softlab**. Here you can find tools we use to test security systems, integrate directory services and automate infrastructure.
 
@@ -93,3 +196,6 @@ We build cybersecurity software at **NGR Softlab**. Here you can find tools we u
 ## Get involved
 
 Check the project's README, license and releases before adopting it. To report a bug, include the version, a minimal example and the result you expected. For security issues, follow the project's private reporting instructions and keep sensitive details out of public issues.
+
+</details>
+<!-- inline-en:end -->
