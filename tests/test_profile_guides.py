@@ -39,5 +39,9 @@ class ProfileGuides(unittest.TestCase):
                   for file in ("README.md", "README.ru.md")]
         ru = c.replace(ru, c.render(rows, 1))
         en = c.embed_language(c.replace(en, c.render(rows, 0)), ru)
-        self.assertEqual(en.count("/Eventra#что-можно-проверить)"), 2)
+        # Check each localized task link once. Careers can cite the same section.
+        for group in c.GUIDES:
+            for name, anchor, label_en, label_ru in group:
+                for label in (label_en, label_ru):
+                    self.assertEqual(en.count(f"[{label}]({c.URL}/{name}#{anchor})"), 1)
         self.assertEqual(en, c.embed_language(c.replace(en, c.render(rows, 0)), ru))
