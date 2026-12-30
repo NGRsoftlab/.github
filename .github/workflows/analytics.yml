@@ -1,0 +1,62 @@
+name: GitHub Analytics
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '17 5 * * 1'
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/analytics.yml'
+      - 'tools/analytics/**'
+
+permissions:
+  contents: read
+  actions: read
+
+concurrency:
+  group: ngr-analytics
+  cancel-in-progress: false
+
+jobs:
+  report:
+    if: github.repository == 'NGRsoftlab/.github' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: main
+          persist-credentials: false
+      - name: Test analytics without network
+        run: python3 -B -m unittest discover -s tools/analytics -v
+      - name: Restore history from the latest successful run
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          prior=$(gh api "repos/$GH_REPO/actions/workflows/analytics.yml/runs?branch=main&status=success&per_page=1" --jq '.workflow_runs[0].id // empty')
+          if [[ -z "$prior" ]]; then
+            echo "First run. Using the two initial public snapshots."
+            exit 0
+          fi
+          [[ "$prior" =~ ^[0-9]+$ ]]
+          saved=$(gh api "repos/$GH_REPO/actions/runs/$prior/artifacts" --jq '.artifacts[] | select(.name == "ngr-analytics" and .expired == false) | .id')
+          if [[ -z "$saved" ]]; then
+            echo "::warning::Previous report expired or was deleted. Starting from the initial public snapshots."
+            exit 0
+          fi
+          gh run download "$prior" --name ngr-analytics --dir previous
+          test -s previous/history.json
+      - name: Build dashboard and summary
+        env:
+          CATALOG_GITHUB_TOKEN: ${{ github.token }}
+        run: python3 -B tools/analytics/report.py
+      - uses: actions/upload-artifact@v7
+        with:
+          name: ngr-analytics
+          path: report/
+          if-no-files-found: error
+          retention-days: 60
