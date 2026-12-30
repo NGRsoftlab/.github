@@ -1,0 +1,67 @@
+name: Deploy NGR Engineering
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'portal/**'
+      - '.github/workflows/pages.yml'
+      - 'scripts/catalog.py'
+      - 'scripts/projects.json'
+      - 'scripts/insights.json'
+      - 'profile/README*.md'
+      - 'profile/assets/stats/releases.svg'
+  workflow_run:
+    workflows: ['Update project catalog', 'Update profile discussions']
+    types: [completed]
+    branches: [main]
+  schedule:
+    - cron: '25 5 * * *'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pages-ngr-engineering
+  cancel-in-progress: false
+
+jobs:
+  build:
+    if: >-
+      github.repository == 'NGRsoftlab/.github' &&
+      github.ref == 'refs/heads/main' &&
+      (github.event_name != 'workflow_run' ||
+      (github.event.workflow_run.conclusion == 'success' &&
+      github.event.workflow_run.head_repository.full_name == github.repository))
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: main
+          persist-credentials: false
+      - name: Test portal
+        run: python3 -B -m unittest discover -s portal -v
+      - name: Build static site
+        env:
+          CATALOG_GITHUB_TOKEN: ${{ github.token }}
+        run: python3 -B portal/build.py
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: _site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
