@@ -332,6 +332,7 @@ def badge_svg(key, value):
   <title>{label} {number}</title>
   <rect width="{width}" height="36" rx="8" fill="#171120"/>
   <path d="M{split} 0H{width-8}Q{width} 0 {width} 8V28Q{width} 36 {width-8} 36H{split}Z" fill="#6309D0"/>
+  <rect x="0.5" y="0.5" width="{width-1}" height="35" rx="7.5" fill="none" stroke="#927ABB"/>
   <path d="{path}" transform="translate(9 9) scale(.75)" fill="none" stroke="#C9A6FF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
   <g font-family="Arial, Helvetica, sans-serif" fill="#FFFFFF">
     <text x="33" y="22.5" font-size="12" font-weight="600">{label}</text>
@@ -361,10 +362,62 @@ def add_badges(text, metrics):
     return text[:pos] + ("\n\n" if pos else "") + block + ("" if pos else "\n\n") + text[pos:], assets
 
 
+def read_insights():
+    """Only links explicitly selected by the editorial team enter the profile."""
+    path = Path(__file__).with_name("insights.json")
+    if not path.exists():
+        return []
+    entries = json.loads(path.read_text(encoding="utf-8"))
+    if not isinstance(entries, list):
+        raise ValueError("Expected a list in scripts/insights.json")
+    seen = set()
+    for entry in entries:
+        url = entry["url"]
+        if not re.fullmatch(r"https://[A-Za-z0-9.-]+/[a-zA-Z0-9/_.%?&=+#~-]*", url):
+            raise ValueError("Invalid publication URL")
+        if url in seen or entry["group"] not in ("team", "media"):
+            raise ValueError("Duplicate link or invalid publication group")
+        seen.add(url)
+        for key in ("en", "ru", "source_en", "source_ru"):
+            if not isinstance(entry[key], str) or not entry[key].strip():
+                raise ValueError("Missing publication field " + key)
+    return entries
+
+
+def insights_block(entries, lang):
+    if not entries:
+        return ""
+    code = ("en", "ru")[lang]
+    heading = ("Engineering Insights", "Инженерные публикации")[lang]
+    lines = ["", "", "## " + heading, ""]
+    if not lang:
+        lines.extend(["All linked articles and reviews are in Russian.", ""])
+
+    def link(item):
+        title = plain(item[code])
+        source = plain(item["source_" + code])
+        return f"- [{title}]({item['url']}) — {source}"
+
+    team = [link(i) for i in entries if i["group"] == "team"]
+    media = [link(i) for i in entries if i["group"] == "media"]
+    lines.extend(team[:3])
+    for rest, titles in (
+        (team[3:], ("More from NGR Softlab", "Другие материалы NGR Softlab")),
+        (media, ("Expert discussions and product reviews", "Дискуссии и обзоры в СМИ")),
+    ):
+        if rest:
+            lines += ["", "<details>", f"<summary>{titles[lang]}</summary>", "", *rest, "", "</details>"]
+    return "\n".join(lines)
+
+
 def update_profiles(rows, releases=(), metrics=None):
     paths = [ROOT / "profile" / name for name in ("README.md", "README.ru.md")]
     old = [p.read_text(encoding="utf-8") for p in paths]
-    en, ru = [replace(text, render(rows, lang) + release_block(releases, lang)) for lang, text in enumerate(old)]
+    articles = read_insights()
+    en, ru = [
+        replace(text, render(rows, lang) + release_block(releases, lang) + insights_block(articles, lang))
+        for lang, text in enumerate(old)
+    ]
     updated = [embed_language(en, ru), ru]
     assets = {}
     if metrics is not None:
