@@ -1,0 +1,13 @@
+{
+  "enabled": true,
+  "timezone": "Europe/Moscow",
+  "seasons": [
+    {
+      "start": "12-15",
+      "end": "01-15",
+      "banner": "tree",
+      "en": "✨ Happy New Year! May your builds be green, your systems resilient, and your holidays incident-free.",
+      "ru": "✨ С Новым годом! Пусть сборки будут зелёными, системы — отказоустойчивыми, а праздники — без инцидентов."
+    }
+  ]
+}

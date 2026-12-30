@@ -11,6 +11,11 @@ from urllib.error import HTTPError, URLError
 from urllib.parse import quote
 from urllib.request import Request, urlopen
 
+if __package__:
+    from . import seasonal
+else:
+    import seasonal
+
 ROOT = Path(__file__).resolve().parents[1]
 ORG = "NGRsoftlab"
 URL = f"https://github.com/{ORG}"
@@ -418,6 +423,7 @@ def update_profiles(rows, releases=(), metrics=None):
         replace(text, render(rows, lang) + release_block(releases, lang) + insights_block(articles, lang))
         for lang, text in enumerate(old)
     ]
+    en, ru = seasonal.apply(en, ru)
     updated = [embed_language(en, ru), ru]
     assets = {}
     if metrics is not None:
