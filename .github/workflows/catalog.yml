@@ -30,7 +30,9 @@ jobs:
           ref: main
       - name: Run offline tests
         run: python3 -B -m unittest discover -s tests -v
-      - name: Refresh catalog from public metadata
+      - name: Refresh catalog and releases from public metadata
+        env:
+          CATALOG_GITHUB_TOKEN: ${{ github.token }}
         run: python3 -B scripts/catalog.py
       - name: Publish only changed profile files
         shell: bash
