@@ -1,0 +1,370 @@
+[
+  {
+    "at": "2026-12-30T16:31:27+00:00",
+    "repos": {
+      "Allure-Hub": {
+        "stars": 9,
+        "forks": 0,
+        "language": "Python"
+      },
+      "Astra-apache-httpd": {
+        "stars": 1,
+        "forks": 1,
+        "language": "Shell"
+      },
+      "Astra-axiomjdk-image": {
+        "stars": 0,
+        "forks": 1,
+        "language": "Shell"
+      },
+      "Astra-docker-image": {
+        "stars": 4,
+        "forks": 1,
+        "language": "Shell"
+      },
+      "Astra-golang-build-utils-image": {
+        "stars": 0,
+        "forks": 1,
+        "language": "Shell"
+      },
+      "Astra-golang-image": {
+        "stars": 1,
+        "forks": 1,
+        "language": "Shell"
+      },
+      "Astra-NGINX-scratch": {
+        "stars": 0,
+        "forks": 1,
+        "language": "Shell"
+      },
+      "Astra-nodejs-build-utils-image": {
+        "stars": 0,
+        "forks": 1,
+        "language": "Makefile"
+      },
+      "Astra-nodejs-image": {
+        "stars": 1,
+        "forks": 1,
+        "language": "Shell"
+      },
+      "Astra-postgrespro-image": {
+        "stars": 2,
+        "forks": 1,
+        "language": "Shell"
+      },
+      "Astra-python-build-utils-image": {
+        "stars": 1,
+        "forks": 1,
+        "language": "Makefile"
+      },
+      "Astra-python-image": {
+        "stars": 0,
+        "forks": 1,
+        "language": "Shell"
+      },
+      "Eventra": {
+        "stars": 12,
+        "forks": 0,
+        "language": "Go"
+      },
+      "FileStorm": {
+        "stars": 11,
+        "forks": 0,
+        "language": "Go"
+      },
+      "Image-builder": {
+        "stars": 2,
+        "forks": 1,
+        "language": "Shell"
+      },
+      "ldapper": {
+        "stars": 2,
+        "forks": 0,
+        "language": "Go"
+      },
+      "mailer": {
+        "stars": 1,
+        "forks": 0,
+        "language": "Go"
+      },
+      "Nexus-publisher-toolkit": {
+        "stars": 0,
+        "forks": 1,
+        "language": "Shell"
+      },
+      "ngr-cacher": {
+        "stars": 0,
+        "forks": 0,
+        "language": "Go"
+      },
+      "ngr-dbpool": {
+        "stars": 0,
+        "forks": 1,
+        "language": "Go"
+      },
+      "ngr-logging": {
+        "stars": 0,
+        "forks": 1,
+        "language": "Go"
+      },
+      "ngr-logstash-filter-jetstream": {
+        "stars": 2,
+        "forks": 2,
+        "language": "Ruby"
+      },
+      "ngr-nats-client": {
+        "stars": 0,
+        "forks": 0,
+        "language": "Go"
+      },
+      "ngr-nested": {
+        "stars": 4,
+        "forks": 1,
+        "language": "Go"
+      },
+      "ngr-sysloger": {
+        "stars": 0,
+        "forks": 1,
+        "language": "Go"
+      },
+      "pulsar": {
+        "stars": 7,
+        "forks": 0,
+        "language": "Go"
+      },
+      "rexec": {
+        "stars": 3,
+        "forks": 1,
+        "language": "Go"
+      },
+      "ssh-executor": {
+        "stars": 0,
+        "forks": 2,
+        "language": "Go"
+      }
+    }
+  },
+  {
+    "at": "2026-12-30T20:24:52+00:00",
+    "repos": {
+      "Allure-Hub": {
+        "stars": 9,
+        "forks": 0,
+        "language": "Python"
+      },
+      "Astra-apache-httpd": {
+        "stars": 2,
+        "forks": 1,
+        "language": "Shell"
+      },
+      "Astra-axiomjdk-image": {
+        "stars": 1,
+        "forks": 1,
+        "language": "Shell"
+      },
+      "Astra-docker-image": {
+        "stars": 4,
+        "forks": 1,
+        "language": "Shell"
+      },
+      "Astra-golang-build-utils-image": {
+        "stars": 1,
+        "forks": 1,
+        "language": "Shell"
+      },
+      "Astra-golang-image": {
+        "stars": 2,
+        "forks": 1,
+        "language": "Shell"
+      },
+      "Astra-NGINX-scratch": {
+        "stars": 1,
+        "forks": 1,
+        "language": "Shell"
+      },
+      "Astra-nodejs-build-utils-image": {
+        "stars": 1,
+        "forks": 1,
+        "language": "Makefile"
+      },
+      "Astra-nodejs-image": {
+        "stars": 2,
+        "forks": 1,
+        "language": "Shell"
+      },
+      "Astra-postgrespro-image": {
+        "stars": 3,
+        "forks": 1,
+        "language": "Shell"
+      },
+      "Astra-python-build-utils-image": {
+        "stars": 2,
+        "forks": 1,
+        "language": "Makefile"
+      },
+      "Astra-python-image": {
+        "stars": 1,
+        "forks": 1,
+        "language": "Shell"
+      },
+      "Eventra": {
+        "stars": 13,
+        "forks": 0,
+        "language": "Go"
+      },
+      "FileStorm": {
+        "stars": 12,
+        "forks": 0,
+        "language": "Go"
+      },
+      "Image-builder": {
+        "stars": 3,
+        "forks": 1,
+        "language": "Shell"
+      },
+      "ldapper": {
+        "stars": 2,
+        "forks": 0,
+        "language": "Go"
+      },
+      "mailer": {
+        "stars": 1,
+        "forks": 0,
+        "language": "Go"
+      },
+      "Nexus-publisher-toolkit": {
+        "stars": 1,
+        "forks": 1,
+        "language": "Shell"
+      },
+      "ngr-cacher": {
+        "stars": 0,
+        "forks": 0,
+        "language": "Go"
+      },
+      "ngr-dbpool": {
+        "stars": 0,
+        "forks": 1,
+        "language": "Go"
+      },
+      "ngr-logging": {
+        "stars": 0,
+        "forks": 1,
+        "language": "Go"
+      },
+      "ngr-logstash-filter-jetstream": {
+        "stars": 3,
+        "forks": 2,
+        "language": "Ruby"
+      },
+      "ngr-nats-client": {
+        "stars": 1,
+        "forks": 0,
+        "language": "Go"
+      },
+      "ngr-nested": {
+        "stars": 4,
+        "forks": 1,
+        "language": "Go"
+      },
+      "ngr-sysloger": {
+        "stars": 0,
+        "forks": 1,
+        "language": "Go"
+      },
+      "pulsar": {
+        "stars": 8,
+        "forks": 0,
+        "language": "Go"
+      },
+      "rexec": {
+        "stars": 3,
+        "forks": 1,
+        "language": "Go"
+      },
+      "ssh-executor": {
+        "stars": 0,
+        "forks": 2,
+        "language": "Go"
+      }
+    },
+    "releases": 59,
+    "months": [
+      [
+        "янв 2026",
+        7,
+        14
+      ],
+      [
+        "фев 2026",
+        9,
+        10
+      ],
+      [
+        "мар 2026",
+        2,
+        8
+      ],
+      [
+        "апр 2026",
+        2,
+        5
+      ],
+      [
+        "май 2026",
+        4,
+        6
+      ],
+      [
+        "июн 2026",
+        2,
+        2
+      ],
+      [
+        "июл 2026",
+        3,
+        8
+      ],
+      [
+        "авг 2026",
+        4,
+        9
+      ],
+      [
+        "сен 2026",
+        3,
+        8
+      ],
+      [
+        "окт 2026",
+        2,
+        12
+      ],
+      [
+        "ноя 2026",
+        3,
+        112
+      ],
+      [
+        "дек 2026",
+        3,
+        19
+      ]
+    ],
+    "topics": {
+      "2": {
+        "group": "engineering-insights",
+        "date": "2026-12-30",
+        "comments": 0,
+        "votes": 1
+      },
+      "1": {
+        "group": "announcements",
+        "date": "2026-12-30",
+        "comments": 0,
+        "votes": 1
+      }
+    },
+    "pending": 0
+  }
+]

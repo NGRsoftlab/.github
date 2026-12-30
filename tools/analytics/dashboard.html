@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NGR Softlab · GitHub Analytics</title>
+<style>
+*{box-sizing:border-box}body{--paper:#f6f5fa;--card:white;--ink:#19152a;--sub:#625c73;--line:#e4e0ed;--accent:#6309d0;--soft:#efe6ff;--bar:#8752db;margin:0;background:var(--paper);color:var(--ink);font:15px/1.45 Arial,sans-serif;font-variant-numeric:tabular-nums}
+body.dark{--paper:#100e18;--card:#1c1929;--ink:#f7f5ff;--sub:#c0b9d1;--line:#383347;--accent:#ccacff;--bar:#af83fc;--soft:#39265b;color-scheme:dark}
+main{width:min(1140px,94%);margin:0 auto 55px}
+header,.row,.toolbar,.stats,.pair,nav,.kpis,.barrow{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+header,.row,.toolbar{justify-content:space-between}
+header{padding:21px 0;border-bottom:1px solid var(--line)}
+.brand{font-weight:bold;font-size:19px;letter-spacing:-.6px}.brand b{color:var(--accent);font-weight:900}header span{font-size:13px;font-weight:400;letter-spacing:0;border-left:1px solid var(--line);margin-left:10px;padding-left:14px;color:var(--sub)}
+button,select,input{font:inherit;font-size:14px;background:var(--card);color:var(--ink);border:1px solid var(--line);padding:9px 13px;border-radius:9px;max-width:100%}button,select{cursor:pointer}button:hover,select:hover{border-color:var(--accent)}a{color:var(--accent);text-decoration:none;font-weight:600}a:hover{text-decoration:underline}
+h1,h2,p{margin:0}h1{font-size:clamp(28px,4vw,39px);line-height:1.15;letter-spacing:-1.6px}h2{font-size:19px;letter-spacing:-.5px}
+small,.muted,label,footer{font-size:13px;color:var(--sub)}label{display:flex;flex-direction:column;gap:5px}.toolbar{margin:26px 0 23px}.toolbar p{margin-top:7px}.stats{display:grid;grid-template-columns:repeat(4,1fr);margin:0 0 16px}
+.box,article{background:var(--card);border-radius:16px;border:1px solid var(--line);padding:21px 23px;min-width:0}
+article b{display:block;font-size:36px;font-weight:700;letter-spacing:-1.2px;margin:6px 0}
+article:first-child{background:#5808bb;color:white;border-color:#5808bb}article:first-child small{color:#f3eaff}
+article small{display:block;font-size:13px}
+.pair{display:grid;grid-template-columns:1.15fr 1fr;align-items:stretch;margin-bottom:16px}
+.barrow{display:grid;grid-template-columns:minmax(0,1.3fr) 1fr 30px;margin:16px 0 0;gap:12px}
+.barrow a{font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--ink)}.barrow b{text-align:right}
+.track{height:9px;background:var(--soft);border-radius:8px}.track i{display:block;height:100%;border-radius:8px;background:var(--bar)}
+.note{margin-top:14px;color:var(--sub);font-size:14px}.kpis{display:grid;grid-template-columns:1fr 1fr;gap:8px 22px;margin-top:12px}
+.kpis div{padding:8px 0;border-top:1px solid var(--line)}.kpis b{display:block;font-size:25px}.kpis small{display:block}
+nav{margin:24px 0 14px;gap:6px}nav button{background:transparent;font-size:15px;border-color:transparent;font-weight:600;color:var(--sub)}
+nav .on,.pill{background:var(--soft);color:var(--accent)}.pill{font-size:12px;padding:4px 9px;border-radius:6px;font-weight:600}
+.scroll{overflow:auto}table{width:100%;border-collapse:collapse;font-size:14px;margin-top:14px;white-space:nowrap}td,th{text-align:right;padding:12px 10px;border-bottom:1px solid var(--line)}td:first-child,th:first-child{text-align:left;padding-left:0}th{font-size:13px;color:var(--sub)}tr:last-child td{border-bottom:none}tbody tr:hover{background:var(--paper)}
+.plus{color:var(--accent);font-weight:bold}.chart{display:flex;gap:8px;align-items:end;margin-top:20px;min-width:560px;height:196px}.chart section{flex:1;text-align:center}.chart i{width:60%;margin:6px auto;display:block;background:var(--bar);border-radius:4px 4px 0 0}.chart section:last-child i{background:repeating-linear-gradient(45deg,var(--accent),var(--accent) 3px,var(--soft) 3px,var(--soft) 6px)}footer{margin-top:18px}summary{cursor:pointer;color:var(--accent);font-weight:bold}
+@media(max-width:820px){.pair{grid-template-columns:1fr}.stats{grid-template-columns:1fr 1fr}.box,article{padding:16px}.stats,.pair{gap:10px}.toolbar{margin:20px 0}.row{gap:9px}nav button{font-size:14px;padding:8px}.toolbar label{flex:1;min-width:140px}.toolbar .row{width:100%}.toolbar select{font-size:13px;padding:9px 5px}header span{display:none}article b{font-size:30px}}
+</style>
+<main>
+<header><div class="brand"><b>NGR</b> Softlab<span>GitHub Analytics</span></div><button id="theme">Тёмная тема</button></header>
+<div class="toolbar"><div><h1>Проекты и сообщество</h1><p class="muted">Открытые разработки · время по Москве</p></div>
+<div class="row"><label>Дата отчёта<select id="when"></select></label><label>Сравнить с<select id="compare"></select></label></div></div>
+<div class="stats" id="cards"></div>
+<div class="pair"><div class="box"><div class="row"><h2>Лидеры по звёздам</h2><span class="pill" id="share"></span></div><div id="leaders"></div><p class="note" id="trend"></p></div>
+<div class="box"><div class="row"><h2>GitHub Discussions</h2><a href="https://github.com/orgs/NGRsoftlab/discussions" target="_blank" rel="noopener">Открыть ↗︎</a></div>
+<div class="kpis" id="community"></div><div class="note" id="focus"></div></div></div>
+<nav id="tabs"></nav>
+<div class="box"><div id="filters" class="row"><input id="lookup" type="search" placeholder="Найти проект" aria-label="Найти проект"><div class="row"><select id="lang" aria-label="Язык"></select><select id="sort" aria-label="Сортировка"><option value="stars">По звёздам</option><option value="change">По приросту</option><option value="forks">По форкам</option><option value="name">По имени</option></select></div></div>
+<div id="inside" class="scroll"></div><p id="caption" class="note"></p></div>
+<footer><details><summary>Как читать отчёт</summary>
+<p>Каталог исключает форки, архивы и служебные репозитории по правилам NGR Softlab. Форки в отчёте — число копий самих проектов. Язык — основной язык GitHub. Разница рассчитана между выбранными моментами, включая изменения состава каталога. Переименование проекта может выглядеть как удаление и добавление.</p>
+<p>Релизы и активность взяты из последней опубликованной версии профиля на момент запуска. Звёзды и форки получены через GitHub API. Данные об обсуждениях взяты со страниц GitHub, включая открытые и закрытые темы. Голоса за обсуждения могут включать голоса авторов. В Q&A считаются только открытые темы без отмеченного решения. Прочерк означает отсутствие данных.</p>
+<p>В отчёте нет просмотров, клонов, рекламных переходов и уникальных посетителей. По росту звёзд нельзя установить источник интереса или количество новых пользователей.</p></details></footer>
+</main>
+<script>
+const data=/*HISTORY*/[];
+const $=s=>document.getElementById(s),sum=(a,k)=>a.some(x=>x[k]==null)?null:a.reduce((a,x)=>a+x[k],0),fmt=n=>n==null?'—':Number(n).toLocaleString('ru-RU'),sign=n=>n==null?'—':(n>0?'+':'')+fmt(n);
+const date=d=>new Intl.DateTimeFormat('ru-RU',{timeZone:'Europe/Moscow',day:'2-digit',month:'2-digit',year:'2-digit',hour:'2-digit',minute:'2-digit'}).format(new Date(d));
+const esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
+const href=n=>'<a target="_blank" rel="noopener" href="https://github.com/NGRsoftlab/'+encodeURIComponent(n)+'">'+esc(n)+'</a>';
+const link=n=>'<a target="_blank" rel="noopener" href="https://github.com/orgs/NGRsoftlab/discussions/'+Number(n)+'">№'+Number(n)+' ↗︎</a>';
+const table=(heads,rows)=>'<table><thead><tr>'+heads.map(h=>'<th>'+h+'</th>').join('')+'</tr></thead><tbody>'+rows.map(r=>'<tr>'+r.map(v=>'<td>'+v+'</td>').join('')+'</tr>').join('')+'</tbody></table>';
+function stats(d){
+ if(!d)return {};
+ const repos=Object.values(d.repos),topics=d.topics?Object.values(d.topics):null;
+ return {stars:sum(repos,'stars'),forks:sum(repos,'forks'),projects:repos.length,releases:d.releases,topics:topics?.length,comments:topics?sum(topics,'comments'):null,votes:topics?sum(topics,'votes'):null,pending:d.pending}
+}
+const tabs=['Проекты','Обсуждения','Разработка','История'];let tab=0;
+function render(){
+ const i=+$('when').value,cur=data[i],base=data[$('compare').value],a=stats(cur),b=stats(base),delta=k=>a[k]==null||b[k]==null?null:a[k]-b[k];
+ let projects=Object.entries(cur.repos).map(([name,v])=>({name,...v,change:base?.repos[name]?v.stars-base.repos[name].stars:null}));
+ const byStars=(x,y)=>y.stars-x.stars||x.name.localeCompare(y.name);projects.sort(byStars);
+ $('cards').innerHTML=[['stars','Звёзды'],['forks','Форки'],['projects','Проекты'],['releases','Релизы']].map(([k,label])=>'<article>'+label+'<b>'+fmt(a[k])+'</b><small>'+(delta(k)==null?'Нет сравнения':delta(k)===0?'Без изменений':sign(delta(k))+' за интервал')+'</small></article>').join('');
+ const top=projects.slice(0,5),first=sum(top.slice(0,3),'stars');
+ $('share').textContent=a.stars?'Топ-3 · '+(100*first/a.stars).toLocaleString('ru-RU',{maximumFractionDigits:1})+'%':'Нет звёзд';
+ $('leaders').innerHTML=top.map(r=>'<div class="barrow">'+href(r.name)+'<div class="track"><i style="width:'+100*r.stars/(top[0].stars||1)+'%"></i></div><b>'+fmt(r.stars)+'</b></div>').join('');
+ $('trend').textContent=base?'Проектов с приростом звёзд за интервал — '+projects.filter(r=>r.change>0).length+'. '+(projects.some(r=>r.change<0)?'Снижение — '+projects.filter(r=>r.change<0).length+'.':'Снижения нет.'):'У трёх лидеров '+first+' из '+a.stars+' звёзд каталога.';
+ $('community').innerHTML=[['topics','Темы'],['comments','Комментарии'],['votes','Голоса за темы'],['pending','Q&A без решения']].map(([k,label])=>'<div><small>'+label+'</small><b>'+fmt(a[k])+(delta(k)?' <span class="pill">'+sign(delta(k))+'</span>':'')+'</b></div>').join('');
+ const entries=Object.entries(cur.topics||{}).filter(([n,t])=>t.group==='engineering-insights').sort((x,y)=>y[0]-x[0]);
+ $('focus').innerHTML=entries.length?'Свежая публикация · Engineering Insights '+link(entries[0][0]):cur.topics?'Публикаций Engineering Insights пока нет.':'Для этой даты нет данных Discussions.';
+ $('tabs').innerHTML=tabs.map((v,j)=>'<button data-idx="'+j+'" class="'+(tab===j?'on':'')+'">'+v+'</button>').join('');
+ $('filters').style.display=tab===0?'flex':'none'; let html='',note='';
+ if(tab===0){
+ const order=$('sort').value,q=$('lookup').value.toLowerCase(),l=$('lang').value;
+ let rows=projects.filter(r=>(!l||l===r.language)&&r.name.toLowerCase().includes(q));
+ rows.sort((x,y)=>order==='name'?x.name.localeCompare(y.name):((y[order]??-Infinity)-(x[order]??-Infinity))||byStars(x,y));
+ html=rows.length?table(['Проект','Язык','Звёзды','Изменение ★','Форки'],rows.map(r=>[href(r.name),esc(r.language),fmt(r.stars),'<span class="'+(r.change>0?'plus':'')+'">'+sign(r.change)+'</span>',fmt(r.forks)])):'<p class="note">Нет совпадений</p>';
+ note='Показано '+rows.length+' из '+projects.length+'. Изменение звёзд рассчитано для проектов, присутствующих в обоих замерах.';
+ }else if(tab===1){
+ const rows=Object.entries(cur.topics||{}).sort((a,b)=>b[0]-a[0]);
+ html=rows.length?table(['Тема','Категория','Создана, UTC','Комментарии','Голоса'],rows.map(([n,t])=>[link(n),esc(t.group),esc(t.date),fmt(t.comments),fmt(t.votes)])):'';
+ note=cur.topics?'Голоса и комментарии показаны на момент замера. Один человек может голосовать за несколько тем.':'Нет данных за выбранную дату.';
+ }else if(tab===2){
+ const m=cur.months||[],max=Math.max(1,...m.map(x=>x[2]));
+ html=m.length?'<h2>Коммиты по месяцам</h2><div class="chart">'+m.map(x=>'<section><b>'+fmt(x[2])+'</b><i style="height:'+Math.round(x[2]*140/max)+'px"></i><small>'+esc(x[0])+'</small></section>').join('')+'</div>'+table(['Месяц','Активные проекты','Коммиты'],m.slice().reverse().map(x=>[esc(x[0]),fmt(x[1]),fmt(x[2])])):'';
+ note=m.length?'За 12 месяцев — '+fmt(m.reduce((s,x)=>s+x[2],0))+' коммитов в основных ветках без слияний. Штриховка обозначает неполный месяц.':'Нет данных о разработке для этой даты.';
+ }else{
+ html=table(['Замер, мск','Проекты','Звёзды','Форки','Релизы','Темы','Комментарии','Голоса','Q&A без решения'],data.slice().reverse().map(d=>{const z=stats(d);return [date(d.at),...['projects','stars','forks','releases','topics','comments','votes','pending'].map(k=>fmt(z[k]))]}));
+ note='История всех сохранённых замеров. Прочерк означает отсутствие замера.';
+ }
+ $('inside').innerHTML=html;$('caption').textContent=note;
+}
+function choose(){
+ const i=+$('when').value;
+ $('compare').replaceChildren();for(let j=i-1;j>=0;j--)$('compare').add(new Option(date(data[j].at),j));
+ $('compare').add(new Option('Без сравнения',''));$('compare').disabled=i===0;
+ $('lang').replaceChildren(new Option('Все языки',''));for(const lang of [...new Set(Object.values(data[i].repos).map(p=>p.language))].sort())$('lang').add(new Option(lang,lang));
+ $('lookup').value='';render()
+}
+for(let j=data.length-1;j>=0;j--)$('when').add(new Option(date(data[j].at),j));
+$('when').onchange=choose;for(const id of ['compare','lang','sort'])$(id).onchange=render;
+$('lookup').oninput=render;$('tabs').onclick=e=>{if(e.target.dataset.idx!==undefined){tab=+e.target.dataset.idx;render()}};
+function style(dark){document.body.classList.toggle('dark',dark);$('theme').textContent=dark?'Светлая тема':'Тёмная тема'}
+$('theme').onclick=()=>style(!document.body.classList.contains('dark'));style(matchMedia('(prefers-color-scheme: dark)').matches);choose()
+</script></html>
