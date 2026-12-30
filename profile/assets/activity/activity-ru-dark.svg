@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="768" height="238" viewBox="0 0 768 238" role="img">
+<title>Активные проекты по месяцам</title>
+<defs><pattern id="stripe" patternUnits="userSpaceOnUse" width="7" height="7">
+<path d="M-1 1L1 -1M0 7L7 0M6 8L8 6" stroke="#E0CFFF" stroke-width="3"/></pattern></defs>
+<rect x="1" y="1" width="766" height="236" rx="16" stroke="#493C63" stroke-width="1.5" fill="#171421"/>
+<g font-family="Arial, Liberation Sans, sans-serif">
+<text x="24" y="36" font-size="23" font-weight="bold" fill="#FAF8FF">Активные проекты по месяцам</text>
+<text x="744" y="35" text-anchor="end" font-size="18" fill="#D7CCED">Текущий месяц</text>
+<rect x="583" y="20" width="16" height="16" rx="3" stroke="#E0CFFF" fill="url(#stripe)"/>
+<path d="M24 91H744M24 141H744" stroke="#493C63" stroke-dasharray="3 5"/>
+<path d="M24 191H744" stroke="#493C63" stroke-width="2"/>
+<g text-anchor="middle" font-size="21">
+<path d="M36 191V118.22q0 -5 5 -5h26q5 0 5 5V191Z" fill="#BC9AFE"/>
+<text x="54" y="103.22" font-weight="bold" fill="#FAF8FF">7</text>
+<text x="54" y="218" fill="#D7CCED">янв</text>
+<path d="M96 191V96.0q0 -5 5 -5h26q5 0 5 5V191Z" fill="#BC9AFE"/>
+<text x="114" y="81.0" font-weight="bold" fill="#FAF8FF">9</text>
+<text x="114" y="218" fill="#D7CCED">фев</text>
+<path d="M156 191V173.78q0 -5 5 -5h26q5 0 5 5V191Z" fill="#BC9AFE"/>
+<text x="174" y="158.78" font-weight="bold" fill="#FAF8FF">2</text>
+<text x="174" y="218" fill="#D7CCED">мар</text>
+<path d="M216 191V173.78q0 -5 5 -5h26q5 0 5 5V191Z" fill="#BC9AFE"/>
+<text x="234" y="158.78" font-weight="bold" fill="#FAF8FF">2</text>
+<text x="234" y="218" fill="#D7CCED">апр</text>
+<path d="M276 191V151.56q0 -5 5 -5h26q5 0 5 5V191Z" fill="#BC9AFE"/>
+<text x="294" y="136.56" font-weight="bold" fill="#FAF8FF">4</text>
+<text x="294" y="218" fill="#D7CCED">май</text>
+<path d="M336 191V173.78q0 -5 5 -5h26q5 0 5 5V191Z" fill="#BC9AFE"/>
+<text x="354" y="158.78" font-weight="bold" fill="#FAF8FF">2</text>
+<text x="354" y="218" fill="#D7CCED">июн</text>
+<path d="M396 191V162.67000000000002q0 -5 5 -5h26q5 0 5 5V191Z" fill="#BC9AFE"/>
+<text x="414" y="147.67000000000002" font-weight="bold" fill="#FAF8FF">3</text>
+<text x="414" y="218" fill="#D7CCED">июл</text>
+<path d="M456 191V151.56q0 -5 5 -5h26q5 0 5 5V191Z" fill="#BC9AFE"/>
+<text x="474" y="136.56" font-weight="bold" fill="#FAF8FF">4</text>
+<text x="474" y="218" fill="#D7CCED">авг</text>
+<path d="M516 191V162.67000000000002q0 -5 5 -5h26q5 0 5 5V191Z" fill="#BC9AFE"/>
+<text x="534" y="147.67000000000002" font-weight="bold" fill="#FAF8FF">3</text>
+<text x="534" y="218" fill="#D7CCED">сен</text>
+<path d="M576 191V173.78q0 -5 5 -5h26q5 0 5 5V191Z" fill="#BC9AFE"/>
+<text x="594" y="158.78" font-weight="bold" fill="#FAF8FF">2</text>
+<text x="594" y="218" fill="#D7CCED">окт</text>
+<path d="M636 191V162.67000000000002q0 -5 5 -5h26q5 0 5 5V191Z" fill="#BC9AFE"/>
+<text x="654" y="147.67000000000002" font-weight="bold" fill="#FAF8FF">3</text>
+<text x="654" y="218" fill="#D7CCED">ноя</text>
+<path d="M696 191V162.67000000000002q0 -5 5 -5h26q5 0 5 5V191Z" fill="url(#stripe)" stroke="#E0CFFF" stroke-width="1.5"/>
+<text x="714" y="147.67000000000002" font-weight="bold" fill="#FAF8FF">3</text>
+<text x="714" y="218" fill="#E0CFFF">дек</text>
+</g></g></svg>

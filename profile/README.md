@@ -156,6 +156,39 @@
 
 
 
+<!-- activity:start -->
+## Активность разработки
+
+янв 2026 – дек 2026 · **213** коммитов · Активные проекты — **22 из 28**
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/NGRsoftlab/.github/main/profile/assets/activity/activity-ru-dark.svg?v=b2aa4f49abd2">
+  <img width="100%" src="https://raw.githubusercontent.com/NGRsoftlab/.github/main/profile/assets/activity/activity-ru-light.svg?v=9f9968239e6e" alt="Число активных проектов по месяцам. Данные приведены в таблице ниже.">
+</picture>
+
+<details>
+<summary>Данные по месяцам и методика подсчёта</summary>
+
+Проект активен в месяце, если в его основной ветке есть хотя бы один коммит за этот месяц. Учитываем текущий состав публичного каталога и дату коммита по UTC. Коммиты слияния исключаем. Текущий месяц ещё идёт.
+
+| Месяц | Активные проекты | Коммиты |
+| --- | ---: | ---: |
+| янв 2026 | 7 | 14 |
+| фев 2026 | 9 | 10 |
+| мар 2026 | 2 | 8 |
+| апр 2026 | 2 | 5 |
+| май 2026 | 4 | 6 |
+| июн 2026 | 2 | 2 |
+| июл 2026 | 3 | 8 |
+| авг 2026 | 4 | 9 |
+| сен 2026 | 3 | 8 |
+| окт 2026 | 2 | 12 |
+| ноя 2026 | 3 | 112 |
+| дек 2026 | 3 | 19 |
+
+</details>
+<!-- activity:end -->
+
 ## Как поучаствовать
 
 <!-- feedback:start -->
@@ -319,6 +352,39 @@ All linked articles and reviews are in Russian.
 </details>
 
 <!-- catalog:end -->
+
+<!-- activity:start -->
+## Development activity
+
+Jan 2026 – Dec 2026 · **213** commits · **22 of 28** projects updated
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/NGRsoftlab/.github/main/profile/assets/activity/activity-en-dark.svg?v=f7fa62740af2">
+  <img width="100%" src="https://raw.githubusercontent.com/NGRsoftlab/.github/main/profile/assets/activity/activity-en-light.svg?v=a10757a031b2" alt="Active projects by month. See the table below for exact counts.">
+</picture>
+
+<details>
+<summary>Monthly data and counting method</summary>
+
+A project is active in a month if its default branch contains at least one commit dated that month. We use the current public catalog and UTC committer dates. Merge commits are excluded. The current month is still in progress.
+
+| Month | Active projects | Commits |
+| --- | ---: | ---: |
+| Jan 2026 | 7 | 14 |
+| Feb 2026 | 9 | 10 |
+| Mar 2026 | 2 | 8 |
+| Apr 2026 | 2 | 5 |
+| May 2026 | 4 | 6 |
+| Jun 2026 | 2 | 2 |
+| Jul 2026 | 3 | 8 |
+| Aug 2026 | 4 | 9 |
+| Sep 2026 | 3 | 8 |
+| Oct 2026 | 2 | 12 |
+| Nov 2026 | 3 | 112 |
+| Dec 2026 | 3 | 19 |
+
+</details>
+<!-- activity:end -->
 
 ## Get involved
 
