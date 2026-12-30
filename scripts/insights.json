@@ -1,0 +1,66 @@
+[
+  {
+    "group": "team",
+    "url": "https://www.ngrsoftlab.ru/tpost/od42b24sy1-mifi-i-legendi-siem-na-clickhouse",
+    "en": "ClickHouse or OpenSearch for SIEM? Ingestion and correlation trade-offs",
+    "ru": "ClickHouse или OpenSearch для SIEM? Запись событий и корреляция",
+    "source_en": "Ilya Odintsov",
+    "source_ru": "Илья Одинцов"
+  },
+  {
+    "group": "team",
+    "url": "https://www.ngrsoftlab.ru/tpost/yuttt1vla1-modul-izolirovannih-prilozhenii-bezopasn",
+    "en": "Proxy, kiosk or isolated browser? Web sessions in Infrascope",
+    "ru": "Прокси, киоск или изолированный браузер? Веб-сессии в Infrascope",
+    "source_en": "Alexey Dashkov",
+    "source_ru": "Алексей Дашков"
+  },
+  {
+    "group": "team",
+    "url": "https://www.ngrsoftlab.ru/tpost/yvfy5k4g81-siem-vmesto-irp-kak-rabotaet-avtomatizir",
+    "en": "From a correlation rule to a Git-managed response playbook in Alertix 3.9",
+    "ru": "От правила корреляции к сценарию реагирования в Git с Alertix 3.9",
+    "source_en": "Ilya Odintsov",
+    "source_ru": "Илья Одинцов"
+  },
+  {
+    "group": "team",
+    "url": "https://www.ngrsoftlab.ru/tpost/olrfzyad71-masshtabirovanie-pam-effektivnoe-upravle",
+    "en": "How applications obtain credentials across distributed environments",
+    "ru": "Как выдавать секреты приложениям в распределённой инфраструктуре",
+    "source_en": "Dmitry Simak",
+    "source_ru": "Дмитрий Симак"
+  },
+  {
+    "group": "team",
+    "url": "https://www.ngrsoftlab.ru/page395263009.html",
+    "en": "How organizations use NTA and NDR in 2026",
+    "ru": "Как компании используют NTA и NDR в 2026 году",
+    "source_en": "Survey highlights · Full report by email",
+    "source_ru": "Результаты исследования · Полный отчёт по почте"
+  },
+  {
+    "group": "media",
+    "url": "https://cisoclub.ru/praktika-primenenija-siem/",
+    "en": "Sizing and scaling a SIEM, with input from NGR Softlab engineers",
+    "ru": "Как оценить ресурсы и масштабировать SIEM. Обсуждение с экспертами NGR Softlab",
+    "source_en": "CISOCLUB · 2024",
+    "source_ru": "CISOCLUB · 2024"
+  },
+  {
+    "group": "media",
+    "url": "https://www.anti-malware.ru/reviews/Infrascope-25-1",
+    "en": "Inside Infrascope 25.1 — sessions, credentials and database access",
+    "ru": "Обзор Infrascope 25.1 — сессии, пароли и доступ к базам данных",
+    "source_en": "Anti-Malware.ru · 2025",
+    "source_ru": "Anti-Malware.ru · 2025"
+  },
+  {
+    "group": "media",
+    "url": "https://www.anti-malware.ru/reviews/Dataplan-1-10",
+    "en": "Dataplan 1.10 — behavioral analytics and role mining",
+    "ru": "Обзор Dataplan 1.10 — поведенческая аналитика и анализ ролей",
+    "source_en": "Anti-Malware.ru · 2024",
+    "source_ru": "Anti-Malware.ru · 2024"
+  }
+]
