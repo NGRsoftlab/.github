@@ -1,6 +1,10 @@
-<p align="center"><img src="https://raw.githubusercontent.com/NGRsoftlab/.github/main/profile/assets/banner.png" width="100%" alt="NGR Softlab Engineering — безопасность, тестирование и инфраструктура"></p>
+<p align="center"><img src="https://raw.githubusercontent.com/NGRsoftlab/.github/main/profile/assets/winter/tree/banner.png" width="100%" alt="NGR Softlab Engineering — безопасность, тестирование и инфраструктура"></p>
 
 <p align="center"><a href="https://github.com/NGRsoftlab">English</a> · <strong>Русский</strong>　 |　 <a href="https://www.ngrsoftlab.ru/">Сайт</a> · <a href="https://github.com/orgs/NGRsoftlab/repositories">Все репозитории</a></p>
+
+<!-- seasonal:start -->
+> ✨ С Новым годом! Пусть сборки будут зелёными, системы — отказоустойчивыми, а праздники — без инцидентов.
+<!-- seasonal:end -->
 
 В **NGR Softlab** мы создаём продукты для информационной безопасности. Здесь собраны наши инструменты для тестирования систем защиты, интеграции со службами каталогов и автоматизации инфраструктуры.
 

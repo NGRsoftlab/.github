@@ -1,4 +1,4 @@
-<p align="center"><img src="https://raw.githubusercontent.com/NGRsoftlab/.github/main/profile/assets/banner.png" width="100%" alt="NGR Softlab Engineering — Security, Testing, Infrastructure"></p>
+<p align="center"><img src="https://raw.githubusercontent.com/NGRsoftlab/.github/main/profile/assets/winter/tree/banner.png" width="100%" alt="NGR Softlab Engineering — Security, Testing, Infrastructure"></p>
 
 <!-- stats:start -->
 <p align="center">
@@ -14,6 +14,10 @@
 <!-- inline-ru:start (generated from profile/README.ru.md) -->
 <details>
 <summary><strong>Русский</strong></summary>
+
+<!-- seasonal:start -->
+> ✨ С Новым годом! Пусть сборки будут зелёными, системы — отказоустойчивыми, а праздники — без инцидентов.
+<!-- seasonal:end -->
 
 В **NGR Softlab** мы создаём продукты для информационной безопасности. Здесь собраны наши инструменты для тестирования систем защиты, интеграции со службами каталогов и автоматизации инфраструктуры.
 
@@ -152,6 +156,10 @@
 <!-- inline-en:start -->
 <details open>
 <summary><strong>English</strong></summary>
+
+<!-- seasonal:start -->
+> ✨ Happy New Year! May your builds be green, your systems resilient, and your holidays incident-free.
+<!-- seasonal:end -->
 
 We build cybersecurity software at **NGR Softlab**. Here you can find tools we use to test security systems, integrate directory services and automate infrastructure.
 
