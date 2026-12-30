@@ -2,10 +2,10 @@
 
 <!-- stats:start -->
 <p align="center">
-  <img src="https://raw.githubusercontent.com/NGRsoftlab/.github/main/profile/assets/stats/projects.svg?v=0c410f8b2da9" height="36" alt="Projects 28">
-  <img src="https://raw.githubusercontent.com/NGRsoftlab/.github/main/profile/assets/stats/languages.svg?v=62e8de1ba845" height="36" alt="Languages 5">
-  <img src="https://raw.githubusercontent.com/NGRsoftlab/.github/main/profile/assets/stats/stars.svg?v=74a9a7de3fd6" height="36" alt="Stars 63">
-  <img src="https://raw.githubusercontent.com/NGRsoftlab/.github/main/profile/assets/stats/releases.svg?v=19f6567a525d" height="36" alt="Releases 59">
+  <img src="https://raw.githubusercontent.com/NGRsoftlab/.github/main/profile/assets/stats/projects.svg?v=a4f3fd88e84b" height="36" alt="Projects 28">
+  <img src="https://raw.githubusercontent.com/NGRsoftlab/.github/main/profile/assets/stats/languages.svg?v=201da47a7b79" height="36" alt="Languages 5">
+  <img src="https://raw.githubusercontent.com/NGRsoftlab/.github/main/profile/assets/stats/stars.svg?v=bfb2d6658823" height="36" alt="Stars 63">
+  <img src="https://raw.githubusercontent.com/NGRsoftlab/.github/main/profile/assets/stats/releases.svg?v=7e6f5d4baf1a" height="36" alt="Releases 59">
 </p>
 <!-- stats:end -->
 
