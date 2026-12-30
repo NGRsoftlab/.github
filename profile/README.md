@@ -189,10 +189,24 @@
 </details>
 <!-- activity:end -->
 
+<!-- careers:start -->
+## Карьера в NGR Softlab
+
+Познакомьтесь с задачами наших инженеров на примере открытых проектов.
+
+- Как проверить SIEM на тестовых событиях? → [Eventra](https://github.com/NGRsoftlab/Eventra#что-можно-проверить)
+- Как работать с Active Directory, OpenLDAP и FreeIPA через единый API на Go? → [ldapper](https://github.com/NGRsoftlab/ldapper#shipped-adapters)
+- Как сохранять отчёты Allure из GitLab CI и сравнивать прогоны разных веток? → [Allure-Hub](https://github.com/NGRsoftlab/Allure-Hub#подключение-gitlab-ci)
+
+**[Вакансии на hh.ru](https://hh.ru/employer/5403296)** · [О компании](https://www.ngrsoftlab.ru/about)
+<!-- careers:end -->
+
 ## Как поучаствовать
 
 <!-- feedback:start -->
-Каждая ссылка открывает черновик публичной заявки в [NGRsoftlab/.github](https://github.com/NGRsoftlab/.github/issues).
+**[Куда сообщить об ошибке, предложить правку или обратиться за помощью](https://github.com/NGRsoftlab/.github/blob/main/profile/community/README.ru.md)**
+
+Три ссылки ниже открывают черновики публичных заявок в [NGRsoftlab/.github](https://github.com/NGRsoftlab/.github/issues).
 
 - [Сообщить о битой ссылке или ошибке в каталоге](https://github.com/NGRsoftlab/.github/issues/new?title=%D0%9F%D1%80%D0%B0%D0%B2%D0%BA%D0%B0%20%D0%BF%D1%80%D0%BE%D1%84%D0%B8%D0%BB%D1%8F&body=%3C%21--%20%D0%97%D0%B0%D1%8F%D0%B2%D0%BA%D0%B0%20%D0%B1%D1%83%D0%B4%D0%B5%D1%82%20%D0%BF%D1%83%D0%B1%D0%BB%D0%B8%D1%87%D0%BD%D0%BE%D0%B9.%20%D0%9D%D0%B5%20%D1%83%D0%BA%D0%B0%D0%B7%D1%8B%D0%B2%D0%B0%D0%B9%D1%82%D0%B5%20%D1%81%D0%B5%D0%BA%D1%80%D0%B5%D1%82%D1%8B%2C%20%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D0%B5%20%D0%B7%D0%B0%D0%BA%D0%B0%D0%B7%D1%87%D0%B8%D0%BA%D0%BE%D0%B2%20%D0%B8%20%D0%B4%D0%B5%D1%82%D0%B0%D0%BB%D0%B8%20%D1%83%D1%8F%D0%B7%D0%B2%D0%B8%D0%BC%D0%BE%D1%81%D1%82%D0%B5%D0%B9.%20--%3E%0A%0A%2A%2A%D0%A1%D1%81%D1%8B%D0%BB%D0%BA%D0%B0%20%D0%BD%D0%B0%20%D1%81%D1%82%D1%80%D0%B0%D0%BD%D0%B8%D1%86%D1%83%20%D0%B8%D0%BB%D0%B8%20%D0%BF%D1%80%D0%BE%D0%B5%D0%BA%D1%82%2A%2A%0A%0A%0A%2A%2A%D0%A0%D0%B0%D0%B7%D0%B4%D0%B5%D0%BB%20%D0%B8%20%D1%8F%D0%B7%D1%8B%D0%BA%2A%2A%0A%0A%0A%2A%2A%D0%A7%D1%82%D0%BE%20%D0%BD%D0%B5%20%D1%82%D0%B0%D0%BA%3F%2A%2A%0A%0A%0A%2A%2A%D0%9A%D0%B0%D0%BA%20%D0%B8%D1%81%D0%BF%D1%80%D0%B0%D0%B2%D0%B8%D1%82%D1%8C%20%D0%B8%D0%BB%D0%B8%20%D0%BA%D1%83%D0%B4%D0%B0%20%D0%B4%D0%BE%D0%BB%D0%B6%D0%BD%D0%B0%20%D0%B2%D0%B5%D1%81%D1%82%D0%B8%20%D1%81%D1%81%D1%8B%D0%BB%D0%BA%D0%B0%3F%2A%2A%0A%0A)
 - [Предложить статью](https://github.com/NGRsoftlab/.github/issues/new?title=%D0%A1%D1%82%D0%B0%D1%82%D1%8C%D1%8F%20%D0%B4%D0%BB%D1%8F%20%D0%BF%D1%80%D0%BE%D1%84%D0%B8%D0%BB%D1%8F&body=%3C%21--%20%D0%97%D0%B0%D1%8F%D0%B2%D0%BA%D0%B0%20%D0%B1%D1%83%D0%B4%D0%B5%D1%82%20%D0%BF%D1%83%D0%B1%D0%BB%D0%B8%D1%87%D0%BD%D0%BE%D0%B9.%20%D0%9D%D0%B5%20%D1%83%D0%BA%D0%B0%D0%B7%D1%8B%D0%B2%D0%B0%D0%B9%D1%82%D0%B5%20%D1%81%D0%B5%D0%BA%D1%80%D0%B5%D1%82%D1%8B%2C%20%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D0%B5%20%D0%B7%D0%B0%D0%BA%D0%B0%D0%B7%D1%87%D0%B8%D0%BA%D0%BE%D0%B2%20%D0%B8%20%D0%B4%D0%B5%D1%82%D0%B0%D0%BB%D0%B8%20%D1%83%D1%8F%D0%B7%D0%B2%D0%B8%D0%BC%D0%BE%D1%81%D1%82%D0%B5%D0%B9.%20--%3E%0A%0A%2A%2A%D0%9D%D0%B0%D0%B7%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%20%D0%B8%20%D0%BF%D1%83%D0%B1%D0%BB%D0%B8%D1%87%D0%BD%D0%B0%D1%8F%20%D1%81%D1%81%D1%8B%D0%BB%D0%BA%D0%B0%2A%2A%0A%0A%0A%2A%2A%D0%90%D0%B2%D1%82%D0%BE%D1%80%20%D0%B8%D0%BB%D0%B8%20%D0%B8%D0%B7%D0%B4%D0%B0%D0%BD%D0%B8%D0%B5%20%D0%B8%20%D1%8F%D0%B7%D1%8B%D0%BA%20%D0%BC%D0%B0%D1%82%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B0%2A%2A%0A%0A%0A%2A%2A%D0%9A%D0%B0%D0%BA%D1%83%D1%8E%20%D0%B8%D0%BD%D0%B6%D0%B5%D0%BD%D0%B5%D1%80%D0%BD%D1%83%D1%8E%20%D0%B7%D0%B0%D0%B4%D0%B0%D1%87%D1%83%20%D1%80%D0%B0%D0%B7%D0%B1%D0%B8%D1%80%D0%B0%D0%B5%D1%82%20%D1%81%D1%82%D0%B0%D1%82%D1%8C%D1%8F%3F%2A%2A%0A%0A%0A%2A%2A%D0%A1%D0%B2%D1%8F%D0%B7%D0%B0%D0%BD%D0%BD%D1%8B%D0%B9%20%D0%BF%D1%80%D0%BE%D0%B5%D0%BA%D1%82%20NGR%20Softlab%2C%20%D0%B5%D1%81%D0%BB%D0%B8%20%D0%B5%D1%81%D1%82%D1%8C%2A%2A%0A%0A)
@@ -386,10 +400,24 @@ A project is active in a month if its default branch contains at least one commi
 </details>
 <!-- activity:end -->
 
+<!-- careers:start -->
+## Careers at NGR Softlab
+
+Explore the problems our engineers work on through our open-source projects.
+
+- How can we test a SIEM using synthetic events? → [Eventra](https://github.com/NGRsoftlab/Eventra#что-можно-проверить)
+- How can one Go API support Active Directory, OpenLDAP and FreeIPA? → [ldapper](https://github.com/NGRsoftlab/ldapper#shipped-adapters)
+- How can we save Allure reports from GitLab CI and compare test runs across branches? → [Allure-Hub](https://github.com/NGRsoftlab/Allure-Hub#подключение-gitlab-ci)
+
+**[Jobs on hh.ru](https://hh.ru/employer/5403296)** · [About NGR Softlab](https://www.ngrsoftlab.ru/about)
+<!-- careers:end -->
+
 ## Get involved
 
 <!-- feedback:start -->
-Each link opens a draft for a public issue in [NGRsoftlab/.github](https://github.com/NGRsoftlab/.github/issues).
+**[Where to report a bug, suggest a change or get help](https://github.com/NGRsoftlab/.github/blob/main/profile/community/README.md)**
+
+The three links below open drafts for public issues in [NGRsoftlab/.github](https://github.com/NGRsoftlab/.github/issues).
 
 - [Report a broken link or catalog error](https://github.com/NGRsoftlab/.github/issues/new?title=Profile%20correction&body=%3C%21--%20Public%20issue.%20Omit%20secrets%2C%20customer%20data%20and%20vulnerability%20details.%20--%3E%0A%0A%2A%2APage%20or%20project%20URL%2A%2A%0A%0A%0A%2A%2ASection%20and%20language%2A%2A%0A%0A%0A%2A%2AWhat%20is%20wrong%3F%2A%2A%0A%0A%0A%2A%2ASuggested%20fix%20or%20working%20link%2A%2A%0A%0A)
 - [Suggest an article](https://github.com/NGRsoftlab/.github/issues/new?title=Article%20suggestion&body=%3C%21--%20Public%20issue.%20Omit%20secrets%2C%20customer%20data%20and%20vulnerability%20details.%20--%3E%0A%0A%2A%2ATitle%20and%20public%20URL%2A%2A%0A%0A%0A%2A%2AAuthor%20or%20publisher%20and%20language%2A%2A%0A%0A%0A%2A%2AWhat%20engineering%20problem%20does%20it%20address%3F%2A%2A%0A%0A%0A%2A%2ARelated%20NGR%20Softlab%20project%20%28if%20any%29%2A%2A%0A%0A)
