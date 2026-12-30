@@ -45,7 +45,8 @@ class PortalTests(unittest.TestCase):
     def test_html_embedding(self):
         data = dict(example='</script><script>alert(1)</script>&')
         page = b.render(data)
-        self.assertEqual(page.count('</script>'),1)
+        self.assertEqual(page.count('</script>'),2)
+        self.assertNotIn(data['example'],page)
         self.assertEqual(json.loads(re.search('const db=(.*);',page)[1]),data)
 
     def test_profile_integration(self):

@@ -1,0 +1,439 @@
+{
+  "testing": {
+    "slug": "security-testing",
+    "tools": [
+      [
+        "Eventra"
+      ],
+      [
+        "pulsar"
+      ],
+      [
+        "FileStorm"
+      ],
+      [
+        "Allure-Hub"
+      ]
+    ],
+    "ru": {
+      "title": "Как проверить приём событий в SIEM и видимость трафика в NDR",
+      "intro": "Генератор отчитался об отправке, но правило не сработало. Разберём, как отделить потери при доставке от ошибок разбора и корреляции.",
+      "rows": [
+        [
+          "Проверить поля события или видимость сетевого сеанса",
+          "Для SIEM сравните исходные поля с записью в поиске. Для NDR проверьте, увидел ли сенсор ожидаемый сеанс."
+        ],
+        [
+          "Повторить отправку Syslog или NetFlow v5 из командной строки",
+          "Проект на стадии pre-alpha. Перед серией запусков проверьте один образец на тестовом приёмнике."
+        ],
+        [
+          "Проверить, как обработчик забирает файлы",
+          "Сверяйте счётчики генератора и обработчика. Пустая папка может означать, что файлы уже забрали."
+        ],
+        [
+          "Сравнить прогоны автотестов",
+          "Сохраните отчёты Allure для обеих версий. Сами проверки и подготовку отчётов выполняет ваш CI."
+        ]
+      ],
+      "case": "Куда пропало одно событие",
+      "steps": [
+        "На изолированном стенде выберите формат, при котором одна входная запись даёт одну запись в SIEM. Задайте уникальную метку прогона и разные номера событий. Отправьте из Eventra один образец и проверьте его разбор.",
+        "Отправьте десять событий с этой меткой. После согласованного интервала доставки сравните уникальные номера у источника, на коллекторе и в поиске SIEM. Проверьте время и часовой пояс.",
+        "Для недостающего номера найдите исходное сообщение. Если оно есть, сравните распознанные поля с условиями поиска. Правило корреляции проверяйте после сверки входных данных."
+      ],
+      "example": "Отправлено 10, на коллекторе 10, в поиске по метке 9. У десятой записи метка осталась в исходном тексте. Проверьте парсер и привязку полей. Увеличение нагрузки здесь не поможет.",
+      "limit": "Чтобы сопоставить SIEM и NDR, на изолированном стенде воспроизведите один разрешённый тестовый сеанс. Сверьте его время, протокол и стороны с записью сенсора. Если сенсор передаёт события в SIEM, найдите там ту же запись по идентификатору или по адресам и времени. Сеанс виден в NDR, но отсутствует в SIEM? Проверьте экспорт с сенсора и приём на коллекторе. Количество пакетов, сеансов и оповещений может различаться."
+    },
+    "en": {
+      "title": "How to check SIEM ingestion and NDR traffic visibility",
+      "intro": "The generator reports success but a rule stays silent. Trace delivery, parsing and correlation separately to locate the first mismatch.",
+      "rows": [
+        [
+          "Inspect an event or a network session",
+          "Compare the original fields with the SIEM record. For NDR, verify that the sensor observed the expected session."
+        ],
+        [
+          "Repeat a Syslog or NetFlow v5 test from the CLI",
+          "This project is pre-alpha. Validate one sample on a test receiver before running a series."
+        ],
+        [
+          "Test a file ingestion worker",
+          "Compare producer and consumer counters. An empty directory can mean the worker already collected the files."
+        ],
+        [
+          "Compare automated test runs",
+          "Save Allure reports from both versions. Your CI runs the checks and generates the reports."
+        ]
+      ],
+      "case": "Trace one missing event",
+      "steps": [
+        "On an isolated test system, choose a format with one SIEM record per input. Assign a unique run label and distinct event numbers. Send one sample from Eventra and verify the parsed fields.",
+        "Send ten labeled events. After the agreed delivery window, compare distinct IDs at the source, collector and SIEM. Check timestamps and time zones.",
+        "Locate the raw message for the missing ID. If present, compare parsed fields with the search conditions. Check the correlation rule after reconciling the inputs."
+      ],
+      "example": "Ten events were sent and collected, yet a label search finds nine. The tenth still has its label in the raw text. Inspect parsing and field mapping before increasing traffic.",
+      "limit": "To compare SIEM and NDR, replay one approved test session in an isolated lab. Match the timestamp, protocol and endpoints with the sensor record. If the sensor forwards events to the SIEM, find the matching record by ID or by endpoints and time. If only the NDR sees the session, check sensor export and collector ingestion. Packet, session and alert counts may differ."
+    }
+  },
+  "access": {
+    "slug": "ldap-ssh",
+    "tools": [
+      [
+        "ldapper"
+      ],
+      [
+        "rexec"
+      ],
+      [
+        "ssh-executor"
+      ]
+    ],
+    "ru": {
+      "title": "Как разделить поиск в LDAP и доставку файла по SSH на Go",
+      "intro": "Как проверить получателя через службу каталогов и отдельно убедиться, что тестовый файл дошёл до нужного узла.",
+      "rows": [
+        [
+          "Найти запись в Active Directory, OpenLDAP или FreeIPA",
+          "Сопоставьте идентификаторы и атрибуты для каждой службы. Один интерфейс не делает схемы одинаковыми."
+        ],
+        [
+          "Нужны локальный запуск, SSH и выбор между SCP и SFTP",
+          "Задайте отдельные сроки ожидания соединения и операции. После тайм-аута проверьте результат перед повтором."
+        ],
+        [
+          "В существующем сервисе достаточно SCP и вывода команды",
+          "Сверьте пример с текущим API. Если требуется SFTP, посмотрите вариант с поддержкой обоих протоколов."
+        ]
+      ],
+      "case": "Проверка доставки на тестовый узел",
+      "steps": [
+        "С помощью ldapper проверьте в тестовом каталоге три случая поиска по идентификатору — одна запись, ни одной и две. В последних двух случаях остановите задание до соединения с узлом.",
+        "Выберите разрешённый тестовый узел из инвентаря. Проверьте ключ сервера по доверенному списку и через rexec отправьте небольшой файл с уникальным именем в выделенную папку.",
+        "Сравните размер и контрольную сумму исходного и полученного файлов. Отдельно запишите результаты поиска, соединения и передачи."
+      ],
+      "example": "Найдена одна запись, соединение установлено, а размер полученного файла меньше исходного. Диагностику начните с передачи и свободного места на узле. Повторный LDAP-запрос не проверит целостность файла.",
+      "limit": "Наличие записи в каталоге само по себе не даёт разрешения на подключение. Решение о доступе должно быть принято до передачи файла."
+    },
+    "en": {
+      "title": "How to separate LDAP lookup from SSH file delivery in Go",
+      "intro": "Verify a directory entry and independently check whether a test file reached its intended host.",
+      "rows": [
+        [
+          "Find an entry in Active Directory, OpenLDAP or FreeIPA",
+          "Map identifiers and attributes for each directory. A shared API does not standardize directory schemas."
+        ],
+        [
+          "Run locally or over SSH and choose SCP or SFTP",
+          "Set connection and operation timeouts separately. Check the outcome before retrying after a timeout."
+        ],
+        [
+          "Maintain an existing service that uses SCP and command output",
+          "Compare the example with your current API. For SFTP, consider the option supporting both protocols."
+        ]
+      ],
+      "case": "Verify delivery to a test host",
+      "steps": [
+        "Use ldapper to exercise three identifier searches in a test directory, returning one, zero and two records. Stop before connecting in the last two cases.",
+        "Select an authorized test host from inventory. Verify its host key against a trusted list, then use rexec to transfer a small uniquely named file to a dedicated directory.",
+        "Compare source and destination sizes and checksums. Log the lookup, connection and transfer outcomes separately."
+      ],
+      "example": "One match, a successful connection and a smaller destination file point to the transfer stage. Check the transfer result and available space. Another LDAP search cannot establish file integrity.",
+      "limit": "A directory entry alone does not grant access. Make the authorization decision before transferring the file."
+    }
+  },
+  "backend": {
+    "slug": "go-libraries",
+    "tools": [
+      [
+        "ngr-dbpool"
+      ],
+      [
+        "ngr-cacher"
+      ],
+      [
+        "ngr-nested",
+        "ngr-logging"
+      ],
+      [
+        "mailer"
+      ]
+    ],
+    "ru": {
+      "title": "Что кешировать в Go — подключение к БД или результат запроса?",
+      "intro": "Повторное использование подключения сокращает затраты на соединение. Кеш результата уменьшает число запросов, но требует правил обновления данных.",
+      "rows": [
+        [
+          "Измерить стоимость повторного подключения",
+          "Проверьте, сколько времени уходит на получение подключения sqlx. Сам SQL продолжит выполняться."
+        ],
+        [
+          "Сократить повторные чтения одних данных",
+          "Задайте допустимый возраст значения. При включённом NeedRefresh чтение может продлевать срок хранения."
+        ],
+        [
+          "Проверить поля ответа и проследить запрос",
+          "Сравните вложенные поля, а в журнале сохраните метку запроса, источник ответа и длительность без содержимого записи."
+        ],
+        [
+          "Отправить уведомления об изменениях",
+          "Считайте ошибки по получателям. Один неудачный адрес не означает сбой всей рассылки."
+        ]
+      ],
+      "case": "Проверка свежести на одном ключе",
+      "steps": [
+        "Запишите тестовое значение A. Измерьте время получения подключения и выполнения SQL по отдельности. Повторите чтение с тем же подключением.",
+        "Добавьте кеш результата со сроком 60 секунд и отключите продление при чтении. В момент 0 поместите A в кеш. Через 10 секунд замените значение в БД на B.",
+        "Прочитайте ключ на 20-й и 70-й секундах. Сопоставьте значения с журналом обращений к БД. Затем повторите опыт с продлением при чтении."
+      ],
+      "example": "При фиксированном сроке и отсутствии других обновлений на 20-й секунде возможен ответ A. На 70-й приложение должно заново прочитать БД и вернуть B. Если вернулось A, проверьте продление срока и путь повторной загрузки.",
+      "limit": "Срок жизни записи и предельный возраст данных могут отличаться. Для часто читаемого ключа с продлением задайте отдельный предел свежести, если этого требует бизнес-логика."
+    },
+    "en": {
+      "title": "What should a Go service cache, connections or query results?",
+      "intro": "Reusing connections reduces setup work. Caching results reduces database reads and introduces a freshness requirement.",
+      "rows": [
+        [
+          "Measure connection setup",
+          "Time the acquisition of a sqlx connection. Reuse still leaves the SQL query to execute."
+        ],
+        [
+          "Avoid repeated reads of the same data",
+          "Set a maximum age. With NeedRefresh enabled, reads can extend the expiration time."
+        ],
+        [
+          "Inspect fields and trace a request",
+          "Compare nested fields. Log the request ID, response source and elapsed time without the record contents."
+        ],
+        [
+          "Notify recipients of changes",
+          "Track failures per recipient. A rejected address need not mean the whole batch failed."
+        ]
+      ],
+      "case": "Check freshness with one key",
+      "steps": [
+        "Write test value A. Measure connection acquisition and SQL execution separately. Repeat with the same connection.",
+        "Set a 60-second result cache with refresh on read disabled. Cache A at second zero. Change the database value to B after ten seconds.",
+        "Read the key at seconds 20 and 70. Compare responses with the database access log. Repeat with refresh on read enabled."
+      ],
+      "example": "With a fixed lifetime and no other updates, a read at second 20 can return A. At second 70 the application should reload from the database and return B. If A persists, check refresh behavior and the reload path.",
+      "limit": "Entry lifetime and maximum data age can differ. If a hot key refreshes on every read, enforce a separate freshness limit when the application requires it."
+    }
+  },
+  "data": {
+    "slug": "event-pipelines",
+    "tools": [
+      [
+        "ngr-sysloger"
+      ],
+      [
+        "ngr-nats-client"
+      ],
+      [
+        "ngr-logstash-filter-jetstream"
+      ]
+    ],
+    "ru": {
+      "title": "Где обогащать событие — в Go или в Logstash?",
+      "intro": "Разберём, как передать идентификатор узла и добавить владельца из JetStream KV, если справочник меняется независимо от источника событий.",
+      "rows": [
+        [
+          "Сервис уже знает нужные поля",
+          "Сформируйте Syslog-сообщение в приложении. Проверьте у получателя разбор CEF и сохранность идентификатора."
+        ],
+        [
+          "Справочником управляет Go-сервис",
+          "Клиент позволяет работать с KV и потоками. Повторные попытки и обработку окончательных ошибок определяет приложение."
+        ],
+        [
+          "Владельца нужно добавить при обработке в Logstash",
+          "Настройте чтение из KV. Разделите в диагностике отсутствие ключа и недоступность хранилища."
+        ]
+      ],
+      "case": "Что произойдёт при смене владельца",
+      "steps": [
+        "Через ngr-nats-client запишите в тестовый KV ключ host-17 со значением team-a. Ключ host-18 не создавайте. Передайте в Logstash два события, по одному для каждого узла.",
+        "Проверьте, что владелец добавлен только для host-17. Для неизвестного узла сохраните исходное событие и явно отметьте отсутствие значения в вашем обработчике.",
+        "Смените владельца host-17 на team-b и повторите передачу с новым идентификатором события. Сопоставьте время события, время чтения KV и полученный результат."
+      ],
+      "example": "Вчера узел принадлежал team-a. Сегодня при повторной обработке вчерашней записи поиск по текущему справочнику вернул team-b. Для исторического отчёта сохраните первоначальное значение или используйте версию справочника на момент события.",
+      "limit": "Syslog, поток сообщений и KV выполняют разные функции. Для передачи из Syslog в другой транспорт нужен настроенный приёмник. Автоматическая связка этих проектов не предполагается."
+    },
+    "en": {
+      "title": "Enrich events in Go or in Logstash?",
+      "intro": "Pass a host identifier through the pipeline and add its owner from JetStream KV when the inventory changes independently of the event source.",
+      "rows": [
+        [
+          "The producer already knows the fields",
+          "Format Syslog in the application. Check CEF parsing and identifier preservation at the receiver."
+        ],
+        [
+          "A Go service maintains the lookup table",
+          "The client handles KV and streams. Application code defines retries and final failure handling."
+        ],
+        [
+          "Look up the owner in Logstash",
+          "Configure a KV read. Distinguish an absent key from an unavailable lookup service in your diagnostics."
+        ]
+      ],
+      "case": "What happens when ownership changes?",
+      "steps": [
+        "Use ngr-nats-client to set host-17 to team-a in a test KV bucket. Leave host-18 absent. Send one event per host to Logstash.",
+        "Check that only host-17 gets an owner. For an unknown host, preserve the original event and flag the missing value in your pipeline.",
+        "Change host-17 to team-b and submit a fresh event ID. Compare event time, KV lookup time and the returned value."
+      ],
+      "example": "Yesterday the host belonged to team-a. Replaying yesterday’s event against the current inventory now returns team-b. For historical reporting, retain the original value or use a time-specific inventory version.",
+      "limit": "Syslog, streams and KV serve different purposes. Moving from Syslog to another transport requires a configured receiver. These components do not wire themselves together."
+    }
+  },
+  "devops": {
+    "slug": "build-and-publish",
+    "tools": [
+      [
+        "Image-builder"
+      ],
+      [
+        "Nexus-publisher-toolkit"
+      ],
+      [
+        "Nexus-publisher-toolkit"
+      ]
+    ],
+    "ru": {
+      "title": "Как проверить перенос артефактов в Nexus на чистой сборке",
+      "intro": "Файл появился в интерфейсе Nexus. Как убедиться, что сборка найдёт нужную версию без локального кеша и обращения к старому источнику?",
+      "rows": [
+        [
+          "Подготовить базовый образ Astra Linux",
+          "Зафиксируйте версию ОС, состав пакетов и идентификатор образа. Меняйте источник артефактов отдельно от среды сборки."
+        ],
+        [
+          "Создать тестовый репозиторий",
+          "Сначала просмотрите тело запроса в режиме dry-run скрипта create_repos.sh. Проверьте формат и тип репозитория."
+        ],
+        [
+          "Перенести содержимое",
+          "Пара export_repo.sh и import_repo.sh рассчитана на raw и Maven. Для npm, PyPI, NuGet и RubyGems выберите скрипт импорта для своего формата."
+        ]
+      ],
+      "case": "Контрольная сборка с одной зависимостью",
+      "steps": [
+        "Выберите один тестовый пакет с фиксированной версией. До переноса сохраните имя, версию, путь и контрольную сумму файла.",
+        "Импортируйте пакет в отдельный репозиторий. В чистом окружении с пустым кешем укажите новый адрес единственным источником этой зависимости.",
+        "Получите пакет штатным клиентом. Проверьте в журнале адрес загрузки, затем сравните версию и контрольную сумму с исходными. Запустите короткий тест приложения."
+      ],
+      "example": "Стандартный запуск CI прошёл, а чистая сборка не нашла пакет. Проверьте, не использовал ли первый запуск локальный кеш. Если прямое скачивание работает, проверьте индекс пакетов и адрес, который запрашивает клиент.",
+      "limit": "Успех одного пакета проверяет выбранный путь доставки. Перед массовым переносом повторите опыт для каждого формата и для пакета с транзитивными зависимостями."
+    },
+    "en": {
+      "title": "How to verify a Nexus migration with a clean build",
+      "intro": "An artifact appears in Nexus. Can the build resolve that exact version without a local cache or a fallback to the old source?",
+      "rows": [
+        [
+          "Prepare an Astra Linux base image",
+          "Record the OS version, package set and image digest. Change the artifact source independently of the build environment."
+        ],
+        [
+          "Create a test repository",
+          "Inspect the request body in the default dry run of create_repos.sh. Check repository format and type."
+        ],
+        [
+          "Transfer artifacts",
+          "The export_repo.sh and import_repo.sh pair targets raw and Maven layouts. Use format-specific import scripts for npm, PyPI, NuGet and RubyGems."
+        ]
+      ],
+      "case": "Build with one pinned dependency",
+      "steps": [
+        "Pick a test package with a fixed version. Record its name, version, path and checksum before migration.",
+        "Import it into a separate repository. In a clean environment with an empty cache, configure the new address as the only source for that dependency.",
+        "Fetch the package with its native client. Check the download URL in the log and compare version and checksum with the original. Run a small application test."
+      ],
+      "example": "A routine CI run passes while a clean build cannot resolve the package. Check for local cache hits in the first run. If a direct download works, inspect the package index and the URL requested by the client.",
+      "limit": "One package checks one delivery path. Before migrating in bulk, repeat with each format and with a package that has transitive dependencies."
+    }
+  },
+  "astra": {
+    "slug": "astra-linux",
+    "tools": [
+      [
+        "Astra-golang-image",
+        "Astra-nodejs-image",
+        "Astra-python-image"
+      ],
+      [
+        "Astra-golang-build-utils-image",
+        "Astra-nodejs-build-utils-image",
+        "Astra-python-build-utils-image"
+      ],
+      [
+        "Astra-axiomjdk-image",
+        "Astra-docker-image"
+      ],
+      [
+        "Astra-NGINX-scratch",
+        "Astra-apache-httpd",
+        "Astra-postgrespro-image"
+      ]
+    ],
+    "ru": {
+      "title": "Как выбрать образ Astra Linux для сборки и запуска",
+      "intro": "Разделим три задачи — собрать саму среду разработки, собрать приложение и проверить его в конечном контейнере.",
+      "rows": [
+        [
+          "Собрать приложение готовыми инструментами",
+          "Подберите язык и совместимую версию. Для сборки обычного Go-сервиса начните с образа Go."
+        ],
+        [
+          "Собрать сам Go, Node.js или Python",
+          "Образы build-utils содержат зависимости для сборки инструментов. Для приложения с готовым компилятором этот этап часто можно пропустить."
+        ],
+        [
+          "Нужна Java или Docker в CI",
+          "Для Java выберите вариант JDK. Для Docker проверьте, достаточно ли клиента или нужен отдельный демон и разрешит ли это среда CI."
+        ],
+        [
+          "Запустить инфраструктурный компонент",
+          "Веб-сервер и СУБД проверяйте отдельно. Для минимального образа заранее определите способ диагностики без оболочки внутри контейнера."
+        ]
+      ],
+      "case": "Проверка двух этапов на примере Go",
+      "steps": [
+        "Соберите один и тот же коммит с фиксированными версиями Go и зависимостей. Запишите целевую архитектуру и использование CGO.",
+        "Перенесите бинарный файл в тестовый образ запуска. Отдельно проверьте наличие динамических библиотек, корневых сертификатов и файлов конфигурации.",
+        "Запустите контейнер с рабочими правами приложения. Проверьте старт, ответ на контрольный запрос и подключение к тестовому HTTPS-сервису."
+      ],
+      "example": "Сервис запускается, но получает ошибку проверки сертификата при первом HTTPS-запросе. Сравните набор доверенных корневых сертификатов в двух образах и проверьте цепочку сервера. Сохраните проверку TLS включённой.",
+      "limit": "Размер образа имеет смысл сравнивать после одинаковых функциональных проверок. Образ NGINX на базе scratch предназначен для веб-сервера и не заменяет универсальную среду запуска Go."
+    },
+    "en": {
+      "title": "Choosing Astra Linux images for builds and runtime",
+      "intro": "Separate building the toolchain, compiling the application and checking the final container.",
+      "rows": [
+        [
+          "Build an application with an existing toolchain",
+          "Choose the language and a compatible version. Start with the Go image for an ordinary Go service."
+        ],
+        [
+          "Build Go, Node.js or Python itself",
+          "The build-utils images provide toolchain build dependencies. You can usually skip this step if a suitable compiler is already available."
+        ],
+        [
+          "Use Java or Docker in CI",
+          "Select a JDK variant for Java. For Docker, determine whether a client is sufficient or your CI must allow a separate daemon."
+        ],
+        [
+          "Run an infrastructure component",
+          "Check web servers and databases independently. Plan diagnostics for minimal images without relying on an in-container shell."
+        ]
+      ],
+      "case": "Test two stages with a Go service",
+      "steps": [
+        "Build the same commit with pinned Go and dependency versions. Record the target architecture and whether CGO is enabled.",
+        "Copy the binary into a test runtime image. Check shared libraries, trusted roots and configuration files separately.",
+        "Start with the intended application permissions. Check startup, a sample request and connectivity to a test HTTPS endpoint."
+      ],
+      "example": "The service starts but its first HTTPS request fails certificate verification. Compare the trust stores in the two images and inspect the server chain. Keep TLS verification enabled.",
+      "limit": "Compare image sizes after both pass the same functional checks. The scratch-based NGINX image serves a web server and is not a general Go runtime."
+    }
+  }
+}

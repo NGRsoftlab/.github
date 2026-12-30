@@ -16,6 +16,7 @@ HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
 sys.path.insert(0,str(ROOT))
 from scripts import catalog as c
+from portal import seo
 
 def decode(s):
     return html.unescape(s).strip()
@@ -112,28 +113,51 @@ def card(lang):
 
 
 def publish(data, out):
-    """Build the original homepage plus a shareable English entry point."""
+    """Emit only active collections. Pages uploads a fresh directory on each run."""
+    out.mkdir(exist_ok=True, parents=True)
     for lang in LANGUAGES:
-        target = out if lang == 'ru' else out / lang
-        target.mkdir(exist_ok=True, parents=True)
         filename, png = card(lang)
         (out / filename).write_bytes(png)
-        (target / 'index.html').write_text(render(data, lang), encoding='utf-8')
+    for lang, group, url in seo.pages(data, LANGUAGES):
+        target = out / url.removeprefix(BASE_URL)
+        target.mkdir(exist_ok=True, parents=True)
+        (target / 'index.html').write_text(render(data, lang, group), encoding='utf-8')
+    (out / 'sitemap.xml').write_bytes(seo.sitemap(data, LANGUAGES))
 
 
-def render(data, lang='ru'):
-    page = (HERE/'template.html').read_text(encoding='utf-8')
-    fields = dict(LANGUAGES[lang], IMAGE=BASE_URL + card(lang)[0])
-    for key, value in fields.items():
-        page = page.replace('%%' + key + '%%', html.escape(value, quote=True))
-    raw=json.dumps(data,ensure_ascii=False,separators=(',',':'),allow_nan=False)
-    safe=raw.replace('<','\\u003c').replace('>','\\u003e').replace('&','\\u0026')
-    for key,filename in [('LOGO','logo.png'),('CYR','fonts/manrope-cyrillic-wght-normal.woff2'),('LAT','fonts/manrope-latin-wght-normal.woff2')]:
-        page=page.replace('%%'+key+'%%',base64.b64encode((HERE/filename).read_bytes()).decode())
-    ofl=(HERE/'fonts/OFL.txt').read_text(encoding='utf-8')
-    page=page.replace('%%LICENSE%%',html.escape(ofl)).replace('%%ART%%',(HERE/'core.svg').read_text(encoding='utf-8'))
-    if page.count('%%DATA%%')!=1: raise ValueError('Missing data slot')
-    return page.replace('%%DATA%%',safe)
+def safe_json(data):
+    raw = json.dumps(data, ensure_ascii=False, separators=(',', ':'), allow_nan=False)
+    return raw.replace('<', r'\u003c').replace('>', r'\u003e').replace('&', r'\u0026')
+
+
+def render(data, lang='ru', group=None):
+    page = (HERE / 'template.html').read_text(encoding='utf-8')
+    localized = {key: dict(info, IMAGE=BASE_URL + card(key)[0]) for key, info in LANGUAGES.items()}
+    fields = dict(localized[lang], SOCIAL_TITLE='NGR Softlab Engineering')
+    items = data.get('projects', [])
+    if group:
+        topic = seo.TOPICS[group][lang]
+        title, description = topic['title'], topic['intro']
+        fields.update(TITLE=title+' · NGR Softlab', SOCIAL_TITLE=title+' · NGR Softlab',
+                      URL=fields['URL']+seo.suffix(group), DESCRIPTION=description)
+        items = [p for p in items if p['group'] == group and p['name'] in seo.names_for(group)]
+        page = page.split('<body', 1)[0] + seo.topic_body(group, data, items, LANGUAGES, lang)
+    else:
+        if page.count('%%DATA%%') != 1:
+            raise ValueError('Missing data slot')
+    slots = {key: html.escape(value, quote=True) for key, value in fields.items()}
+    if not group:
+        slots.update(seo.static_content(data, lang, LANGUAGES))
+        slots.update(DATA=safe_json(data), LOCALIZED=safe_json(localized),
+                     ART=(HERE/'core.svg').read_text(encoding='utf-8'))
+    schema = safe_json(seo.article(fields, items)) if group else seo.structured(fields, items)
+    slots.update(SCHEMA=schema, ALTERNATES=seo.alternates(LANGUAGES, group))
+    for key, filename in [('LOGO','logo.png'), ('CYR','fonts/manrope-cyrillic-wght-normal.woff2'),
+                          ('LAT','fonts/manrope-latin-wght-normal.woff2')]:
+        slots[key] = base64.b64encode((HERE/filename).read_bytes()).decode()
+    slots['LICENSE'] = html.escape((HERE/'fonts/OFL.txt').read_text(encoding='utf-8'))
+    # Never treat descriptions or titles from GitHub as a second template.
+    return re.sub(r'%%([A-Z_]+)%%', lambda match: slots[match[1]], page)
 
 
 if __name__=='__main__':

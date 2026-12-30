@@ -4,8 +4,10 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>%%TITLE%%</title>
 <meta name="description" content="%%DESCRIPTION%%">
+<link rel="canonical" href="%%URL%%">
+%%ALTERNATES%%
 <meta property="og:site_name" content="NGR Softlab">
-<meta property="og:title" content="NGR Softlab Engineering">
+<meta property="og:title" content="%%SOCIAL_TITLE%%">
 <meta property="og:description" content="%%DESCRIPTION%%">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="%%LOCALE%%">
@@ -16,7 +18,7 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="%%ALT%%">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="NGR Softlab Engineering">
+<meta name="twitter:title" content="%%SOCIAL_TITLE%%">
 <meta name="twitter:description" content="%%DESCRIPTION%%">
 <meta name="twitter:image" content="%%IMAGE%%">
 <meta name="twitter:image:alt" content="%%ALT%%">
@@ -51,30 +53,84 @@ dialog{background:var(--pane);color:var(--ink);width:min(510px,92vw);border-radi
 @media(max-width:680px){.wrap{width:90%}.hero .wrap{display:flex;flex-direction:column}.intro{width:100%;padding:32px 0 0}h1{font-size:clamp(44px,12.7vw,60px)}.overline{font-size:10px;margin-bottom:12px}.intro p{margin:14px 0 18px}.art{position:relative;height:clamp(175px,50vw,240px);width:100%;right:0;margin:6px auto 10px}.art svg{width:100%;height:104%}.tools .button{min-height:30px;background:none;border:0;padding:0}.tools .button span{display:none}.tools{gap:15px}.brand img{width:137px}.grid{grid-template-columns:minmax(0,1fr);gap:12px}.controls{display:grid;grid-template-columns:1fr 1fr}.control{font-size:13px}.search{grid-column:1/-1;width:100%}.stat+.stat{padding-left:9px;margin-left:9px}.stat .ico{width:15px}.stat{gap:5px}.card{min-height:197px;padding:19px}.filters{gap:6px}.filters button{padding:6px 11px;font-size:12px}#projects{padding-top:26px;scroll-margin-top:-17px}.line{gap:8px;flex-wrap:wrap}.panel{padding-left:16px;padding-right:16px}footer .wrap{flex-direction:column;align-items:flex-start;gap:22px}.reading .card{min-height:140px}kbd{display:none}header .wrap{gap:10px}.talk{padding-block:18px}.line small{font-size:11px}.block h2{font-size:25px}dialog{padding:21px}}
 @media(max-width:380px){.stat .ico{display:none}.tools{gap:11px}.brand img{width:126px}.control select{padding-left:7px;padding-right:23px}.sel .ico{right:6px}}
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+html[lang=ru] .guide-bar [lang=en],html[lang=en] .guide-bar [lang=ru]{display:none}
+.guide,.back,.modal-guide{color:var(--accent)}
+.filter-row{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:22px 0}
+.filter-row .filters{margin:0}
+.guide-bar{position:relative;flex:none;z-index:3}
+.guide-bar summary,.guide-bar #direct{display:flex;align-items:center;gap:9px;color:var(--accent);font-size:14px;font-weight:750;cursor:pointer;list-style:none;padding:7px 0}
+.guide-bar summary::-webkit-details-marker{display:none}
+.guide-bar summary:after{content:'';border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(45deg);width:6px;height:6px;margin:-3px 4px 0 0}
+.guide-bar [open] summary:after{transform:rotate(225deg);margin-top:4px}
+.guide-menu{position:absolute;right:0;top:calc(100% + 6px);background:var(--pane);border:1px solid var(--line);border-radius:16px;box-shadow:0 14px 32px var(--shadow);width:min(410px,90vw);padding:7px;max-height:52vh;overflow-y:auto}
+.guide-menu a{display:block;font-weight:650;font-size:14px;padding:12px;border-radius:10px}
+.guide-menu a:hover,.guide-menu a:focus-visible{background:var(--hover)}
+.modal-guide{display:block;font-weight:700;font-size:14px;margin-bottom:17px}
+.modal-guide:hover,.back:hover,#direct:hover{text-decoration:underline}
+.topic .overline{text-transform:uppercase}
+.topic .topic-intro h1{max-width:1020px;font-size:clamp(34px,4.2vw,56px);text-wrap:balance}
+.manual section h2{font-size:clamp(22px,2.1vw,30px);letter-spacing:-.03em;line-height:1.28;margin-bottom:17px}
+.manual table{width:100%;border:1px solid var(--line);border-spacing:0;overflow:hidden;border-radius:16px;font-size:15px;text-align:left;background:var(--pane);table-layout:fixed}
+.manual thead th{padding:14px 21px;color:var(--accent);font-size:14px;background:var(--tile)}
+.manual thead th:first-child{width:28%}
+.manual thead th:nth-child(2){width:29%}
+.manual td,.manual tbody th{vertical-align:top;padding:20px 21px;border-top:1px solid var(--line);overflow-wrap:anywhere}
+.manual td,.manual ol,.manual .caution p{color:var(--text)}
+.manual td a{display:block;color:var(--accent);font-weight:750;margin-bottom:4px}
+.manual td a:hover{text-decoration:underline}
+.manual .experiment{margin:42px 0 25px}
+.manual ol{list-style:none;counter-reset:step;padding:0;max-width:920px}
+.manual li{counter-increment:step;position:relative;padding-left:47px;margin:18px 0;min-height:32px}
+.manual li:before{content:counter(step);position:absolute;left:0;top:0;width:30px;height:30px;display:grid;place-items:center;color:var(--accent);font-weight:800;border-radius:9px;background:var(--tile)}
+.manual .caution{max-width:920px}
+.manual .caution h2{font-size:20px;margin-bottom:8px}
+@media(max-width:980px){.filter-row{flex-direction:column;align-items:flex-start;gap:8px;margin:15px 0}.guide-menu{right:auto;left:0}}
+@media(max-width:760px){.manual table,.manual tbody,.manual tr,.manual th,.manual td{display:block}.manual thead{position:absolute;clip-path:inset(100%);height:1px;width:1px;overflow:hidden}.manual td,.manual tbody th{padding:0 15px 10px;border:none}.manual tbody th{font-size:16px;padding-top:16px}.manual tr+tr{border-top:1px solid var(--line)}.manual tr{padding-bottom:6px}.manual .experiment{margin-top:30px}.manual li{padding-left:39px}}
+.card.static{min-height:180px}
+.static .bottom{flex-wrap:wrap}
+.static h3 a:after{content:'';position:absolute;inset:0;border-radius:16px}
+.static .guide{position:relative}
+#mode{font-size:21px;width:32px}
+.guide{white-space:normal;overflow-wrap:anywhere}
+.guide:hover,.back:hover,.static h3 a:hover{text-decoration:underline}
+.card-head .repo-link{position:relative;align-self:flex-start;margin-left:auto;color:var(--muted);padding:4px;line-height:1}
+.card-head .repo-link:hover{color:var(--accent)}
+html:not(.interactive) :is(.controls,#lang,#theme,#menu,#more,#allposts){display:none}
+.interactive .static-lang{display:none}
+.topic main{padding-top:32px}
+.topic-intro{padding:34px 0 30px}
+.topic h1{font-size:clamp(36px,5vw,62px);letter-spacing:-.052em;line-height:1.13;max-width:980px}
+.topic-intro p{font-size:clamp(17px,2vw,21px);margin-top:18px;color:var(--text);max-width:860px}
+.topic aside{padding:24px 28px;border-radius:16px;border:1px solid var(--line);background:linear-gradient(112deg,var(--pane),var(--hero));margin-bottom:36px}
+.topic aside h2{font-size:20px;letter-spacing:-.025em;color:var(--accent)}
+.topic aside p{max-width:930px;margin-top:10px;color:var(--text);line-height:1.65}
+.topic .title{margin-bottom:22px}
+@media(max-width:680px){.topic aside{padding:19px}.topic .tools .button{display:flex}.topic h1{overflow-wrap:anywhere}.topic-intro{padding:24px 0}.card.static{min-height:165px}}
 </style>
+<script type="application/ld+json" id="schema">%%SCHEMA%%</script>
 </head>
 <body id="top">
 <header><div class="wrap row between">
 <a class="brand" href="#top"><img alt="NGR Softlab" src="data:image/png;base64,%%LOGO%%"></a>
-<nav id="nav"></nav>
-<div class="tools"><button id="lang" aria-label="Switch language">EN</button><button id="theme"></button><a class="button" id="gh" href="https://github.com/NGRsoftlab" aria-label="GitHub" target="_blank" rel="noopener"></a><button id="menu" aria-controls="nav" aria-expanded="false"></button></div>
+<nav id="nav">%%INITIAL_NAV%%</nav>
+<div class="tools">%%OTHER_LANG%%<button id="lang" aria-label="Switch language">EN</button><button id="theme"></button><a class="button" id="gh" href="https://github.com/NGRsoftlab" aria-label="GitHub" target="_blank" rel="noopener">GitHub</a><button id="menu" aria-controls="nav" aria-expanded="false"></button></div>
 </div></header>
 <main>
 <section class="hero"><div class="wrap">
 <div class="intro"><div class="overline">OPEN SOURCE</div><h1>NGR Softlab <span>Engineering</span></h1>
-<p id="lead"></p><div class="metrics" id="metrics"></div></div>
+<p id="lead">%%LEAD%%</p><div class="metrics" id="metrics"></div></div>
 <div class="art" aria-hidden="true">%%ART%%</div></div></section>
 <div class="wrap">
 <section id="projects">
-<div class="row between catalog-head"><div class="title"><h2 id="cat"></h2><span class="count" id="count" aria-live="polite"></span></div>
+<div class="row between catalog-head"><div class="title"><h2 id="cat">%%CAT%%</h2><span class="count" id="count" aria-live="polite">%%COUNT%%</span></div>
 <div class="controls"><label class="control search"><span id="glass"></span><input type="search" id="q" autocomplete="off"><kbd>/</kbd></label><div class="control sel"><select id="langFilter"></select></div><div class="control sel"><select id="sort"></select></div></div></div>
-<div class="filters" id="filters"></div><div class="grid" id="grid"></div><button class="button more" id="more"></button>
+<div class="filter-row"><div class="filters" id="filters"></div>%%GUIDE_MENU%%</div><div class="grid" id="grid">%%ITEMS%%</div><button class="button more" id="more"></button>
 </section>
 <div class="columns">
-<section class="block" id="releases"><h2 id="reltitle"></h2><div class="panel" id="rellist"></div></section>
-<section class="block" id="discussions"><h2 id="distitle"></h2><div class="panel talk" id="talk"></div></section>
+<section class="block" id="releases"><h2 id="reltitle">%%RELTITLE%%</h2><div class="panel" id="rellist">%%RELEASES%%</div></section>
+<section class="block" id="discussions"><h2 id="distitle">%%DISTITLE%%</h2><div class="panel talk" id="talk">%%TALKS%%</div></section>
 </div>
-<section class="block" id="articles"><h2 id="readtitle"></h2><p id="readnote" class="fineprint"></p><div class="grid reading" id="reading"></div><button id="allposts" class="button more"></button></section>
+<section class="block" id="articles"><h2 id="readtitle">%%READTITLE%%</h2><p id="readnote" class="fineprint"></p><div class="grid reading" id="reading">%%ARTICLES%%</div><button id="allposts" class="button more"></button></section>
 </div>
 </main>
 <footer><div class="wrap row between"><a href="#top" class="brand"><img alt="NGR Softlab" src="data:image/png;base64,%%LOGO%%"></a><div class="row" id="links"></div></div></footer>
@@ -83,6 +139,7 @@ dialog{background:var(--pane);color:var(--ink);width:min(510px,92vw);border-radi
 <template id="manrope-license">%%LICENSE%%</template>
 <script>
 const db=%%DATA%%;
+const localized=%%LOCALIZED%%;
 const $=id=>document.getElementById(id), base='https://github.com/NGRsoftlab', board='https://github.com/orgs/NGRsoftlab/discussions';
 const esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
 const paths={
@@ -116,14 +173,33 @@ const catName=k=>t(...(categories[k]||categories.other)),addr=p=>base+'/'+p.name
 const projectIcon=p=>'<span class="box-icon">'+ic(Object.hasOwn(paths,p.name)?p.name:p.group)+'</span>';
 function stat(n,ru,en,icon){const x=n%100,k=n%10;return '<span class="stat">'+ic(icon)+'<b>'+n+'</b>'+t(ru[x>10&&x<15?2:k===1?0:k>=2&&k<=4?1:2],en+(n===1?'':'s'))+'</span>'}
 function bottom(p){return '<div class="bottom"><span><i class="langdot"></i>'+esc(p.lang)+'</span><span title="'+t('Звёзды','Stars')+'">'+ic('star')+p.stars+'</span><span title="'+t('Форки','Forks')+'">'+ic('fork')+p.forks+'</span></div>'}
+function manualFor(key){
+ return Array.from(document.querySelectorAll('.guide-menu a')).find(el=>el.dataset.key===key)
+}
+function updateManual(){
+ const menu=$('manuals'),direct=$('direct');
+ if(!menu)return;
+ const page=manualFor(group);
+ menu.open=false;
+ menu.hidden=!!page;
+ direct.hidden=!page;
+ if(page){
+  direct.href=page.href;
+  direct.title=page.querySelector('[lang="'+lang+'"]').textContent;
+  direct.textContent=t('Читать руководство','Read guide')+' →';
+ }
+}
+document.addEventListener('click',e=>{if($('manuals')&&!e.target.closest('#manuals'))$('manuals').open=false});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('manuals')?.open){$('manuals').open=false;$('manuals').querySelector('summary').focus()}});
 function renderProjects(){
+ updateManual();
  const q=$('q').value.trim().toLowerCase().split(/\s+/).filter(Boolean),l=$('langFilter').value;
  let items=db.projects.filter(p=>(group==='all'||p.group===group)&&(!l||p.lang===l)&&q.every(s=>[p.name,p.ru,p.en,p.lang,catName(p.group),p.guide?.ru,p.guide?.en].join(' ').toLowerCase().includes(s)));
  if($('sort').value==='alpha')items.sort((a,b)=>a.name.localeCompare(b.name));
  if($('sort').value==='fresh')items.sort((a,b)=>b.updated.localeCompare(a.updated));
  $('count').textContent=items.length;
  $('filters').innerHTML=Object.keys(categories).filter(k=>k==='all'||db.projects.some(p=>p.group===k)).map(k=>'<button data-group="'+k+'" class="'+(k===group?'active':'')+'" aria-pressed="'+(k===group)+'">'+catName(k)+'</button>').join('');
- $('grid').innerHTML=items.slice(0,limit).map(p=>'<article class="card"><div class="card-head">'+projectIcon(p)+'<h3><button data-name="'+esc(p.name)+'" aria-haspopup="dialog">'+esc(p.name)+'</button></h3>'+ic('arrow')+'</div><p>'+esc(p[lang])+'</p>'+bottom(p)+'</article>').join('')||'<div class="empty"><p>'+t('По этим условиям проектов нет.','No projects match your filters.')+'</p><button id="reset" class="button">'+t('Сбросить фильтры','Clear filters')+'</button></div>';
+ $('grid').innerHTML=items.slice(0,limit).map(p=>'<article class="card"><div class="card-head">'+projectIcon(p)+'<h3><button data-name="'+esc(p.name)+'" aria-haspopup="dialog">'+esc(p.name)+'</button></h3>'+'<a class="repo-link" href="'+esc(addr(p))+'" aria-label="'+esc(p.name)+' · GitHub" target="_blank" rel="noopener">'+ic('arrow')+'</a></div><p>'+esc(p[lang])+'</p>'+bottom(p)+'</article>').join('')||'<div class="empty"><p>'+t('По этим условиям проектов нет.','No projects match your filters.')+'</p><button id="reset" class="button">'+t('Сбросить фильтры','Clear filters')+'</button></div>';
  $('more').hidden=limit>=items.length;
  $('more').innerHTML=t('Показать ещё','Show more')+' '+Math.max(0,Math.min(6,items.length-limit))+' '+ic('down')
 }
@@ -131,6 +207,14 @@ function reset(){limit=6;renderProjects()}
 function modal(p){
  const dlg=$('info'),url=addr(p),command='git clone '+url+'.git';
  $('body').innerHTML='<div class="row between">'+projectIcon(p)+'<button id="dismiss" aria-label="'+t('Закрыть','Close')+'">'+ic('close')+'</button></div><h2 id="modalName">'+esc(p.name)+'</h2><p>'+catName(p.group)+' · '+esc(p[lang])+'</p>'+bottom(p)+'<div class="row">'+external(url,ic('github')+t('Репозиторий','Repository'),'button primary')+(p.guide?external(url+'#'+encodeURIComponent(p.guide.anchor),esc(p.guide[lang])+ic('arrow'),'button'):'')+'</div><p>'+t('Клонировать по HTTPS','Clone over HTTPS')+'</p><div class="clone"><code>'+esc(command)+'</code><button id="copy" aria-label="'+t('Копировать','Copy')+'">'+ic('copy')+'</button></div><div class="fineprint">'+(p.updated?t('Последний push','Last push')+' · '+esc(p.updated)+' UTC':'')+'</div>';
+ const page=manualFor(p.group);
+ if(page){
+  const a=document.createElement('a');
+  a.className='modal-guide';
+  a.href=page.href;
+  a.textContent=page.querySelector('[lang="'+lang+'"]').textContent+' →';
+  $('body').querySelector('.bottom').after(a);
+ }
  $('dismiss').onclick=()=>dlg.close();
  $('copy').onclick=async()=>{try{await navigator.clipboard.writeText(command);$('copy').textContent=t('Готово','Copied')}catch{const range=document.createRange();range.selectNodeContents(dlg.querySelector('code'));const sel=window.getSelection();sel.removeAllRanges();sel.addRange(range);$('copy').textContent=t('Выделено','Selected')}};
  dlg.showModal()
@@ -149,7 +233,17 @@ function appearance(){
 }
 function render(){
  document.documentElement.lang=lang;
- document.title='NGR Softlab Engineering · '+t('Открытые разработки','Open source projects');
+ const info=localized[lang];
+ document.title=info.TITLE;
+ document.querySelector('link[rel=canonical]').href=info.URL;
+ for(const [name,value] of Object.entries({'og:url':info.URL,'og:locale':info.LOCALE,'og:image':info.IMAGE,'og:image:alt':info.ALT,'og:description':info.DESCRIPTION,'twitter:image':info.IMAGE,'twitter:image:alt':info.ALT,'twitter:description':info.DESCRIPTION,'description':info.DESCRIPTION})){
+  document.querySelector('meta[property="'+name+'"],meta[name="'+name+'"]').content=value;
+ }
+ const schema=JSON.parse($('schema').textContent);
+ Object.assign(schema,{name:info.TITLE,url:info.URL,inLanguage:lang,description:info.DESCRIPTION});
+ schema.mainEntity.itemListElement.forEach((v,i)=>v.description=db.projects[i][lang]);
+ $('schema').textContent=JSON.stringify(schema).replaceAll('<','\\u003c');
+ document.querySelectorAll('.guide-menu a').forEach(el=>el.href=el.dataset[lang]);
  $('gh').innerHTML=ic('github')+'<span>GitHub</span>';
  $('lang').textContent=t('EN','RU');$('lang').setAttribute('aria-label',t('Switch to English','Переключить на русский'));
  $('menu').innerHTML=ic('menu');$('menu').setAttribute('aria-label',t('Меню','Menu'));
@@ -202,4 +296,5 @@ $('q').oninput=reset;$('sort').onchange=reset;$('langFilter').onchange=reset;
 document.addEventListener('keydown',e=>{if(e.key==='/'&&!e.ctrlKey&&!e.metaKey&&document.activeElement!==$('q')&&!$('info').open){e.preventDefault();$('q').focus()}if(e.key==='Escape')toggle(false)});
 document.querySelectorAll('.sel').forEach(el=>el.insertAdjacentHTML('beforeend',ic('down')));
 render();
+document.documentElement.classList.add('interactive');
 </script></body></html>
