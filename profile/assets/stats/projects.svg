@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="145" height="36" viewBox="0 0 145 36" role="img" aria-label="Projects 28">
+  <title>Projects 28</title>
+  <rect width="145" height="36" rx="8" fill="#171120"/>
+  <path d="M105 0H137Q145 0 145 8V28Q145 36 137 36H105Z" fill="#6309D0"/>
+  <path d="M3 5h7l2 3h9v12H3z M3 11h18" transform="translate(9 9) scale(.75)" fill="none" stroke="#C9A6FF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <g font-family="Arial, Helvetica, sans-serif" fill="#FFFFFF">
+    <text x="33" y="22.5" font-size="12" font-weight="600">Projects</text>
+    <text x="125" y="23.5" font-size="16" font-weight="700" text-anchor="middle">28</text>
+  </g>
+</svg>
