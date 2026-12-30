@@ -1,0 +1,50 @@
+name: Update profile discussions
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '37 3 * * *'
+  discussion:
+    types: [created, edited, deleted, transferred, category_changed]
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/discussions.yml'
+      - 'tools/discussions/**'
+
+permissions:
+  contents: write
+  discussions: read
+
+concurrency:
+  group: profile-catalog
+  cancel-in-progress: false
+
+jobs:
+  discussions:
+    if: github.repository == 'NGRsoftlab/.github' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: main
+      - name: Run offline tests
+        run: python3 -B -m unittest discover -s tools/discussions -v
+      - name: Read public Engineering Insights
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 -B tools/discussions/refresh.py
+      - name: Publish only changed profile text
+        shell: bash
+        run: |
+          set -euo pipefail
+          git add -- profile/README.md profile/README.ru.md
+          if git diff --cached --quiet; then
+            echo "Profile discussions are up to date"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Refresh Engineering Insights discussions"
+          git push origin HEAD:main
