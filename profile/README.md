@@ -12,6 +12,12 @@
 
 
 
+| Тестирование | Примеры на Go |
+|---|---|
+| [Выбрать сценарий проверки SIEM](https://github.com/NGRsoftlab/Eventra#что-можно-проверить) · Eventra | [Подключиться к Active Directory](https://github.com/NGRsoftlab/ldapper#quick-start) · ldapper |
+| [Создать шесть файлов за минуту](https://github.com/NGRsoftlab/FileStorm#первая-задача) · FileStorm | [Отправить персонализированные письма](https://github.com/NGRsoftlab/mailer#bulk-send) · mailer |
+| [Развернуть Allure Hub в Docker](https://github.com/NGRsoftlab/Allure-Hub#быстрый-старт) · Allure-Hub | [Передать и проверить файл по SSH](https://github.com/NGRsoftlab/rexec#quick-start) · rexec |
+
 **28 проектов** · Раскройте раздел, чтобы выбрать инструмент.
 
 <details>
@@ -110,6 +116,12 @@ We build cybersecurity software at **NGR Softlab**. Here you can find tools we u
 ## Project catalog
 
 <!-- catalog:start -->
+
+| Testing tools | Go examples |
+|---|---|
+| [Explore SIEM test scenarios](https://github.com/NGRsoftlab/Eventra#что-можно-проверить) · Eventra | [Connect to Active Directory](https://github.com/NGRsoftlab/ldapper#quick-start) · ldapper |
+| [Generate six files in a minute](https://github.com/NGRsoftlab/FileStorm#первая-задача) · FileStorm | [Send personalized email in bulk](https://github.com/NGRsoftlab/mailer#bulk-send) · mailer |
+| [Host Allure reports with Docker](https://github.com/NGRsoftlab/Allure-Hub#быстрый-старт) · Allure-Hub | [Upload and verify a file via SSH](https://github.com/NGRsoftlab/rexec#quick-start) · rexec |
 
 **28 projects** · Expand a section to explore the tools.
 

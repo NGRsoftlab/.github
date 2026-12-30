@@ -8,6 +8,12 @@
 
 <!-- catalog:start -->
 
+| Тестирование | Примеры на Go |
+|---|---|
+| [Выбрать сценарий проверки SIEM](https://github.com/NGRsoftlab/Eventra#что-можно-проверить) · Eventra | [Подключиться к Active Directory](https://github.com/NGRsoftlab/ldapper#quick-start) · ldapper |
+| [Создать шесть файлов за минуту](https://github.com/NGRsoftlab/FileStorm#первая-задача) · FileStorm | [Отправить персонализированные письма](https://github.com/NGRsoftlab/mailer#bulk-send) · mailer |
+| [Развернуть Allure Hub в Docker](https://github.com/NGRsoftlab/Allure-Hub#быстрый-старт) · Allure-Hub | [Передать и проверить файл по SSH](https://github.com/NGRsoftlab/rexec#quick-start) · rexec |
+
 **28 проектов** · Раскройте раздел, чтобы выбрать инструмент.
 
 <details>
