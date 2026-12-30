@@ -41,7 +41,7 @@
 | [mailer](https://github.com/NGRsoftlab/mailer) | Отправляйте письма параллельно через пул SMTP-соединений. | Go |
 | [ngr-nested](https://github.com/NGRsoftlab/ngr-nested) | Читайте и изменяйте данные во вложенных структурах Go. | Go |
 | [ngr-dbpool](https://github.com/NGRsoftlab/ngr-dbpool) | Повторно используйте подключения к базам данных. | Go |
-| [ngr-cacher](https://github.com/NGRsoftlab/ngr-cacher) | Кешируйте данные приложения в памяти. | Go |
+| [ngr-cacher](https://github.com/NGRsoftlab/ngr-cacher) | Lib with little in-memory cacher | Go |
 | [ngr-logging](https://github.com/NGRsoftlab/ngr-logging) | Ведите журналы в разных Go-сервисах через общий интерфейс. | Go |
 
 </details>

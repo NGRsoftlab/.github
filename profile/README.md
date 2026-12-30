@@ -41,7 +41,7 @@ We build cybersecurity software at **NGR Softlab**. Here you can find tools we u
 | [mailer](https://github.com/NGRsoftlab/mailer) | Send email concurrently over a pool of SMTP connections. | Go |
 | [ngr-nested](https://github.com/NGRsoftlab/ngr-nested) | Read and update nested data structures in Go. | Go |
 | [ngr-dbpool](https://github.com/NGRsoftlab/ngr-dbpool) | Cache database connections for reuse. | Go |
-| [ngr-cacher](https://github.com/NGRsoftlab/ngr-cacher) | Cache application data in memory. | Go |
+| [ngr-cacher](https://github.com/NGRsoftlab/ngr-cacher) | Lib with little in-memory cacher | Go |
 | [ngr-logging](https://github.com/NGRsoftlab/ngr-logging) | Use a common logging interface across Go services. | Go |
 
 </details>
