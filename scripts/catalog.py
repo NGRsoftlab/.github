@@ -487,9 +487,13 @@ def feedback_block(lang):
         "Public issue. Omit secrets, customer data and vulnerability details.",
         "Заявка будет публичной. Не указывайте секреты, данные заказчиков и детали уязвимостей.",
     )[lang]
-    lines = [FEEDBACK_BEGIN, (
-        "Each link opens a draft for a public issue in [NGRsoftlab/.github](" + URL + "/.github/issues).",
-        "Каждая ссылка открывает черновик публичной заявки в [NGRsoftlab/.github](" + URL + "/.github/issues).",
+    guide = ("README.md", "README.ru.md")[lang]
+    label = ("Where to report a bug, suggest a change or get help",
+             "Куда сообщить об ошибке, предложить правку или обратиться за помощью")[lang]
+    link = f"{URL}/.github/blob/main/profile/community/{guide}"
+    lines = [FEEDBACK_BEGIN, f"**[{label}]({link})**", "", (
+        "The three links below open drafts for public issues in [NGRsoftlab/.github](" + URL + "/.github/issues).",
+        "Три ссылки ниже открывают черновики публичных заявок в [NGRsoftlab/.github](" + URL + "/.github/issues).",
     )[lang], ""]
     for label, title, prompt in FEEDBACK[lang]:
         fields = "\n\n".join(f"**{line}**\n" for line in prompt.split("\n\n"))
@@ -541,6 +545,60 @@ def update_feedback(text, lang):
     return prefix + end + tail
 
 
+CAREERS_BEGIN = "<!-- careers:start -->"
+CAREERS_END = "<!-- careers:end -->"
+EMPLOYER = "https://hh.ru/employer/5403296"
+CAREER_EXAMPLES = (
+    ("Eventra", "что-можно-проверить",
+     "How can we test a SIEM using synthetic events?",
+     "Как проверить SIEM на тестовых событиях?"),
+    ("ldapper", "shipped-adapters",
+     "How can one Go API support Active Directory, OpenLDAP and FreeIPA?",
+     "Как работать с Active Directory, OpenLDAP и FreeIPA через единый API на Go?"),
+    ("Allure-Hub", "подключение-gitlab-ci",
+     "How can we save Allure reports from GitLab CI and compare test runs across branches?",
+     "Как сохранять отчёты Allure из GitLab CI и сравнивать прогоны разных веток?"),
+)
+
+
+def careers_block(rows, lang):
+    available = {entry[1].casefold(): entry[1] for group in rows.values() for entry in group}
+    lines = [CAREERS_BEGIN, ("## Careers at NGR Softlab", "## Карьера в NGR Softlab")[lang], ""]
+    examples = []
+    for project, anchor, en, ru in CAREER_EXAMPLES:
+        name = available.get(project.casefold())
+        if name:
+            examples.append(f"- {(en, ru)[lang]} → [{name}]({URL}/{name}#{anchor})")
+    if examples:
+        intro = ("Explore the problems our engineers work on through our open-source projects.",
+                 "Познакомьтесь с задачами наших инженеров на примере открытых проектов.")[lang]
+        lines += [intro, "", *examples, ""]
+    jobs = ("Jobs on hh.ru", "Вакансии на hh.ru")[lang]
+    about = ("About NGR Softlab", "О компании")[lang]
+    lines += [f"**[{jobs}]({EMPLOYER})** · [{about}](https://www.ngrsoftlab.ru/about)", CAREERS_END]
+    return "\n".join(lines)
+
+
+def update_careers(text, rows, lang):
+    # The inline Russian copy precedes the only catalog end marker in the English profile.
+    if text.count(END) != 1:
+        raise ValueError("Check catalog markers before updating careers")
+    prefix, _, tail = text.partition(END)
+    start, stop = CAREERS_BEGIN, CAREERS_END
+    block = careers_block(rows, lang)
+    if start in tail or stop in tail:
+        if tail.count(start) != 1 or tail.count(stop) != 1 or tail.index(start) >= tail.index(stop):
+            raise ValueError("Check careers markers")
+        tail = tail.partition(start)[0] + block + tail.partition(stop)[2]
+    else:
+        heading = ("## Get involved\n", "## Как поучаствовать\n")[lang]
+        if tail.count(heading) != 1:
+            print("Custom footer left unchanged. Check careers placement.")
+            return text
+        tail = tail.replace(heading, block + "\n\n" + heading, 1)
+    return prefix + END + tail
+
+
 def update_profiles(rows, releases=(), metrics=None):
     paths = [ROOT / "profile" / name for name in ("README.md", "README.ru.md")]
     old = [p.read_text(encoding="utf-8") for p in paths]
@@ -550,6 +608,7 @@ def update_profiles(rows, releases=(), metrics=None):
         for lang, text in enumerate(old)
     ]
     en, ru = update_feedback(en, 0), update_feedback(ru, 1)
+    en, ru = update_careers(en, rows, 0), update_careers(ru, rows, 1)
     en, ru = seasonal.apply(en, ru)
     updated = [embed_language(en, ru), ru]
     assets = {}
