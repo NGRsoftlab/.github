@@ -1,0 +1,47 @@
+name: Update project catalog
+
+on:
+  schedule:
+    - cron: '17 3 * * *'
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/catalog.yml'
+      - 'scripts/**'
+      - 'profile/README*.md'
+      - 'tests/**'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: profile-catalog
+  cancel-in-progress: false
+
+jobs:
+  catalog:
+    if: github.repository == 'NGRsoftlab/.github' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: main
+      - name: Run offline tests
+        run: python3 -B -m unittest discover -s tests -v
+      - name: Refresh catalog from public metadata
+        run: python3 -B scripts/catalog.py
+      - name: Publish only changed profile files
+        shell: bash
+        run: |
+          set -euo pipefail
+          git add -- profile/README.md profile/README.ru.md
+          if git diff --cached --quiet; then
+            echo "Catalog is up to date"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Refresh public project catalog"
+          git push origin HEAD:main
