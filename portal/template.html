@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="ru" data-theme="dark">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>NGR Softlab Engineering · Открытые разработки</title>
+<meta name="description" content="Инструменты NGR Softlab для информационной безопасности, тестирования и инфраструктуры. Открытые проекты, релизы и инженерные статьи.">
+<meta property="og:title" content="NGR Softlab Engineering">
+<meta property="og:description" content="Открытые инструменты, инженерные публикации и релизы NGR Softlab.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#0e0d15">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 134 114'%3E%3Cpath fill='%238347FF' d='M0 0H29L50 25H23V89H63V62L87 89V114H0ZM50 0H134V114H108L87 89H111V25H71V51L50 27Z'/%3E%3C/svg%3E">
+<style>
+@font-face{font-family:Manrope;src:url(data:font/woff2;base64,%%LAT%%);font-weight:200 800;font-display:swap}
+@font-face{font-family:Manrope;src:url(data:font/woff2;base64,%%CYR%%);font-weight:200 800;unicode-range:U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116;font-display:swap}
+*{box-sizing:border-box}html{--bg:#0e0d15;--pane:#171620;--header:#0d0c14;--ink:#f7f6fc;--text:#bdb9ce;--muted:#a19cb2;--line:#302d40;--accent:#bb96ff;--tile:#2c2046;--purple:#7930ec;--hover:#201c2f;--shadow:#080710;--hero:#110d1f;--grad:#a375ff;color-scheme:dark;scroll-padding-top:94px;scroll-behavior:smooth}
+html[data-theme=light]{--bg:#f8f8fc;--pane:#fff;--header:#fff;--ink:#17122d;--text:#4d475f;--muted:#655e78;--line:#e1ddec;--accent:#6309d0;--tile:#efe7ff;--purple:#660dd5;--hover:#f6f1ff;--shadow:#2e136619;--hero:#f4efff;--grad:#7215ee;color-scheme:light}
+body{margin:0;font:500 15px/1.55 Manrope,Arial,sans-serif;background:var(--bg);color:var(--ink);font-variant-numeric:tabular-nums}a,button,input,select{font:inherit;color:inherit}a{text-decoration:none}a:hover{color:var(--accent)}button,select{cursor:pointer}button,input,select{border:none;background:none}button{padding:0}button:hover{color:var(--accent)}[hidden]{display:none!important}:focus-visible{outline:2px solid var(--accent);outline-offset:3px}input:focus-visible,select:focus-visible{outline:none}.control:focus-within{box-shadow:0 0 0 2px var(--accent)}
+h1,h2,h3,p{margin:0}h1,h2,h3{line-height:1.13}h2{font-size:clamp(25px,2.4vw,34px);letter-spacing:-.047em;font-weight:800}h3{font-size:20px;letter-spacing:-.03em}
+.wrap{width:min(1180px,88%);margin:auto}.row,.controls,nav,.tools,.stat,.title,.card-head,.bottom,.control,.filters,.button,.metrics,.brand{display:flex;align-items:center}.between{justify-content:space-between}.ico{height:19px;width:19px;flex:none;vertical-align:middle}
+header{height:74px;background:var(--header);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}header .wrap{height:100%;gap:24px}.brand img{width:170px;height:auto;display:block}.brand{flex:none}
+[data-theme=light] .brand img{filter:brightness(.15)}nav{gap:31px;color:var(--text);font-size:14px;font-weight:650}nav a{white-space:nowrap}nav .ico,.tiny{width:15px;height:15px}
+.tools{gap:18px;font-size:14px;font-weight:700}.tools button{height:36px;display:grid;place-items:center}.tools #lang{min-width:28px}.tools #menu{display:none}.button{justify-content:center;gap:8px;min-height:40px;padding:0 15px;border:1px solid var(--line);border-radius:10px;font-weight:700;font-size:14px;background:var(--pane)}.button:hover,.control:hover{border-color:var(--accent)}.button.primary,.filters button.active{background:var(--purple);color:white;border-color:transparent}.button.primary:hover{background:#782bed}
+.hero{position:relative;overflow:hidden;background:radial-gradient(ellipse at 74% 44%,#7524d52a,transparent 46%),linear-gradient(112deg,var(--bg) 10%,var(--hero));border-bottom:1px solid var(--line)}
+.hero .wrap{position:relative}.intro{position:relative;width:52%;padding:48px 0 45px;z-index:1}.overline{display:flex;align-items:center;gap:10px;font-weight:800;font-size:11px;letter-spacing:.18em;color:var(--accent);margin-bottom:15px}.overline:before{content:'';display:block;height:2px;width:24px;background:currentColor}
+h1{font-size:clamp(54px,5.25vw,77px);line-height:1.02;letter-spacing:-.065em;font-weight:800}h1 span{display:block;padding-bottom:.22em;margin-bottom:-.22em;color:var(--accent);background:linear-gradient(95deg,var(--grad),#caa8ff 75%);background-clip:text;-webkit-background-clip:text;-webkit-text-fill-color:transparent}[data-theme=light] h1 span{background-image:linear-gradient(95deg,#5705b8,#9956f9)}
+.intro p{max-width:535px;color:var(--text);font-size:clamp(16px,1.35vw,19px);margin:18px 0 26px;line-height:1.55}.metrics{gap:0;flex-wrap:wrap}.stat{gap:8px;font-size:14px;color:var(--text);white-space:nowrap}.stat+.stat{margin-left:21px;padding-left:21px;border-left:1px solid var(--line)}.stat .ico{color:var(--accent)}.stat b{font-size:19px;color:var(--ink);font-weight:800}
+.art{position:absolute;width:64%;height:100%;right:-6.6%;top:0;display:grid;place-items:center;mask-image:linear-gradient(90deg,transparent 2%,black 22%,black 82%,transparent)}.art svg{width:100%;height:100%;position:absolute;overflow:visible}
+#projects{padding-top:40px;scroll-margin-top:-36px}.title{gap:13px}.count{font-size:14px;font-weight:750;color:var(--accent);border-radius:8px;background:var(--tile);padding:3px 10px}.controls{gap:10px;justify-content:flex-end;flex:1}
+.control{position:relative;color:var(--muted);gap:10px;border:1px solid var(--line);border-radius:10px;background:var(--pane);height:44px;padding:0 13px;font-size:14px}.search{width:clamp(215px,22vw,320px)}input{width:100%;min-width:0;color:var(--ink);padding:0}input::placeholder{color:var(--muted)}select{appearance:none;min-width:0;padding:0 32px 0 12px;color:var(--text);height:100%;width:100%;font-weight:600;z-index:1}option{background:var(--pane);color:var(--ink)}.control.sel{padding:0}.sel .ico{position:absolute;right:11px;height:15px;width:15px;pointer-events:none}
+kbd{font:13px monospace;border:1px solid var(--line);padding:2px 6px;border-radius:4px}.filters{gap:8px;flex-wrap:wrap;margin:23px 0 21px}.filters button{font-size:13px;font-weight:650;border:1px solid var(--line);padding:7px 15px;border-radius:24px;color:var(--text);line-height:1.45}.filters button:hover:not(.active){border-color:var(--accent);color:var(--ink)}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.card{padding:22px;border-radius:16px;border:1px solid var(--line);background:var(--pane);display:flex;flex-direction:column;min-height:222px;transition:transform .15s;position:relative}.card:hover,.card:focus-within{border-color:var(--accent);background:var(--hover);transform:translateY(-2px)}.card-head{gap:13px}.card h3{min-width:0;overflow-wrap:anywhere}.card h3 button{font-weight:800;letter-spacing:-.035em;text-align:left}.card h3 button:after{content:'';position:absolute;inset:0;border-radius:16px}.box-icon{width:44px;height:44px;display:grid;place-items:center;border-radius:12px;background:var(--tile);color:var(--accent);flex:none}.box-icon .ico{width:24px;height:24px}.card-head>.ico{margin-left:auto;color:var(--muted);align-self:flex-start}.card p{margin:15px 0 18px;font-size:14px;line-height:1.6;color:var(--text);flex:1}.bottom{border-top:1px solid var(--line);padding-top:14px;gap:14px;font-size:13px;color:var(--muted);font-weight:650}.bottom span{display:inline-flex;align-items:center;gap:6px}.bottom span:first-child{margin-right:auto;color:var(--text)}.bottom .ico{width:16px;height:16px}.langdot{height:8px;width:8px;background:var(--accent);border-radius:100%}.more{margin:24px auto 0;background:transparent}.empty{grid-column:1/-1;text-align:center;padding:32px}.empty .button{margin:15px auto 0}
+.block{padding-top:54px;margin-top:50px;border-top:1px solid var(--line);scroll-margin-top:-49px}.columns{display:grid;grid-template-columns:1fr 1fr;gap:30px}.panel{margin-top:22px;border:1px solid var(--line);border-radius:16px;background:var(--pane);padding:5px 22px}.line{display:flex;align-items:center;gap:12px;padding:17px 0;border-bottom:1px solid var(--line);font-size:14px;font-weight:700;overflow-wrap:anywhere}.line:last-child{border:0}.line b{flex:1}.line small,.by{font-size:12px;color:var(--muted);font-weight:600}.line .ico{color:var(--accent);width:16px}.tag{color:var(--accent);background:var(--tile);font-size:12px;border-radius:6px;padding:3px 7px}.talk h3{font-size:21px;line-height:1.45;max-width:480px;margin:12px 0 22px}.talk{padding:22px;display:block}.talk .line{padding-bottom:0}.talk a,.reading a{display:block}.readtitle{font-weight:750;font-size:17px;line-height:1.4;margin:6px 0}.reading{margin-top:23px}.reading .card{min-height:160px}.reading .card a:after{content:'';position:absolute;inset:0}.reading .by{margin-top:auto;padding-top:13px}.fineprint{color:var(--muted);font-size:13px;margin-top:12px}
+footer{padding:30px 0;margin-top:68px;border-top:1px solid var(--line);color:var(--text);font-weight:650;font-size:14px}footer .row{gap:24px;flex-wrap:wrap}footer .brand img{width:143px}
+dialog{background:var(--pane);color:var(--ink);width:min(510px,92vw);border-radius:20px;border:1px solid var(--line);padding:27px;box-shadow:0 18px 60px var(--shadow)}dialog::backdrop{background:#090514a8;backdrop-filter:blur(4px)}dialog h2{font-size:28px;margin-top:16px;overflow-wrap:anywhere}dialog p{margin:14px 0 20px;color:var(--text)}dialog .row{gap:10px;flex-wrap:wrap}dialog .bottom{margin-bottom:16px}.clone{background:var(--bg);border:1px solid var(--line);border-radius:10px;margin:10px 0 18px;padding:12px;display:flex;align-items:center;gap:12px}.clone code{font-size:12px;overflow-wrap:anywhere;flex:1}.clone button{color:var(--accent);font-size:13px}
+@media(max-width:1050px){.wrap{width:92%}.controls{gap:7px}nav{gap:17px}.tools{gap:11px}.brand img{width:145px}.stat+.stat{padding-left:12px;margin-left:12px}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.intro{width:56%}.art{right:-9%}.intro p{max-width:440px}}
+@media(max-width:875px){.tools #menu{display:grid}header{height:64px}nav{position:absolute;top:100%;width:100%;left:0;padding:18px 5%;background:var(--header);border-bottom:1px solid var(--line);display:none;align-items:flex-start}nav.open{display:flex;flex-direction:column}.catalog-head{align-items:flex-start;flex-direction:column;gap:18px}.controls{width:100%}.search{flex:1}.columns{grid-template-columns:1fr}.stat{font-size:12px;gap:5px}.stat b{font-size:16px}.art{width:60%}.intro p{font-size:15px}.filters{margin:18px 0}.art svg{height:auto}.block{padding-top:36px;margin-top:38px;scroll-margin-top:-30px}}
+@media(max-width:680px){.wrap{width:90%}.hero .wrap{display:flex;flex-direction:column}.intro{width:100%;padding:32px 0 0}h1{font-size:clamp(44px,12.7vw,60px)}.overline{font-size:10px;margin-bottom:12px}.intro p{margin:14px 0 18px}.art{position:relative;height:clamp(175px,50vw,240px);width:100%;right:0;margin:6px auto 10px}.art svg{width:100%;height:104%}.tools .button{min-height:30px;background:none;border:0;padding:0}.tools .button span{display:none}.tools{gap:15px}.brand img{width:137px}.grid{grid-template-columns:minmax(0,1fr);gap:12px}.controls{display:grid;grid-template-columns:1fr 1fr}.control{font-size:13px}.search{grid-column:1/-1;width:100%}.stat+.stat{padding-left:9px;margin-left:9px}.stat .ico{width:15px}.stat{gap:5px}.card{min-height:197px;padding:19px}.filters{gap:6px}.filters button{padding:6px 11px;font-size:12px}#projects{padding-top:26px;scroll-margin-top:-17px}.line{gap:8px;flex-wrap:wrap}.panel{padding-left:16px;padding-right:16px}footer .wrap{flex-direction:column;align-items:flex-start;gap:22px}.reading .card{min-height:140px}kbd{display:none}header .wrap{gap:10px}.talk{padding-block:18px}.line small{font-size:11px}.block h2{font-size:25px}dialog{padding:21px}}
+@media(max-width:380px){.stat .ico{display:none}.tools{gap:11px}.brand img{width:126px}.control select{padding-left:7px;padding-right:23px}.sel .ico{right:6px}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+</style>
+</head>
+<body id="top">
+<header><div class="wrap row between">
+<a class="brand" href="#top"><img alt="NGR Softlab" src="data:image/png;base64,%%LOGO%%"></a>
+<nav id="nav"></nav>
+<div class="tools"><button id="lang" aria-label="Switch language">EN</button><button id="theme"></button><a class="button" id="gh" href="https://github.com/NGRsoftlab" aria-label="GitHub" target="_blank" rel="noopener"></a><button id="menu" aria-controls="nav" aria-expanded="false"></button></div>
+</div></header>
+<main>
+<section class="hero"><div class="wrap">
+<div class="intro"><div class="overline">OPEN SOURCE</div><h1>NGR Softlab <span>Engineering</span></h1>
+<p id="lead"></p><div class="metrics" id="metrics"></div></div>
+<div class="art" aria-hidden="true">%%ART%%</div></div></section>
+<div class="wrap">
+<section id="projects">
+<div class="row between catalog-head"><div class="title"><h2 id="cat"></h2><span class="count" id="count" aria-live="polite"></span></div>
+<div class="controls"><label class="control search"><span id="glass"></span><input type="search" id="q" autocomplete="off"><kbd>/</kbd></label><div class="control sel"><select id="langFilter"></select></div><div class="control sel"><select id="sort"></select></div></div></div>
+<div class="filters" id="filters"></div><div class="grid" id="grid"></div><button class="button more" id="more"></button>
+</section>
+<div class="columns">
+<section class="block" id="releases"><h2 id="reltitle"></h2><div class="panel" id="rellist"></div></section>
+<section class="block" id="discussions"><h2 id="distitle"></h2><div class="panel talk" id="talk"></div></section>
+</div>
+<section class="block" id="articles"><h2 id="readtitle"></h2><p id="readnote" class="fineprint"></p><div class="grid reading" id="reading"></div><button id="allposts" class="button more"></button></section>
+</div>
+</main>
+<footer><div class="wrap row between"><a href="#top" class="brand"><img alt="NGR Softlab" src="data:image/png;base64,%%LOGO%%"></a><div class="row" id="links"></div></div></footer>
+<dialog id="info" aria-labelledby="modalName"><div id="body"></div></dialog>
+<noscript>Для поиска по проектам включите JavaScript или откройте <a href="https://github.com/NGRsoftlab">GitHub NGR Softlab</a>.</noscript>
+<template id="manrope-license">%%LICENSE%%</template>
+<script>
+const db=%%DATA%%;
+const $=id=>document.getElementById(id), base='https://github.com/NGRsoftlab', board='https://github.com/orgs/NGRsoftlab/discussions';
+const esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
+const paths={
+ star:'M12 2l3 6.4 7 1-5 5 1.2 7L12 18l-6.2 3.4 1.2-7-5-5 7-1Z',
+ folder:'M3 5h7l2 3h9v12H3z M3 11h18',tag:'M3 3h10l9 9-10 10-9-9ZM8 7a1 1 0 1 0 .1 0',
+ fork:'M6 3a2 2 0 1 0 .1 0M18 3a2 2 0 1 0 .1 0M12 17a2 2 0 1 0 .1 0M6 7v2q0 3 3 3h6q3 0 3-3V7M12 12v5',
+ sun:'M12 7a5 5 0 1 1-.01 0M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1 1m12 12 1 1M5 19l1-1M18 6l1-1',
+ moon:'M20 15A9 9 0 0 1 9 4a9 9 0 1 0 11 11Z',
+ menu:'M3 6h18M3 12h18M3 18h18',close:'M5 5l14 14M5 19L19 5',arrow:'M6 18L18 6M6 6h12v12',down:'M6 9l6 6 6-6',
+ glass:'M10 3a7 7 0 1 0 .01 0M15 15l6 6',copy:'M9 9h12v12H9zM15 6V3H3v12h3',
+ testing:'M2 12h5l3-9 4 18 3-9h5',FileStorm:'M6 2h8l5 5v6M14 2v6h5M6 2v20h6M2 9h6M1 13h7M3 17h5M19 12l-5 6h4l-1 5 5-7h-4z',
+ 'Allure-Hub':'M4 20V10m5 10V4m5 16v-6m5 6V7M2 21h20',
+ Eventra:'M12 2L3 6v5q0 7 9 11 9-4 9-11V6zM5 12h4l2-4 3 8 2-4h3',
+ mailer:'M2 5h20v14H2zM2 5l10 8L22 5',access:'M9 2h6v6H9zM3 16h6v6H3zM15 16h6v6h-6zM12 8v4M6 16v-4h12v4',
+ backend:'M8 6l-6 6 6 6M16 6l6 6-6 6M14 3l-4 18',
+ data:'M3 5q9-6 18 0v14q-9 6-18 0zM3 5q9 6 18 0M3 12q9 6 18 0',
+ devops:'M3 5h18v14H3zM6 9l3 3-3 3M12 15h5',
+ astra:'M12 2L2 7l10 5 10-5zM2 12l10 5 10-5M2 17l10 5 10-5',
+ pulsar:'M12 2v20M2 12h20M5 5l14 14M5 19L19 5M12 6a6 6 0 1 0 .1 0',
+ github:'M12 .7a11.5 11.5 0 0 0-3.63 22.41c.58.1.79-.25.79-.56v-2.16c-3.2.7-3.88-1.36-3.88-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.74.4-1.25.73-1.54-2.56-.29-5.25-1.28-5.25-5.7 0-1.25.45-2.29 1.19-3.1-.12-.29-.52-1.47.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.78 0c2.2-1.49 3.16-1.18 3.16-1.18.64 1.58.24 2.76.12 3.05.74.81 1.18 1.85 1.18 3.1 0 4.43-2.69 5.4-5.26 5.69.42.36.78 1.06.78 2.14v3.16c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .7Z'
+};
+const ic=name=>'<svg class="ico" aria-hidden="true" viewBox="0 0 24 24" fill="'+(name==='github'?'currentColor':'none')+'" stroke="'+(name==='github'?'none':'currentColor')+'" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"><path d="'+(paths[name]||paths.backend)+'"/></svg>';
+const external=(url,title,cls='')=>'<a class="'+cls+'" href="'+esc(url)+'" target="_blank" rel="noopener noreferrer">'+title+'</a>';
+const read=k=>{try{return localStorage.getItem('ngr.eng.'+k)}catch{return null}},save=(k,v)=>{try{localStorage.setItem('ngr.eng.'+k,v)}catch{}};
+let lang=read('language')==='en'?'en':'ru',dark=read('theme')!=='light',group='all',limit=6,showAll=false;
+const t=(ru,en)=>lang==='ru'?ru:en;
+const categories={all:['Все','All'],testing:['Тестирование','Testing'],access:['Доступ','Access'],backend:['Бэкенд','Backend'],data:['Данные','Data'],devops:['DevOps','DevOps'],astra:['Astra Linux','Astra Linux'],other:['Прочее','Other']};
+const catName=k=>t(...(categories[k]||categories.other)),addr=p=>base+'/'+p.name;
+const projectIcon=p=>'<span class="box-icon">'+ic(Object.hasOwn(paths,p.name)?p.name:p.group)+'</span>';
+function stat(n,ru,en,icon){const x=n%100,k=n%10;return '<span class="stat">'+ic(icon)+'<b>'+n+'</b>'+t(ru[x>10&&x<15?2:k===1?0:k>=2&&k<=4?1:2],en+(n===1?'':'s'))+'</span>'}
+function bottom(p){return '<div class="bottom"><span><i class="langdot"></i>'+esc(p.lang)+'</span><span title="'+t('Звёзды','Stars')+'">'+ic('star')+p.stars+'</span><span title="'+t('Форки','Forks')+'">'+ic('fork')+p.forks+'</span></div>'}
+function renderProjects(){
+ const q=$('q').value.trim().toLowerCase().split(/\s+/).filter(Boolean),l=$('langFilter').value;
+ let items=db.projects.filter(p=>(group==='all'||p.group===group)&&(!l||p.lang===l)&&q.every(s=>[p.name,p.ru,p.en,p.lang,catName(p.group),p.guide?.ru,p.guide?.en].join(' ').toLowerCase().includes(s)));
+ if($('sort').value==='alpha')items.sort((a,b)=>a.name.localeCompare(b.name));
+ if($('sort').value==='fresh')items.sort((a,b)=>b.updated.localeCompare(a.updated));
+ $('count').textContent=items.length;
+ $('filters').innerHTML=Object.keys(categories).filter(k=>k==='all'||db.projects.some(p=>p.group===k)).map(k=>'<button data-group="'+k+'" class="'+(k===group?'active':'')+'" aria-pressed="'+(k===group)+'">'+catName(k)+'</button>').join('');
+ $('grid').innerHTML=items.slice(0,limit).map(p=>'<article class="card"><div class="card-head">'+projectIcon(p)+'<h3><button data-name="'+esc(p.name)+'" aria-haspopup="dialog">'+esc(p.name)+'</button></h3>'+ic('arrow')+'</div><p>'+esc(p[lang])+'</p>'+bottom(p)+'</article>').join('')||'<div class="empty"><p>'+t('По этим условиям проектов нет.','No projects match your filters.')+'</p><button id="reset" class="button">'+t('Сбросить фильтры','Clear filters')+'</button></div>';
+ $('more').hidden=limit>=items.length;
+ $('more').innerHTML=t('Показать ещё','Show more')+' '+Math.max(0,Math.min(6,items.length-limit))+' '+ic('down')
+}
+function reset(){limit=6;renderProjects()}
+function modal(p){
+ const dlg=$('info'),url=addr(p),command='git clone '+url+'.git';
+ $('body').innerHTML='<div class="row between">'+projectIcon(p)+'<button id="dismiss" aria-label="'+t('Закрыть','Close')+'">'+ic('close')+'</button></div><h2 id="modalName">'+esc(p.name)+'</h2><p>'+catName(p.group)+' · '+esc(p[lang])+'</p>'+bottom(p)+'<div class="row">'+external(url,ic('github')+t('Репозиторий','Repository'),'button primary')+(p.guide?external(url+'#'+encodeURIComponent(p.guide.anchor),esc(p.guide[lang])+ic('arrow'),'button'):'')+'</div><p>'+t('Клонировать по HTTPS','Clone over HTTPS')+'</p><div class="clone"><code>'+esc(command)+'</code><button id="copy" aria-label="'+t('Копировать','Copy')+'">'+ic('copy')+'</button></div><div class="fineprint">'+(p.updated?t('Последний push','Last push')+' · '+esc(p.updated)+' UTC':'')+'</div>';
+ $('dismiss').onclick=()=>dlg.close();
+ $('copy').onclick=async()=>{try{await navigator.clipboard.writeText(command);$('copy').textContent=t('Готово','Copied')}catch{const range=document.createRange();range.selectNodeContents(dlg.querySelector('code'));const sel=window.getSelection();sel.removeAllRanges();sel.addRange(range);$('copy').textContent=t('Выделено','Selected')}};
+ dlg.showModal()
+}
+function renderArticles(){
+ $('readtitle').textContent=t('Инженерные публикации','Engineering insights');
+ $('readnote').textContent=t('Статьи команды и обзоры в СМИ','Team articles and media reviews in Russian');
+ $('reading').innerHTML=db.articles.slice(0,showAll?undefined:3).map(a=>'<article class="card"><div class="row between"><span class="pill tag">'+(a.group==='team'?'NGR Softlab':t('СМИ','Media'))+'</span>'+ic('arrow')+'</div><h3 class="readtitle">'+external(a.url,esc(a[lang]))+'</h3><div class="by">'+esc(a['source_'+lang])+'</div></article>').join('');
+ $('allposts').textContent=showAll?t('Свернуть','Show fewer'):t('Все публикации','All articles')+' ('+db.articles.length+')';$('allposts').hidden=db.articles.length<=3;
+}
+function appearance(){
+ document.documentElement.dataset.theme=dark?'dark':'light';
+ $('theme').innerHTML=ic(dark?'sun':'moon');
+ $('theme').title=dark?t('Светлая тема','Light mode'):t('Тёмная тема','Dark mode');
+ $('theme').setAttribute('aria-label',$('theme').title)
+}
+function render(){
+ document.documentElement.lang=lang;
+ document.title='NGR Softlab Engineering · '+t('Открытые разработки','Open source projects');
+ $('gh').innerHTML=ic('github')+'<span>GitHub</span>';
+ $('lang').textContent=t('EN','RU');$('lang').setAttribute('aria-label',t('Switch to English','Переключить на русский'));
+ $('menu').innerHTML=ic('menu');$('menu').setAttribute('aria-label',t('Меню','Menu'));
+ $('nav').innerHTML=[['projects','Проекты','Projects'],['releases','Релизы','Releases'],['articles','Публикации','Articles'],['discussions','Обсуждения','Discussions']].map(([key,ru,en])=>'<a href="#'+key+'">'+t(ru,en)+'</a>').join('');
+ $('lead').textContent=t('Открытые инструменты для информационной безопасности, тестирования и инфраструктуры.','Open source tools for cybersecurity, software testing and infrastructure.');
+ $('metrics').innerHTML=stat(db.projects.length,['проект','проекта','проектов'],'project','folder')+stat(db.projects.reduce((v,p)=>v+p.stars,0),['звезда','звезды','звёзд'],'star','star')+stat(db.total,['релиз','релиза','релизов'],'release','tag');
+ $('cat').textContent=t('Каталог проектов','Project catalog');$('glass').innerHTML=ic('glass');
+ $('q').placeholder=t('Поиск по проектам','Search projects');$('q').setAttribute('aria-label',$('q').placeholder);
+ const l=$('langFilter').value,sort=$('sort').value;
+ $('langFilter').replaceChildren(new Option(t('Все языки','All languages'),''));for(const v of [...new Set(db.projects.map(p=>p.lang))].sort())$('langFilter').add(new Option(v,v));
+ $('langFilter').value=l;$('langFilter').setAttribute('aria-label',t('Язык проекта','Project language'));
+ $('sort').replaceChildren(new Option(t('По звёздам','Most stars'),'stars'),new Option(t('По названию','Name'),'alpha'),new Option(t('По обновлению','Recently pushed'),'fresh'));
+ $('sort').value=sort||'stars';$('sort').setAttribute('aria-label',t('Сортировка','Sort order'));
+ $('reltitle').textContent=t('Последние релизы','Latest releases');
+ $('rellist').innerHTML=db.releases.map(r=>external(r.url,'<b>'+esc(r.name)+'</b><span class="tag">'+esc(r.tag)+'</span><small>'+esc(r.date)+'</small>'+ic('arrow'),'line')).join('')||t('Нет опубликованных релизов.','No published releases.');
+ $('distitle').textContent=t('Обсуждения на GitHub','GitHub Discussions');
+ $('talk').innerHTML=db.talks.map(r=>'<div class="by">Engineering Insights · '+esc(r[lang+'Date'])+'</div><h3>'+external(board+'/'+r.number,esc(r[lang])+' '+ic('arrow'))+'</h3>').join('')+
+ '<div class="row" style="gap:10px;flex-wrap:wrap">'+external(board,t('Все обсуждения','All discussions')+ic('arrow'),'button')+external(board+'/categories/q-a',t('Вопросы и ответы','Q&A')+ic('arrow'),'button')+'</div>';
+ $('links').innerHTML=external('https://www.ngrsoftlab.ru/',t('Сайт компании','Company')+' ↗︎')+external(base+'/.github/blob/main/profile/community/README'+t('.ru','')+'.md',t('Как поучаствовать','Get involved')+' ↗︎')+external('https://hh.ru/employer/5403296',t('Вакансии','Careers')+' ↗︎');
+ renderProjects();renderArticles();appearance()
+}
+$('lang').onclick=()=>{lang=lang==='ru'?'en':'ru';save('language',lang);render()};
+$('theme').onclick=()=>{dark=!dark;save('theme',dark?'dark':'light');appearance()};
+function toggle(state){$('nav').classList.toggle('open',state);$('menu').setAttribute('aria-expanded',String(state));$('menu').innerHTML=ic(state?'close':'menu')}
+$('menu').onclick=()=>toggle(!$('nav').classList.contains('open'));$('nav').onclick=()=>toggle(false);
+$('more').onclick=()=>{limit+=6;renderProjects()};
+$('allposts').onclick=()=>{showAll=!showAll;renderArticles()};
+$('filters').onclick=e=>{if(e.target.dataset.group){group=e.target.dataset.group;reset()}};
+$('grid').onclick=e=>{
+ const name=e.target.closest('button')?.dataset.name;
+ if(name)modal(db.projects.find(p=>p.name===name));
+ if(e.target.id==='reset'){$('q').value='';group='all';$('langFilter').value='';reset()}
+};
+$('info').onclick=e=>{if(e.target===$('info')){const b=e.target.getBoundingClientRect();if(e.clientX<b.left||e.clientX>b.right||e.clientY<b.top||e.clientY>b.bottom)e.target.close()}};
+$('q').oninput=reset;$('sort').onchange=reset;$('langFilter').onchange=reset;
+document.addEventListener('keydown',e=>{if(e.key==='/'&&!e.ctrlKey&&!e.metaKey&&document.activeElement!==$('q')&&!$('info').open){e.preventDefault();$('q').focus()}if(e.key==='Escape')toggle(false)});
+document.querySelectorAll('.sel').forEach(el=>el.insertAdjacentHTML('beforeend',ic('down')));
+render();
+</script></body></html>
