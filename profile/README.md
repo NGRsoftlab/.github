@@ -31,81 +31,93 @@
 | [Создать шесть файлов за минуту](https://github.com/NGRsoftlab/FileStorm#первая-задача) · FileStorm | [Отправить персонализированные письма](https://github.com/NGRsoftlab/mailer#bulk-send) · mailer |
 | [Развернуть Allure Hub в Docker](https://github.com/NGRsoftlab/Allure-Hub#быстрый-старт) · Allure-Hub | [Передать и проверить файл по SSH](https://github.com/NGRsoftlab/rexec#quick-start) · rexec |
 
-**28 проектов** · Раскройте раздел, чтобы выбрать инструмент.
+**Что хотите сделать?** · 28 проектов
 
 <details>
-<summary><img src="https://raw.githubusercontent.com/NGRsoftlab/.github/main/profile/assets/icons/testing.svg" width="20" height="20" alt=""> &nbsp;<strong>Тестирование систем защиты и QA</strong> · 4</summary>
+<summary><img src="https://raw.githubusercontent.com/NGRsoftlab/.github/main/profile/assets/icons/testing.svg" width="20" height="20" alt=""> &nbsp;<strong>Проверить систему защиты или сравнить прогоны тестов</strong> · 4</summary>
 
-| Проект | Назначение | Язык |
+| Проект | Задача | В README |
 |---|---|---|
-| [Eventra](https://github.com/NGRsoftlab/Eventra) | Генерируйте события и сетевой трафик для проверки SIEM и NDR. | Go |
-| [FileStorm](https://github.com/NGRsoftlab/FileStorm) | Создавайте файлы разных размеров и форматов для нагрузочных тестов. | Go |
-| [Allure-Hub](https://github.com/NGRsoftlab/Allure-Hub) | Храните отчёты Allure на своём сервере и сравнивайте прогоны разных веток. | Python |
-| [pulsar](https://github.com/NGRsoftlab/pulsar) | Создавайте нагрузку Syslog или NetFlow v5 из командной строки. Экспериментальный проект. | Go |
+| [Eventra](https://github.com/NGRsoftlab/Eventra) · Go | Проверить SIEM или NDR на тестовых событиях и трафике через веб-интерфейс. | [Быстрый старт](https://github.com/NGRsoftlab/Eventra#быстрый-старт) |
+| [FileStorm](https://github.com/NGRsoftlab/FileStorm) · Go | Проверить обработку потока файлов разных размеров и форматов. | [Выбор нагрузки](https://github.com/NGRsoftlab/FileStorm#выбор-нагрузки) |
+| [Allure-Hub](https://github.com/NGRsoftlab/Allure-Hub) · Python | Хранить историю отчётов Allure и сравнивать прогоны разных веток. | [GitLab CI](https://github.com/NGRsoftlab/Allure-Hub#подключение-gitlab-ci) |
+| [pulsar](https://github.com/NGRsoftlab/pulsar) · Go | Генерировать Syslog или NetFlow v5 из командной строки. Стадия pre-alpha. | [Пример запуска](https://github.com/NGRsoftlab/pulsar#usage) |
 
 </details>
 
 <details>
-<summary><img src="https://raw.githubusercontent.com/NGRsoftlab/.github/main/profile/assets/icons/access.svg" width="20" height="20" alt=""> &nbsp;<strong>Службы каталогов и удалённый доступ</strong> · 3</summary>
+<summary><img src="https://raw.githubusercontent.com/NGRsoftlab/.github/main/profile/assets/icons/access.svg" width="20" height="20" alt=""> &nbsp;<strong>Подключиться к LDAP или работать по SSH</strong> · 3</summary>
 
-| Проект | Назначение | Язык |
+| Проект | Задача | В README |
 |---|---|---|
-| [ldapper](https://github.com/NGRsoftlab/ldapper) | Подключайтесь к Active Directory, OpenLDAP и FreeIPA через единый API на Go. | Go |
-| [rexec](https://github.com/NGRsoftlab/rexec) | Выполняйте команды локально и по SSH, разбирайте результаты и передавайте файлы. | Go |
-| [ssh-executor](https://github.com/NGRsoftlab/ssh-executor) | Выполняйте команды и передавайте файлы по SSH. | Go |
+| [ldapper](https://github.com/NGRsoftlab/ldapper) · Go | Работать с Active Directory, OpenLDAP и FreeIPA через единый API на Go. | [Адаптеры LDAP](https://github.com/NGRsoftlab/ldapper#shipped-adapters) |
+| [rexec](https://github.com/NGRsoftlab/rexec) · Go | Выполнять команды локально и по SSH, передавать файлы по SCP или SFTP. | [Передача файлов](https://github.com/NGRsoftlab/rexec#file-transfers) |
+| [ssh-executor](https://github.com/NGRsoftlab/ssh-executor) · Go | Получить вывод удалённой команды или отправить файл по SCP через ssh-executor. | [Примеры SSH](https://github.com/NGRsoftlab/ssh-executor#examples) |
 
 </details>
 
 <details>
-<summary><img src="https://raw.githubusercontent.com/NGRsoftlab/.github/main/profile/assets/icons/backend.svg" width="20" height="20" alt=""> &nbsp;<strong>Библиотеки для бэкенда</strong> · 5</summary>
+<summary><img src="https://raw.githubusercontent.com/NGRsoftlab/.github/main/profile/assets/icons/backend.svg" width="20" height="20" alt=""> &nbsp;<strong>Добавить в сервис почту, кеш или логирование</strong> · 5</summary>
 
-| Проект | Назначение | Язык |
+| Проект | Задача | В README |
 |---|---|---|
-| [mailer](https://github.com/NGRsoftlab/mailer) | Отправляйте письма параллельно через пул SMTP-соединений. | Go |
-| [ngr-nested](https://github.com/NGRsoftlab/ngr-nested) | Читайте и изменяйте данные во вложенных структурах Go. | Go |
-| [ngr-dbpool](https://github.com/NGRsoftlab/ngr-dbpool) | Повторно используйте подключения к базам данных. | Go |
-| [ngr-cacher](https://github.com/NGRsoftlab/ngr-cacher) | Lib with little in-memory cacher | Go |
-| [ngr-logging](https://github.com/NGRsoftlab/ngr-logging) | Ведите журналы в разных Go-сервисах через общий интерфейс. | Go |
+| [mailer](https://github.com/NGRsoftlab/mailer) · Go | Отправлять письма параллельно через пул SMTP-соединений. | [Вложения](https://github.com/NGRsoftlab/mailer#attachments) |
+| [ngr-nested](https://github.com/NGRsoftlab/ngr-nested) · Go | Читать и изменять данные во вложенных структурах Go. | [Чтение JSON](https://github.com/NGRsoftlab/ngr-nested#func-fromjsonstring) |
+| [ngr-dbpool](https://github.com/NGRsoftlab/ngr-dbpool) · Go | Повторно использовать подключения к БД через sqlx. | [Пример с sqlx](https://github.com/NGRsoftlab/ngr-dbpool#example) |
+| [ngr-cacher](https://github.com/NGRsoftlab/ngr-cacher) · Go | Кешировать данные в памяти и задавать срок их хранения. | [Обновление кеша](https://github.com/NGRsoftlab/ngr-cacher#with-refresh-example) |
+| [ngr-logging](https://github.com/NGRsoftlab/ngr-logging) · Go | Унифицировать запись логов в Go-сервисах. | [Примеры](https://github.com/NGRsoftlab/ngr-logging#examples) |
 
 </details>
 
 <details>
-<summary><img src="https://raw.githubusercontent.com/NGRsoftlab/.github/main/profile/assets/icons/data.svg" width="20" height="20" alt=""> &nbsp;<strong>События и обработка данных</strong> · 3</summary>
+<summary><img src="https://raw.githubusercontent.com/NGRsoftlab/.github/main/profile/assets/icons/data.svg" width="20" height="20" alt=""> &nbsp;<strong>Передавать и обогащать события в Syslog, NATS и Logstash</strong> · 3</summary>
 
-| Проект | Назначение | Язык |
+| Проект | Задача | В README |
 |---|---|---|
-| [ngr-sysloger](https://github.com/NGRsoftlab/ngr-sysloger) | Отправляйте события в форматах Syslog и CEF. | Go |
-| [ngr-nats-client](https://github.com/NGRsoftlab/ngr-nats-client) | Публикуйте сообщения и управляйте потоками и потребителями NATS JetStream. | Go |
-| [ngr-logstash-filter-jetstream](https://github.com/NGRsoftlab/ngr-logstash-filter-jetstream) | Обогащайте события Logstash данными из JetStream KV. | Ruby |
+| [ngr-sysloger](https://github.com/NGRsoftlab/ngr-sysloger) · Go | Отправлять события Syslog из Go-сервиса с поддержкой формата CEF. | [Пример CEF](https://github.com/NGRsoftlab/ngr-sysloger#example-see-_test-files) |
+| [ngr-nats-client](https://github.com/NGRsoftlab/ngr-nats-client) · Go | Публиковать сообщения и управлять потоками и потребителями NATS JetStream. | [Группы потребителей](https://github.com/NGRsoftlab/ngr-nats-client#consumer-group) |
+| [ngr-logstash-filter-jetstream](https://github.com/NGRsoftlab/ngr-logstash-filter-jetstream) · Ruby | Обогащать события Logstash данными из JetStream KV. | [Чтение из KV](https://github.com/NGRsoftlab/ngr-logstash-filter-jetstream#basic-get-operations) |
 
 </details>
 
 <details>
-<summary><img src="https://raw.githubusercontent.com/NGRsoftlab/.github/main/profile/assets/icons/devops.svg" width="20" height="20" alt=""> &nbsp;<strong>Сборка и развёртывание</strong> · 2</summary>
+<summary><img src="https://raw.githubusercontent.com/NGRsoftlab/.github/main/profile/assets/icons/devops.svg" width="20" height="20" alt=""> &nbsp;<strong>Собрать образ или загрузить артефакты в Nexus</strong> · 2</summary>
 
-| Проект | Назначение | Язык |
+| Проект | Задача | В README |
 |---|---|---|
-| [Image-builder](https://github.com/NGRsoftlab/Image-builder) | Собирайте минимальные контейнерные образы с нуля. | Shell |
-| [Nexus-publisher-toolkit](https://github.com/NGRsoftlab/Nexus-publisher-toolkit) | Управляйте репозиториями и артефактами в Sonatype Nexus. | Shell |
+| [Image-builder](https://github.com/NGRsoftlab/Image-builder) · Shell | Собрать минимальный базовый образ Astra Linux с нуля. | [Инструкция](https://github.com/NGRsoftlab/Image-builder#how-to-work-with) |
+| [Nexus-publisher-toolkit](https://github.com/NGRsoftlab/Nexus-publisher-toolkit) · Shell | Управлять репозиториями и импортировать артефакты в Sonatype Nexus. | [Создание репозитория](https://github.com/NGRsoftlab/Nexus-publisher-toolkit#create-repositories) |
 
 </details>
 
 <details>
-<summary><img src="https://raw.githubusercontent.com/NGRsoftlab/.github/main/profile/assets/icons/astra.svg" width="20" height="20" alt=""> &nbsp;<strong>Контейнеры на Astra Linux</strong> · 11</summary>
+<summary><img src="https://raw.githubusercontent.com/NGRsoftlab/.github/main/profile/assets/icons/astra.svg" width="20" height="20" alt=""> &nbsp;<strong>Выбрать контейнер на Astra Linux</strong> · 11</summary>
 
-| Проект | Назначение | Язык |
+**Базовые образы для приложений**
+
+| Проект | Задача | В README |
 |---|---|---|
-| [Astra-golang-image](https://github.com/NGRsoftlab/Astra-golang-image) | Базовый образ Go. | Shell |
-| [Astra-python-image](https://github.com/NGRsoftlab/Astra-python-image) | Базовый образ Python. | Shell |
-| [Astra-nodejs-image](https://github.com/NGRsoftlab/Astra-nodejs-image) | Базовый образ Node.js. | Shell |
-| [Astra-axiomjdk-image](https://github.com/NGRsoftlab/Astra-axiomjdk-image) | Среда выполнения Java с Axiom JDK. | Shell |
-| [Astra-NGINX-scratch](https://github.com/NGRsoftlab/Astra-NGINX-scratch) | Минимальный образ NGINX на базе scratch. | Shell |
-| [Astra-apache-httpd](https://github.com/NGRsoftlab/Astra-apache-httpd) | Образ Apache HTTP Server. | Shell |
-| [Astra-postgrespro-image](https://github.com/NGRsoftlab/Astra-postgrespro-image) | Образ СУБД Postgres Pro. | Shell |
-| [Astra-docker-image](https://github.com/NGRsoftlab/Astra-docker-image) | Окружение Docker CLI и Docker-in-Docker. | Shell |
-| [Astra-golang-build-utils-image](https://github.com/NGRsoftlab/Astra-golang-build-utils-image) | Среда сборки проектов на Go. | Shell |
-| [Astra-python-build-utils-image](https://github.com/NGRsoftlab/Astra-python-build-utils-image) | Среда сборки проектов на Python. | Makefile |
-| [Astra-nodejs-build-utils-image](https://github.com/NGRsoftlab/Astra-nodejs-build-utils-image) | Среда сборки проектов на Node.js. | Makefile |
+| [Astra-golang-image](https://github.com/NGRsoftlab/Astra-golang-image) · Shell | Использовать базовый образ Go. | [Использование](https://github.com/NGRsoftlab/Astra-golang-image#how-to-use-this-image) |
+| [Astra-python-image](https://github.com/NGRsoftlab/Astra-python-image) · Shell | Использовать базовый образ Python. | [Python и pip](https://github.com/NGRsoftlab/Astra-python-image#extra-pip-and-python-args) |
+| [Astra-nodejs-image](https://github.com/NGRsoftlab/Astra-nodejs-image) · Shell | Использовать базовый образ Node.js. | [Использование](https://github.com/NGRsoftlab/Astra-nodejs-image#how-to-use-this-image) |
+| [Astra-axiomjdk-image](https://github.com/NGRsoftlab/Astra-axiomjdk-image) · Shell | Выбрать среду Java с Axiom JDK. | [Варианты образа](https://github.com/NGRsoftlab/Astra-axiomjdk-image#image-variants) |
+
+**Среды сборки**
+
+| Проект | Задача | В README |
+|---|---|---|
+| [Astra-golang-build-utils-image](https://github.com/NGRsoftlab/Astra-golang-build-utils-image) · Shell | Подготовить среду сборки для Go. | [Требования](https://github.com/NGRsoftlab/Astra-golang-build-utils-image#assembly-requirements) |
+| [Astra-python-build-utils-image](https://github.com/NGRsoftlab/Astra-python-build-utils-image) · Makefile | Подготовить среду сборки для Python. | [Переменные сборки](https://github.com/NGRsoftlab/Astra-python-build-utils-image#assembly-variables) |
+| [Astra-nodejs-build-utils-image](https://github.com/NGRsoftlab/Astra-nodejs-build-utils-image) · Makefile | Подготовить среду сборки для Node.js. | [Требования](https://github.com/NGRsoftlab/Astra-nodejs-build-utils-image#assembly-requirements) |
+
+**Серверы, базы данных и Docker**
+
+| Проект | Задача | В README |
+|---|---|---|
+| [Astra-NGINX-scratch](https://github.com/NGRsoftlab/Astra-NGINX-scratch) · Shell | Запустить NGINX в минимальном образе на базе scratch. | [Запуск NGINX](https://github.com/NGRsoftlab/Astra-NGINX-scratch#how-to-use-this-image) |
+| [Astra-apache-httpd](https://github.com/NGRsoftlab/Astra-apache-httpd) · Shell | Настроить Apache HTTP Server. | [Настройка](https://github.com/NGRsoftlab/Astra-apache-httpd#configuration) |
+| [Astra-postgrespro-image](https://github.com/NGRsoftlab/Astra-postgrespro-image) · Shell | Развернуть Postgres Pro в контейнере. | [Запуск СУБД](https://github.com/NGRsoftlab/Astra-postgrespro-image#how-to-run-this) |
+| [Astra-docker-image](https://github.com/NGRsoftlab/Astra-docker-image) · Shell | Использовать Docker CLI или Docker-in-Docker в CI. | [Пример для CI](https://github.com/NGRsoftlab/Astra-docker-image#how-to-use-in-ci) |
 
 </details>
 
@@ -144,11 +156,19 @@
 
 
 
-<!-- Здесь можно добавить ссылки на опубликованные инженерные статьи. -->
-
 ## Как поучаствовать
 
-Перед внедрением изучите README, лицензию и релизы проекта. Если нашли ошибку, укажите версию, минимальный пример и ожидаемый результат. Об уязвимостях сообщайте по закрытым каналам, указанным в проекте. Не публикуйте конфиденциальные данные в Issues.
+<!-- feedback:start -->
+Каждая ссылка открывает черновик публичной заявки в [NGRsoftlab/.github](https://github.com/NGRsoftlab/.github/issues).
+
+- [Сообщить о битой ссылке или ошибке в каталоге](https://github.com/NGRsoftlab/.github/issues/new?title=%D0%9F%D1%80%D0%B0%D0%B2%D0%BA%D0%B0%20%D0%BF%D1%80%D0%BE%D1%84%D0%B8%D0%BB%D1%8F&body=%3C%21--%20%D0%97%D0%B0%D1%8F%D0%B2%D0%BA%D0%B0%20%D0%B1%D1%83%D0%B4%D0%B5%D1%82%20%D0%BF%D1%83%D0%B1%D0%BB%D0%B8%D1%87%D0%BD%D0%BE%D0%B9.%20%D0%9D%D0%B5%20%D1%83%D0%BA%D0%B0%D0%B7%D1%8B%D0%B2%D0%B0%D0%B9%D1%82%D0%B5%20%D1%81%D0%B5%D0%BA%D1%80%D0%B5%D1%82%D1%8B%2C%20%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D0%B5%20%D0%B7%D0%B0%D0%BA%D0%B0%D0%B7%D1%87%D0%B8%D0%BA%D0%BE%D0%B2%20%D0%B8%20%D0%B4%D0%B5%D1%82%D0%B0%D0%BB%D0%B8%20%D1%83%D1%8F%D0%B7%D0%B2%D0%B8%D0%BC%D0%BE%D1%81%D1%82%D0%B5%D0%B9.%20--%3E%0A%0A%2A%2A%D0%A1%D1%81%D1%8B%D0%BB%D0%BA%D0%B0%20%D0%BD%D0%B0%20%D1%81%D1%82%D1%80%D0%B0%D0%BD%D0%B8%D1%86%D1%83%20%D0%B8%D0%BB%D0%B8%20%D0%BF%D1%80%D0%BE%D0%B5%D0%BA%D1%82%2A%2A%0A%0A%0A%2A%2A%D0%A0%D0%B0%D0%B7%D0%B4%D0%B5%D0%BB%20%D0%B8%20%D1%8F%D0%B7%D1%8B%D0%BA%2A%2A%0A%0A%0A%2A%2A%D0%A7%D1%82%D0%BE%20%D0%BD%D0%B5%20%D1%82%D0%B0%D0%BA%3F%2A%2A%0A%0A%0A%2A%2A%D0%9A%D0%B0%D0%BA%20%D0%B8%D1%81%D0%BF%D1%80%D0%B0%D0%B2%D0%B8%D1%82%D1%8C%20%D0%B8%D0%BB%D0%B8%20%D0%BA%D1%83%D0%B4%D0%B0%20%D0%B4%D0%BE%D0%BB%D0%B6%D0%BD%D0%B0%20%D0%B2%D0%B5%D1%81%D1%82%D0%B8%20%D1%81%D1%81%D1%8B%D0%BB%D0%BA%D0%B0%3F%2A%2A%0A%0A)
+- [Предложить статью](https://github.com/NGRsoftlab/.github/issues/new?title=%D0%A1%D1%82%D0%B0%D1%82%D1%8C%D1%8F%20%D0%B4%D0%BB%D1%8F%20%D0%BF%D1%80%D0%BE%D1%84%D0%B8%D0%BB%D1%8F&body=%3C%21--%20%D0%97%D0%B0%D1%8F%D0%B2%D0%BA%D0%B0%20%D0%B1%D1%83%D0%B4%D0%B5%D1%82%20%D0%BF%D1%83%D0%B1%D0%BB%D0%B8%D1%87%D0%BD%D0%BE%D0%B9.%20%D0%9D%D0%B5%20%D1%83%D0%BA%D0%B0%D0%B7%D1%8B%D0%B2%D0%B0%D0%B9%D1%82%D0%B5%20%D1%81%D0%B5%D0%BA%D1%80%D0%B5%D1%82%D1%8B%2C%20%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D0%B5%20%D0%B7%D0%B0%D0%BA%D0%B0%D0%B7%D1%87%D0%B8%D0%BA%D0%BE%D0%B2%20%D0%B8%20%D0%B4%D0%B5%D1%82%D0%B0%D0%BB%D0%B8%20%D1%83%D1%8F%D0%B7%D0%B2%D0%B8%D0%BC%D0%BE%D1%81%D1%82%D0%B5%D0%B9.%20--%3E%0A%0A%2A%2A%D0%9D%D0%B0%D0%B7%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%20%D0%B8%20%D0%BF%D1%83%D0%B1%D0%BB%D0%B8%D1%87%D0%BD%D0%B0%D1%8F%20%D1%81%D1%81%D1%8B%D0%BB%D0%BA%D0%B0%2A%2A%0A%0A%0A%2A%2A%D0%90%D0%B2%D1%82%D0%BE%D1%80%20%D0%B8%D0%BB%D0%B8%20%D0%B8%D0%B7%D0%B4%D0%B0%D0%BD%D0%B8%D0%B5%20%D0%B8%20%D1%8F%D0%B7%D1%8B%D0%BA%20%D0%BC%D0%B0%D1%82%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B0%2A%2A%0A%0A%0A%2A%2A%D0%9A%D0%B0%D0%BA%D1%83%D1%8E%20%D0%B8%D0%BD%D0%B6%D0%B5%D0%BD%D0%B5%D1%80%D0%BD%D1%83%D1%8E%20%D0%B7%D0%B0%D0%B4%D0%B0%D1%87%D1%83%20%D1%80%D0%B0%D0%B7%D0%B1%D0%B8%D1%80%D0%B0%D0%B5%D1%82%20%D1%81%D1%82%D0%B0%D1%82%D1%8C%D1%8F%3F%2A%2A%0A%0A%0A%2A%2A%D0%A1%D0%B2%D1%8F%D0%B7%D0%B0%D0%BD%D0%BD%D1%8B%D0%B9%20%D0%BF%D1%80%D0%BE%D0%B5%D0%BA%D1%82%20NGR%20Softlab%2C%20%D0%B5%D1%81%D0%BB%D0%B8%20%D0%B5%D1%81%D1%82%D1%8C%2A%2A%0A%0A)
+- [Рассказать об использовании инструмента](https://github.com/NGRsoftlab/.github/issues/new?title=%D0%9E%D0%BF%D1%8B%D1%82%20%D0%B8%D1%81%D0%BF%D0%BE%D0%BB%D1%8C%D0%B7%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D1%8F&body=%3C%21--%20%D0%97%D0%B0%D1%8F%D0%B2%D0%BA%D0%B0%20%D0%B1%D1%83%D0%B4%D0%B5%D1%82%20%D0%BF%D1%83%D0%B1%D0%BB%D0%B8%D1%87%D0%BD%D0%BE%D0%B9.%20%D0%9D%D0%B5%20%D1%83%D0%BA%D0%B0%D0%B7%D1%8B%D0%B2%D0%B0%D0%B9%D1%82%D0%B5%20%D1%81%D0%B5%D0%BA%D1%80%D0%B5%D1%82%D1%8B%2C%20%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D0%B5%20%D0%B7%D0%B0%D0%BA%D0%B0%D0%B7%D1%87%D0%B8%D0%BA%D0%BE%D0%B2%20%D0%B8%20%D0%B4%D0%B5%D1%82%D0%B0%D0%BB%D0%B8%20%D1%83%D1%8F%D0%B7%D0%B2%D0%B8%D0%BC%D0%BE%D1%81%D1%82%D0%B5%D0%B9.%20--%3E%0A%0A%2A%2A%D0%9F%D1%80%D0%BE%D0%B5%D0%BA%D1%82%20%D0%B8%20%D0%B2%D0%B5%D1%80%D1%81%D0%B8%D1%8F%2A%2A%0A%0A%0A%2A%2A%D0%9A%D0%B0%D0%BA%D1%83%D1%8E%20%D0%B7%D0%B0%D0%B4%D0%B0%D1%87%D1%83%20%D0%B2%D1%8B%20%D1%80%D0%B5%D1%88%D0%B0%D0%BB%D0%B8%3F%2A%2A%0A%0A%0A%2A%2A%D0%9A%D0%B0%D0%BA%20%D0%BF%D1%80%D0%B8%D0%BC%D0%B5%D0%BD%D0%B8%D0%BB%D0%B8%20%D0%B8%D0%BD%D1%81%D1%82%D1%80%D1%83%D0%BC%D0%B5%D0%BD%D1%82%3F%2A%2A%0A%0A%0A%2A%2A%D0%A7%D1%82%D0%BE%20%D0%B8%D0%B7%D0%BC%D0%B5%D0%BD%D0%B8%D0%BB%D0%BE%D1%81%D1%8C%3F%20%D0%94%D0%BE%D1%81%D1%82%D0%B0%D1%82%D0%BE%D1%87%D0%BD%D0%BE%20%D0%BE%D0%B1%D0%B5%D0%B7%D0%BB%D0%B8%D1%87%D0%B5%D0%BD%D0%BD%D0%BE%D0%B3%D0%BE%20%D0%BF%D1%80%D0%B8%D0%BC%D0%B5%D1%80%D0%B0.%2A%2A%0A%0A)
+
+**Нашли баг?** Откройте [репозиторий проекта](https://github.com/orgs/NGRsoftlab/repositories) и проверьте README и Issues. Укажите версию, минимальный пример, ожидаемый и фактический результат.
+
+**Безопасность** · Об уязвимостях сообщайте только по закрытому каналу проекта. Не публикуйте секреты и данные заказчиков.
+<!-- feedback:end -->
 
 </details>
 <!-- inline-ru:end -->
@@ -173,81 +193,93 @@ We build cybersecurity software at **NGR Softlab**. Here you can find tools we u
 | [Generate six files in a minute](https://github.com/NGRsoftlab/FileStorm#первая-задача) · FileStorm | [Send personalized email in bulk](https://github.com/NGRsoftlab/mailer#bulk-send) · mailer |
 | [Host Allure reports with Docker](https://github.com/NGRsoftlab/Allure-Hub#быстрый-старт) · Allure-Hub | [Upload and verify a file via SSH](https://github.com/NGRsoftlab/rexec#quick-start) · rexec |
 
-**28 projects** · Expand a section to explore the tools.
+**What do you want to do?** · 28 projects
 
 <details>
-<summary><img src="https://raw.githubusercontent.com/NGRsoftlab/.github/main/profile/assets/icons/testing.svg" width="20" height="20" alt=""> &nbsp;<strong>Security testing & QA</strong> · 4</summary>
+<summary><img src="https://raw.githubusercontent.com/NGRsoftlab/.github/main/profile/assets/icons/testing.svg" width="20" height="20" alt=""> &nbsp;<strong>Test a security system or compare test runs</strong> · 4</summary>
 
-| Project | Purpose | Language |
+| Project | Task | In the README |
 |---|---|---|
-| [Eventra](https://github.com/NGRsoftlab/Eventra) | Generate synthetic events and network traffic to test SIEM and NDR pipelines. | Go |
-| [FileStorm](https://github.com/NGRsoftlab/FileStorm) | Generate files of different sizes and formats to load-test file processing. | Go |
-| [Allure-Hub](https://github.com/NGRsoftlab/Allure-Hub) | Keep Allure reports on your own server and compare runs across branches. | Python |
-| [pulsar](https://github.com/NGRsoftlab/pulsar) | Send Syslog or NetFlow v5 traffic from the command line. Experimental. | Go |
+| [Eventra](https://github.com/NGRsoftlab/Eventra) · Go | Test a SIEM or NDR with synthetic events and traffic from a web UI. | [Quick start](https://github.com/NGRsoftlab/Eventra#быстрый-старт) |
+| [FileStorm](https://github.com/NGRsoftlab/FileStorm) · Go | Load-test file processing with a mix of sizes and formats. | [Load profiles](https://github.com/NGRsoftlab/FileStorm#выбор-нагрузки) |
+| [Allure-Hub](https://github.com/NGRsoftlab/Allure-Hub) · Python | Keep Allure reports on your own server and compare runs across branches. | [GitLab CI](https://github.com/NGRsoftlab/Allure-Hub#подключение-gitlab-ci) |
+| [pulsar](https://github.com/NGRsoftlab/pulsar) · Go | Generate Syslog or NetFlow v5 traffic from the CLI. Pre-alpha. | [CLI usage](https://github.com/NGRsoftlab/pulsar#usage) |
 
 </details>
 
 <details>
-<summary><img src="https://raw.githubusercontent.com/NGRsoftlab/.github/main/profile/assets/icons/access.svg" width="20" height="20" alt=""> &nbsp;<strong>Directory services & remote access</strong> · 3</summary>
+<summary><img src="https://raw.githubusercontent.com/NGRsoftlab/.github/main/profile/assets/icons/access.svg" width="20" height="20" alt=""> &nbsp;<strong>Connect to LDAP or work over SSH</strong> · 3</summary>
 
-| Project | Purpose | Language |
+| Project | Task | In the README |
 |---|---|---|
-| [ldapper](https://github.com/NGRsoftlab/ldapper) | Use one Go API for Active Directory, OpenLDAP and FreeIPA. | Go |
-| [rexec](https://github.com/NGRsoftlab/rexec) | Run commands locally or over SSH, parse results and transfer files. | Go |
-| [ssh-executor](https://github.com/NGRsoftlab/ssh-executor) | Execute commands and transfer files over SSH. | Go |
+| [ldapper](https://github.com/NGRsoftlab/ldapper) · Go | Query Active Directory, OpenLDAP or FreeIPA through one Go API. | [LDAP adapters](https://github.com/NGRsoftlab/ldapper#shipped-adapters) |
+| [rexec](https://github.com/NGRsoftlab/rexec) · Go | Run commands locally or over SSH and transfer files via SCP or SFTP. | [File transfers](https://github.com/NGRsoftlab/rexec#file-transfers) |
+| [ssh-executor](https://github.com/NGRsoftlab/ssh-executor) · Go | Use the ssh-executor API for command output and SCP transfers. | [SSH examples](https://github.com/NGRsoftlab/ssh-executor#examples) |
 
 </details>
 
 <details>
-<summary><img src="https://raw.githubusercontent.com/NGRsoftlab/.github/main/profile/assets/icons/backend.svg" width="20" height="20" alt=""> &nbsp;<strong>Backend libraries</strong> · 5</summary>
+<summary><img src="https://raw.githubusercontent.com/NGRsoftlab/.github/main/profile/assets/icons/backend.svg" width="20" height="20" alt=""> &nbsp;<strong>Add email, caching or logging to a service</strong> · 5</summary>
 
-| Project | Purpose | Language |
+| Project | Task | In the README |
 |---|---|---|
-| [mailer](https://github.com/NGRsoftlab/mailer) | Send email concurrently over a pool of SMTP connections. | Go |
-| [ngr-nested](https://github.com/NGRsoftlab/ngr-nested) | Read and update nested data structures in Go. | Go |
-| [ngr-dbpool](https://github.com/NGRsoftlab/ngr-dbpool) | Cache database connections for reuse. | Go |
-| [ngr-cacher](https://github.com/NGRsoftlab/ngr-cacher) | Lib with little in-memory cacher | Go |
-| [ngr-logging](https://github.com/NGRsoftlab/ngr-logging) | Use a common logging interface across Go services. | Go |
+| [mailer](https://github.com/NGRsoftlab/mailer) · Go | Send email concurrently over pooled SMTP connections. | [Attachments](https://github.com/NGRsoftlab/mailer#attachments) |
+| [ngr-nested](https://github.com/NGRsoftlab/ngr-nested) · Go | Read and update nested data structures in Go. | [Read JSON](https://github.com/NGRsoftlab/ngr-nested#func-fromjsonstring) |
+| [ngr-dbpool](https://github.com/NGRsoftlab/ngr-dbpool) · Go | Reuse sqlx database connections. | [Connection cache](https://github.com/NGRsoftlab/ngr-dbpool#example) |
+| [ngr-cacher](https://github.com/NGRsoftlab/ngr-cacher) · Go | Cache application data in memory with expiration times. | [Refresh entries](https://github.com/NGRsoftlab/ngr-cacher#with-refresh-example) |
+| [ngr-logging](https://github.com/NGRsoftlab/ngr-logging) · Go | Use a common logging interface across Go services. | [Examples](https://github.com/NGRsoftlab/ngr-logging#examples) |
 
 </details>
 
 <details>
-<summary><img src="https://raw.githubusercontent.com/NGRsoftlab/.github/main/profile/assets/icons/data.svg" width="20" height="20" alt=""> &nbsp;<strong>Events & data pipelines</strong> · 3</summary>
+<summary><img src="https://raw.githubusercontent.com/NGRsoftlab/.github/main/profile/assets/icons/data.svg" width="20" height="20" alt=""> &nbsp;<strong>Send or enrich events with Syslog, NATS or Logstash</strong> · 3</summary>
 
-| Project | Purpose | Language |
+| Project | Task | In the README |
 |---|---|---|
-| [ngr-sysloger](https://github.com/NGRsoftlab/ngr-sysloger) | Send events in Syslog and CEF formats. | Go |
-| [ngr-nats-client](https://github.com/NGRsoftlab/ngr-nats-client) | Publish messages and manage streams and consumers in NATS JetStream. | Go |
-| [ngr-logstash-filter-jetstream](https://github.com/NGRsoftlab/ngr-logstash-filter-jetstream) | Enrich Logstash events with values from JetStream KV. | Ruby |
+| [ngr-sysloger](https://github.com/NGRsoftlab/ngr-sysloger) · Go | Send Syslog events from a Go service with optional CEF formatting. | [CEF example](https://github.com/NGRsoftlab/ngr-sysloger#example-see-_test-files) |
+| [ngr-nats-client](https://github.com/NGRsoftlab/ngr-nats-client) · Go | Publish messages and manage NATS JetStream streams and consumers. | [Consumer groups](https://github.com/NGRsoftlab/ngr-nats-client#consumer-group) |
+| [ngr-logstash-filter-jetstream](https://github.com/NGRsoftlab/ngr-logstash-filter-jetstream) · Ruby | Enrich Logstash events with values from JetStream KV. | [KV lookup](https://github.com/NGRsoftlab/ngr-logstash-filter-jetstream#basic-get-operations) |
 
 </details>
 
 <details>
-<summary><img src="https://raw.githubusercontent.com/NGRsoftlab/.github/main/profile/assets/icons/devops.svg" width="20" height="20" alt=""> &nbsp;<strong>Build & deployment tools</strong> · 2</summary>
+<summary><img src="https://raw.githubusercontent.com/NGRsoftlab/.github/main/profile/assets/icons/devops.svg" width="20" height="20" alt=""> &nbsp;<strong>Build an image or publish artifacts to Nexus</strong> · 2</summary>
 
-| Project | Purpose | Language |
+| Project | Task | In the README |
 |---|---|---|
-| [Image-builder](https://github.com/NGRsoftlab/Image-builder) | Build minimal container images from scratch. | Shell |
-| [Nexus-publisher-toolkit](https://github.com/NGRsoftlab/Nexus-publisher-toolkit) | Manage repositories and artifacts in Sonatype Nexus. | Shell |
+| [Image-builder](https://github.com/NGRsoftlab/Image-builder) · Shell | Build a minimal Astra Linux base image from scratch. | [Build guide](https://github.com/NGRsoftlab/Image-builder#how-to-work-with) |
+| [Nexus-publisher-toolkit](https://github.com/NGRsoftlab/Nexus-publisher-toolkit) · Shell | Manage repositories and import artifacts into Sonatype Nexus. | [Create repositories](https://github.com/NGRsoftlab/Nexus-publisher-toolkit#create-repositories) |
 
 </details>
 
 <details>
-<summary><img src="https://raw.githubusercontent.com/NGRsoftlab/.github/main/profile/assets/icons/astra.svg" width="20" height="20" alt=""> &nbsp;<strong>Astra Linux containers</strong> · 11</summary>
+<summary><img src="https://raw.githubusercontent.com/NGRsoftlab/.github/main/profile/assets/icons/astra.svg" width="20" height="20" alt=""> &nbsp;<strong>Choose an Astra Linux container</strong> · 11</summary>
 
-| Project | Purpose | Language |
+**Base images for applications**
+
+| Project | Task | In the README |
 |---|---|---|
-| [Astra-golang-image](https://github.com/NGRsoftlab/Astra-golang-image) | Go base image. | Shell |
-| [Astra-python-image](https://github.com/NGRsoftlab/Astra-python-image) | Python base image. | Shell |
-| [Astra-nodejs-image](https://github.com/NGRsoftlab/Astra-nodejs-image) | Node.js base image. | Shell |
-| [Astra-axiomjdk-image](https://github.com/NGRsoftlab/Astra-axiomjdk-image) | Java runtime with Axiom JDK. | Shell |
-| [Astra-NGINX-scratch](https://github.com/NGRsoftlab/Astra-NGINX-scratch) | Minimal NGINX image built from scratch. | Shell |
-| [Astra-apache-httpd](https://github.com/NGRsoftlab/Astra-apache-httpd) | Apache HTTP Server image. | Shell |
-| [Astra-postgrespro-image](https://github.com/NGRsoftlab/Astra-postgrespro-image) | Postgres Pro database image. | Shell |
-| [Astra-docker-image](https://github.com/NGRsoftlab/Astra-docker-image) | Docker CLI and Docker-in-Docker environment. | Shell |
-| [Astra-golang-build-utils-image](https://github.com/NGRsoftlab/Astra-golang-build-utils-image) | Go build environment. | Shell |
-| [Astra-python-build-utils-image](https://github.com/NGRsoftlab/Astra-python-build-utils-image) | Python build environment. | Makefile |
-| [Astra-nodejs-build-utils-image](https://github.com/NGRsoftlab/Astra-nodejs-build-utils-image) | Node.js build environment. | Makefile |
+| [Astra-golang-image](https://github.com/NGRsoftlab/Astra-golang-image) · Shell | Use a Go base image. | [Use the image](https://github.com/NGRsoftlab/Astra-golang-image#how-to-use-this-image) |
+| [Astra-python-image](https://github.com/NGRsoftlab/Astra-python-image) · Shell | Use a Python base image. | [Python and pip](https://github.com/NGRsoftlab/Astra-python-image#extra-pip-and-python-args) |
+| [Astra-nodejs-image](https://github.com/NGRsoftlab/Astra-nodejs-image) · Shell | Use a Node.js base image. | [Use the image](https://github.com/NGRsoftlab/Astra-nodejs-image#how-to-use-this-image) |
+| [Astra-axiomjdk-image](https://github.com/NGRsoftlab/Astra-axiomjdk-image) · Shell | Choose a Java environment with Axiom JDK. | [Image variants](https://github.com/NGRsoftlab/Astra-axiomjdk-image#image-variants) |
+
+**Build environments**
+
+| Project | Task | In the README |
+|---|---|---|
+| [Astra-golang-build-utils-image](https://github.com/NGRsoftlab/Astra-golang-build-utils-image) · Shell | Prepare a Go build environment. | [Requirements](https://github.com/NGRsoftlab/Astra-golang-build-utils-image#assembly-requirements) |
+| [Astra-python-build-utils-image](https://github.com/NGRsoftlab/Astra-python-build-utils-image) · Makefile | Prepare a Python build environment. | [Build variables](https://github.com/NGRsoftlab/Astra-python-build-utils-image#assembly-variables) |
+| [Astra-nodejs-build-utils-image](https://github.com/NGRsoftlab/Astra-nodejs-build-utils-image) · Makefile | Prepare a Node.js build environment. | [Requirements](https://github.com/NGRsoftlab/Astra-nodejs-build-utils-image#assembly-requirements) |
+
+**Servers, databases and Docker**
+
+| Project | Task | In the README |
+|---|---|---|
+| [Astra-NGINX-scratch](https://github.com/NGRsoftlab/Astra-NGINX-scratch) · Shell | Run NGINX in a minimal image built from scratch. | [Run NGINX](https://github.com/NGRsoftlab/Astra-NGINX-scratch#how-to-use-this-image) |
+| [Astra-apache-httpd](https://github.com/NGRsoftlab/Astra-apache-httpd) · Shell | Configure Apache HTTP Server. | [Configuration](https://github.com/NGRsoftlab/Astra-apache-httpd#configuration) |
+| [Astra-postgrespro-image](https://github.com/NGRsoftlab/Astra-postgrespro-image) · Shell | Run Postgres Pro in a container. | [Start the database](https://github.com/NGRsoftlab/Astra-postgrespro-image#how-to-run-this) |
+| [Astra-docker-image](https://github.com/NGRsoftlab/Astra-docker-image) · Shell | Use Docker CLI or Docker-in-Docker in CI. | [CI example](https://github.com/NGRsoftlab/Astra-docker-image#how-to-use-in-ci) |
 
 </details>
 
@@ -288,11 +320,19 @@ All linked articles and reviews are in Russian.
 
 <!-- catalog:end -->
 
-<!-- Add links to published engineering articles here. -->
-
 ## Get involved
 
-Check the project's README, license and releases before adopting it. To report a bug, include the version, a minimal example and the result you expected. For security issues, follow the project's private reporting instructions and keep sensitive details out of public issues.
+<!-- feedback:start -->
+Each link opens a draft for a public issue in [NGRsoftlab/.github](https://github.com/NGRsoftlab/.github/issues).
+
+- [Report a broken link or catalog error](https://github.com/NGRsoftlab/.github/issues/new?title=Profile%20correction&body=%3C%21--%20Public%20issue.%20Omit%20secrets%2C%20customer%20data%20and%20vulnerability%20details.%20--%3E%0A%0A%2A%2APage%20or%20project%20URL%2A%2A%0A%0A%0A%2A%2ASection%20and%20language%2A%2A%0A%0A%0A%2A%2AWhat%20is%20wrong%3F%2A%2A%0A%0A%0A%2A%2ASuggested%20fix%20or%20working%20link%2A%2A%0A%0A)
+- [Suggest an article](https://github.com/NGRsoftlab/.github/issues/new?title=Article%20suggestion&body=%3C%21--%20Public%20issue.%20Omit%20secrets%2C%20customer%20data%20and%20vulnerability%20details.%20--%3E%0A%0A%2A%2ATitle%20and%20public%20URL%2A%2A%0A%0A%0A%2A%2AAuthor%20or%20publisher%20and%20language%2A%2A%0A%0A%0A%2A%2AWhat%20engineering%20problem%20does%20it%20address%3F%2A%2A%0A%0A%0A%2A%2ARelated%20NGR%20Softlab%20project%20%28if%20any%29%2A%2A%0A%0A)
+- [Share how you use a tool](https://github.com/NGRsoftlab/.github/issues/new?title=Use%20case&body=%3C%21--%20Public%20issue.%20Omit%20secrets%2C%20customer%20data%20and%20vulnerability%20details.%20--%3E%0A%0A%2A%2AProject%20and%20version%2A%2A%0A%0A%0A%2A%2AWhat%20task%20were%20you%20working%20on%3F%2A%2A%0A%0A%0A%2A%2AHow%20did%20you%20use%20the%20tool%3F%2A%2A%0A%0A%0A%2A%2AWhat%20changed%3F%20An%20anonymized%20example%20is%20enough.%2A%2A%0A%0A)
+
+**Found a bug?** Open the [project’s repository](https://github.com/orgs/NGRsoftlab/repositories) and check its README and Issues. Include the version, a minimal example, and the expected and actual results.
+
+**Security** · Use the project’s private reporting channel for vulnerabilities. Keep secrets and customer data out of public issues.
+<!-- feedback:end -->
 
 </details>
 <!-- inline-en:end -->
