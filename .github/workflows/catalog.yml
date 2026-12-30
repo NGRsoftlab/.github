@@ -30,7 +30,7 @@ jobs:
           ref: main
       - name: Run offline tests
         run: python3 -B -m unittest discover -s tests -v
-      - name: Refresh catalog and releases from public metadata
+      - name: Refresh catalog, releases and badges
         env:
           CATALOG_GITHUB_TOKEN: ${{ github.token }}
         run: python3 -B scripts/catalog.py
@@ -38,12 +38,12 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          git add -- profile/README.md profile/README.ru.md
+          git add -- profile/README.md profile/README.ru.md profile/assets/stats/{projects,languages,stars,releases}.svg
           if git diff --cached --quiet; then
             echo "Catalog is up to date"
             exit 0
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git commit -m "Refresh public project catalog"
+          git commit -m "Refresh public catalog, releases and badges"
           git push origin HEAD:main
