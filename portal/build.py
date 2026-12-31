@@ -16,7 +16,7 @@ HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
 sys.path.insert(0,str(ROOT))
 from scripts import catalog as c
-from portal import seo
+from portal import seo, indexnow
 
 def decode(s):
     return html.unescape(s).strip()
@@ -158,6 +158,7 @@ def publish(data, out):
         (target / 'index.html').write_text(render(data, lang, group), encoding='utf-8')
     legacy_access_links(data, out)
     verification_files(HERE, out)
+    indexnow.publish_key(out)
     (out / 'sitemap.xml').write_bytes(seo.sitemap(data, LANGUAGES))
 
 
