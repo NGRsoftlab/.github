@@ -19,9 +19,7 @@ class ProjectTests(unittest.TestCase):
             self.assertIn(row['level'], b.project_pages.LEVELS, name)
             for lang in b.LANGUAGES:
                 text = row[lang]
-                self.assertTrue(all(text[k].strip() for k in ('scenario','result','limit')), name)
-                self.assertEqual(len(text['steps']),2)
-                self.assertTrue(all(step.strip() for step in text['steps']))
+                self.assertTrue(text['limit'].strip())
         self.assertEqual(b.project_pages.NOTES['pulsar']['level'],'pre')
 
     def test_guides_link_both_ways(self):
@@ -99,8 +97,8 @@ class ProjectTests(unittest.TestCase):
                 for lang in b.LANGUAGES:
                     for part in ('title','needs','expect','gate'):
                         self.assertTrue(item[part][lang].strip())
-                    for step in item['steps']:
-                        self.assertIn(step['syntax'], ('bash','go','conf'))
+                    for step in item['steps']+item['next']['steps']:
+                        self.assertIn(step['syntax'], ('bash','go','conf','text'))
                         self.assertTrue(step['code'].strip() and step['title'][lang].strip())
                 clone = item['steps'][0]['code']
                 if 'git clone' in clone:
@@ -115,9 +113,10 @@ class ProjectTests(unittest.TestCase):
                 with self.subTest(name=name,lang=lang):
                     page = b.render(self.data,lang,self.items[name])
                     self.assertIn('/blob/'+item['revision']+'/'+item['source'],page)
-                    self.assertEqual(page.count('class="copy-code"'),len(item['steps']))
+                    blocks=item['steps']+item['next']['steps']
+                    self.assertEqual(page.count('class="copy-code"'),len(blocks))
                     self.assertIn(b.html.escape(item['expect'][lang]),page)
-                    for i, block in enumerate(item['steps'],1):
+                    for i, block in enumerate(blocks,1):
                         self.assertIn(f'<code id="cmd-{i}">'+b.html.escape(block['code'])+'</code>',page)
                         self.assertIn(f'data-code="cmd-{i}"',page)
                     self.assertIn(b.html.escape(item['gate'][lang]),page)
@@ -140,3 +139,49 @@ class ProjectTests(unittest.TestCase):
             page = b.render(self.data,'ru',self.items[name])
             self.assertNotIn(raw,page)
             self.assertIn(b.html.escape(raw),page)
+
+    def test_follow_up_is_actionable(self):
+        for name, item in b.project_pages.STARTS.items():
+            follow = item['next']
+            self.assertTrue(follow['steps'],name)
+            self.assertTrue(any(x['syntax'] != 'text' for x in follow['steps']),name)
+            for lang in ('ru','en'):
+                self.assertTrue(follow['title'][lang].strip(),name)
+                self.assertTrue(follow['expect'][lang].strip(),name)
+                if name in self.items:
+                    page = b.render(self.data,lang,self.items[name])
+                    block = page.split('<details class="beyond">')[1].split('</details>')[0]
+                    self.assertIn(b.html.escape(follow['expect'][lang]),block)
+                    self.assertIn('<code ',block)
+                    self.assertEqual(block.count('class="copy-code"'),len(follow['steps']))
+
+    def test_client_operations(self):
+        for name, methods in {
+            'ldapper': ('NewAuthenticatedLDAPper(', '.GetUser(', '.GetUserGroups('),
+            'ngr-nats-client': ('app.New(', '.Put(', '.UpdateWithRevision('),
+            'ngr-dbpool': ('GetConnectionByParams(', '.GetContext(', 'db == again'),
+            'mailer': ('app.New(', '.Send(', '.Attachments'),
+            'rexec': ('local.NewClient(', '.Run(', 'LsParser'),
+            'ngr-sysloger': ('NewSyslogWriterWithTimeout(', '.Info(', 'LOGOUT'),
+            'ssh-executor': ('ssh.Dial(', '.SendOneCommandWithErrOut(', 'id -un'),
+        }.items():
+            item=b.project_pages.STARTS.get(name)
+            if not item:
+                continue
+            first='\n'.join(x['code'] for x in item['steps'])
+            second='\n'.join(x['code'] for x in item['next']['steps'])
+            self.assertIn(methods[0],first)
+            self.assertIn(methods[1],first)
+            self.assertIn(methods[2],second)
+
+    def test_readiness_scope(self):
+        for name, record in b.project_pages.NOTES.items():
+            for lang in ('ru','en'):
+                self.assertTrue(record[lang]['scope'].strip())
+                if name not in self.items:
+                    continue
+                page=b.render(self.data,lang,self.items[name])
+                side=page.split('<section class="readiness">')[1].split('</section>')[0]
+                self.assertIn(b.html.escape(record[lang]['scope']),side)
+                self.assertIn(b.html.escape(record[lang]['limit']),side)
+                self.assertNotIn('Готовность к промышленной эксплуатации не подтверждена',side)
