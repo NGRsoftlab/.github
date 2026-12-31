@@ -112,6 +112,40 @@ def card(lang):
     return f'share-{lang}-{version}.png', png
 
 
+def verification_files(source, out):
+    """Copy genuine-format Search Console files byte-for-byte, never arbitrary HTML."""
+    for path in source.glob('google*.html'):
+        if (path.is_symlink() or not path.is_file() or path.stat().st_size > 512
+                or not re.fullmatch(r'google[A-Za-z0-9_-]+[.]html', path.name)):
+            raise ValueError(f'Check original Google verification filename: {path.name}')
+        body = path.read_bytes()
+        expected = ('google-site-verification: ' + path.name).encode('ascii')
+        if body not in (expected, expected+b'\n', expected+b'\r\n'):
+            raise ValueError(f'Upload the original Google verification file unchanged: {path.name}')
+        (out / path.name).write_bytes(body)
+
+
+def legacy_access_links(data, out):
+    """Keep bookmarks usable without assigning the old URL to either new guide."""
+    current = seo.groups(data)
+    for lang, info in LANGUAGES.items():
+        home = info['URL']
+        target = out / home.removeprefix(BASE_URL) / 'topics' / 'ldap-ssh'
+        target.mkdir(exist_ok=True, parents=True)
+        title = 'Руководства по LDAP и SSH' if lang == 'ru' else 'LDAP and SSH guides'
+        items = [seo.link(home+seo.suffix(k), seo.TOPICS[k][lang]['title']+' →')
+                 for k in ('ldap','ssh') if k in current]
+        items.append(seo.link(home+'#projects','Каталог проектов' if lang=='ru' else 'Project catalog'))
+        page = f'''<!doctype html><html lang="{lang}"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,follow">
+<title>{title} · NGR Softlab</title>
+<style>body{{margin:10vh auto;padding:24px;max-width:680px;background:#0e0d15;color:#faf8ff;font:17px/1.5 system-ui}}
+a{{display:block;background:#191626;padding:20px;margin:12px 0;border-radius:12px;color:#ceb0ff}}a:hover{{color:white}}</style>
+</head><body><main>NGR SOFTLAB ENGINEERING<h1>{title}</h1>{''.join(items)}</main></body></html>'''
+        (target/'index.html').write_text(page, encoding='utf-8')
+
+
 def publish(data, out):
     """Emit only active collections. Pages uploads a fresh directory on each run."""
     out.mkdir(exist_ok=True, parents=True)
@@ -122,6 +156,8 @@ def publish(data, out):
         target = out / url.removeprefix(BASE_URL)
         target.mkdir(exist_ok=True, parents=True)
         (target / 'index.html').write_text(render(data, lang, group), encoding='utf-8')
+    legacy_access_links(data, out)
+    verification_files(HERE, out)
     (out / 'sitemap.xml').write_bytes(seo.sitemap(data, LANGUAGES))
 
 
@@ -140,7 +176,7 @@ def render(data, lang='ru', group=None):
         title, description = topic['title'], topic['intro']
         fields.update(TITLE=title+' · NGR Softlab', SOCIAL_TITLE=title+' · NGR Softlab',
                       URL=fields['URL']+seo.suffix(group), DESCRIPTION=description)
-        items = [p for p in items if p['group'] == group and p['name'] in seo.names_for(group)]
+        items = [p for p in items if p['group'] == seo.category(group) and p['name'] in seo.names_for(group)]
         page = page.split('<body', 1)[0] + seo.topic_body(group, data, items, LANGUAGES, lang)
     else:
         if page.count('%%DATA%%') != 1:

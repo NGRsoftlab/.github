@@ -12,6 +12,10 @@ LEAD = {'ru': 'Открытые инструменты для информаци
         'en': 'Open source tools for cybersecurity, software testing and infrastructure.'}
 
 
+def category(group):
+    return TOPICS[group].get('category', group)
+
+
 def names_for(group):
     return {name for row in TOPICS[group]['tools'] for name in row}
 
@@ -19,7 +23,7 @@ def names_for(group):
 def groups(data):
     # Publish reviewed comparisons only while all referenced projects remain eligible.
     live = {(p['group'],p['name']) for p in data.get('projects', [])}
-    return [k for k in TOPICS if all((k,n) in live for n in names_for(k))]
+    return [k for k in TOPICS if all((category(k),n) in live for n in names_for(k))]
 
 
 def suffix(group):
@@ -89,7 +93,7 @@ def guide_menu(data, languages, lang):
     for group in groups(data):
         ru, en = (languages[key]['URL'] + suffix(group) for key in ('ru','en'))
         href = languages[lang]['URL'] + suffix(group)
-        links.append(f'<a href="{href}" data-key="{group}" data-ru="{ru}" data-en="{en}">'
+        links.append(f'<a href="{href}" data-key="{category(group)}" data-tools="{h(" ".join(sorted(names_for(group))))}" data-ru="{ru}" data-en="{en}">'
                      f'<span lang="ru">{h(TOPICS[group]["ru"]["title"])}</span>'
                      f'<span lang="en">{h(TOPICS[group]["en"]["title"])}</span></a>')
     if not links:
@@ -152,6 +156,8 @@ def topic_body(group, data, projects, languages, lang):
     change = link(languages[other]['URL']+suffix(group), other.upper(), 'button')
     back = link(home+'#projects', '← Каталог проектов' if ru else '← Project catalog', 'back')
     start = 'Как выбрать инструмент' if ru else 'Choosing a tool'
+    if group == 'ldap':
+        start = 'Что проверить в настройках' if ru else 'Configuration checks'
     example = 'Пример разбора' if ru else 'Worked example'
     caution = 'Что важно учесть' if ru else 'Keep in mind'
     label = 'Практическое руководство' if ru else 'Practical guide'

@@ -43,10 +43,10 @@ class SearchTests(unittest.TestCase):
 
     def test_sitemap(self):
         actual = {b.BASE_URL + str(f.relative_to(self.root)).removesuffix('index.html')
-                  for f in self.root.rglob('index.html')}
+                  for f in self.root.rglob('index.html') if f.parent.name != 'ldap-ssh'}
         self.assertCountEqual(self.urls, actual)
         self.assertTrue(all('?' not in u and '#' not in u for u in self.urls))
-        groups = {p['group'] for p in self.data['projects']}
+        groups = b.seo.groups(self.data)
         self.assertEqual(len(self.urls), 2*(1+len(groups)))
 
     def test_canonical_and_languages(self):

@@ -76,12 +76,77 @@
       "limit": "To compare SIEM and NDR, replay one approved test session in an isolated lab. Match the timestamp, protocol and endpoints with the sensor record. If the sensor forwards events to the SIEM, find the matching record by ID or by endpoints and time. If only the NDR sees the session, check sensor export and collector ingestion. Packet, session and alert counts may differ."
     }
   },
-  "access": {
-    "slug": "ldap-ssh",
+  "ldap": {
+    "slug": "ldap-directory",
+    "category": "access",
     "tools": [
       [
         "ldapper"
       ],
+      [
+        "ldapper"
+      ],
+      [
+        "ldapper"
+      ]
+    ],
+    "ru": {
+      "title": "Как проверить поиск пользователей и групп в LDAP на Go",
+      "intro": "При переносе интеграции между Active Directory и OpenLDAP приложение может находить пользователя и пропускать его группы. Разберём, как проверить поиск и полноту ответа по отдельности.",
+      "rows": [
+        [
+          "Выбрать адаптер каталога",
+          "Сопоставьте тип службы и схему записей. Уточните, какой атрибут в вашем каталоге хранит логин и от какой ветки начинается поиск."
+        ],
+        [
+          "Проверить членство в группе",
+          "В OpenLDAP проверьте класс группы. В groupOfNames поле member хранит DN, а в posixGroup поле memberUid обычно содержит идентификатор пользователя. Сопоставляйте значения одного типа."
+        ],
+        [
+          "Получить полный список",
+          "Проверьте размер страницы, ограничения сервера и лимиты клиента MaxPages и MaxEntries. Если постраничная выдача обязательна, рассмотрите RequirePaging."
+        ]
+      ],
+      "case": "Пользователь найден, но список групп пуст",
+      "steps": [
+        "В тестовом каталоге заведите контрольную запись и две группы. Добавьте запись напрямую только в одну из них. Зафиксируйте ожидаемое членство и идентификаторы.",
+        "Через адаптер ldapper найдите запись по логину. Убедитесь, что ответ завершён и найден ровно один объект. Сохраните его DN и uid, если он предусмотрен схемой.",
+        "Проверьте членство, используя представление, принятое для этого класса группы. Повторите с записью без групп. Отличайте пустой полный ответ от ошибки поиска или достижения лимита."
+      ],
+      "example": "В тесте с posixGroup в memberUid записано qa-demo, а приложение сравнивает это значение с полным DN. Сравнение не находит совпадения. После перехода на uid ожидаем одну группу у контрольной записи и ни одной у второй.",
+      "limit": "Прямое и вложенное членство проверяйте раздельно. При неполном ответе не заменяйте прежний список групп пустым. Сначала установите причину и повторите синхронизацию."
+    },
+    "en": {
+      "title": "How to verify LDAP user and group lookups in Go",
+      "intro": "An integration moved from Active Directory to OpenLDAP may find a user but miss their groups. Test lookup semantics and result completeness separately.",
+      "rows": [
+        [
+          "Choose a directory adapter",
+          "Match the directory type and schema. Confirm which attribute holds the login and where the search starts."
+        ],
+        [
+          "Check membership",
+          "Inspect the OpenLDAP group class. A groupOfNames member holds a DN, whereas a posixGroup memberUid typically holds a user ID. Compare values of the same kind."
+        ],
+        [
+          "Retrieve a complete result",
+          "Check page size, server limits and client budgets such as MaxPages and MaxEntries. Consider RequirePaging when paging support is mandatory."
+        ]
+      ],
+      "case": "The user exists but the group list is empty",
+      "steps": [
+        "Create a test user and two groups. Assign direct membership in just one group. Record the expected membership and identifiers.",
+        "Use the ldapper adapter to look up the login. Verify that the search completed and returned exactly one entry. Record its DN and, if the schema provides one, its uid.",
+        "Check membership using the identifier format expected by this group class. Repeat with a user who has no groups. Distinguish an empty complete result from a failed or truncated search."
+      ],
+      "example": "In a posixGroup test, memberUid holds qa-demo but the application compares it with a full DN. Matching on uid should yield one group for the first user and none for the second.",
+      "limit": "Test nested and direct membership separately. Avoid overwriting a previous group list with an empty result from an incomplete search. Identify the cause before repeating the sync."
+    }
+  },
+  "ssh": {
+    "slug": "ssh-file-transfer",
+    "category": "access",
+    "tools": [
       [
         "rexec"
       ],
@@ -90,56 +155,48 @@
       ]
     ],
     "ru": {
-      "title": "Как разделить поиск в LDAP и доставку файла по SSH на Go",
-      "intro": "Как проверить получателя через службу каталогов и отдельно убедиться, что тестовый файл дошёл до нужного узла.",
+      "title": "Как проверить доставку файла по SSH из Go",
+      "intro": "Соединение установлено, а задача завершилась по тайм-ауту. Как понять, нужно ли повторять передачу и что проверить при выборе SCP или SFTP?",
       "rows": [
         [
-          "Найти запись в Active Directory, OpenLDAP или FreeIPA",
-          "Сопоставьте идентификаторы и атрибуты для каждой службы. Один интерфейс не делает схемы одинаковыми."
+          "Нужны SFTP, SCP и управление временем операции",
+          "В rexec есть оба способа передачи и поддержка context.Context. Для SCP размер источника должен быть известен заранее."
         ],
         [
-          "Нужны локальный запуск, SSH и выбор между SCP и SFTP",
-          "Задайте отдельные сроки ожидания соединения и операции. После тайм-аута проверьте результат перед повтором."
-        ],
-        [
-          "В существующем сервисе достаточно SCP и вывода команды",
-          "Сверьте пример с текущим API. Если требуется SFTP, посмотрите вариант с поддержкой обоих протоколов."
+          "В сервисе уже используется SCP",
+          "В ssh-executor есть передача по SCP и получение вывода команды. Сверьте обработку ошибок в приложении с требованиями к повторной доставке."
         ]
       ],
-      "case": "Проверка доставки на тестовый узел",
+      "case": "Клиент не дождался ответа после отправки",
       "steps": [
-        "С помощью ldapper проверьте в тестовом каталоге три случая поиска по идентификатору — одна запись, ни одной и две. В последних двух случаях остановите задание до соединения с узлом.",
-        "Выберите разрешённый тестовый узел из инвентаря. Проверьте ключ сервера по доверенному списку и через rexec отправьте небольшой файл с уникальным именем в выделенную папку.",
-        "Сравните размер и контрольную сумму исходного и полученного файлов. Отдельно запишите результаты поиска, соединения и передачи."
+        "Выберите разрешённый тестовый узел, проверьте ключ сервера по доверенному списку и подготовьте отдельную папку. Для небольшого тестового файла запишите размер и контрольную сумму.",
+        "Передайте файл под уникальным временным именем. Отдельно фиксируйте время установления соединения, завершение передачи и результат проверки файла.",
+        "При тайм-ауте сначала проверьте наличие, размер и контрольную сумму файла на принимающей стороне. Только после успешной проверки передайте файл обработчику. Для повторной попытки используйте тот же идентификатор задания."
       ],
-      "example": "Найдена одна запись, соединение установлено, а размер полученного файла меньше исходного. Диагностику начните с передачи и свободного места на узле. Повторный LDAP-запрос не проверит целостность файла.",
-      "limit": "Наличие записи в каталоге само по себе не даёт разрешения на подключение. Решение о доступе должно быть принято до передачи файла."
+      "example": "Источник и получатель показывают по 8 МиБ, но контрольные суммы различаются. Файл передавать в обработку нельзя. Проверьте, что сравниваете один и тот же экземпляр, и повторите передачу в новый временный файл.",
+      "limit": "Совпадение контрольных сумм подтверждает целостность копии. Если важно знать, обработал ли получатель файл, добавьте отдельное подтверждение по идентификатору задания."
     },
     "en": {
-      "title": "How to separate LDAP lookup from SSH file delivery in Go",
-      "intro": "Verify a directory entry and independently check whether a test file reached its intended host.",
+      "title": "How to verify SSH file delivery from Go",
+      "intro": "The connection succeeded but the transfer timed out. Find out when to retry and what to check when choosing between SCP and SFTP.",
       "rows": [
         [
-          "Find an entry in Active Directory, OpenLDAP or FreeIPA",
-          "Map identifiers and attributes for each directory. A shared API does not standardize directory schemas."
+          "Use SFTP or SCP with operation deadlines",
+          "rexec supports both transfer methods and context.Context. SCP requires the source size in advance."
         ],
         [
-          "Run locally or over SSH and choose SCP or SFTP",
-          "Set connection and operation timeouts separately. Check the outcome before retrying after a timeout."
-        ],
-        [
-          "Maintain an existing service that uses SCP and command output",
-          "Compare the example with your current API. For SFTP, consider the option supporting both protocols."
+          "Maintain a service that already uses SCP",
+          "ssh-executor supports SCP and command output. Compare the application’s error handling with your delivery requirements."
         ]
       ],
-      "case": "Verify delivery to a test host",
+      "case": "The client timed out after sending a file",
       "steps": [
-        "Use ldapper to exercise three identifier searches in a test directory, returning one, zero and two records. Stop before connecting in the last two cases.",
-        "Select an authorized test host from inventory. Verify its host key against a trusted list, then use rexec to transfer a small uniquely named file to a dedicated directory.",
-        "Compare source and destination sizes and checksums. Log the lookup, connection and transfer outcomes separately."
+        "Choose an authorized test host, verify its host key against a trusted list and use a dedicated directory. Record the size and checksum of a small test file.",
+        "Send the file under a unique temporary name. Record connection timing, transfer completion and verification as separate outcomes.",
+        "On timeout, first check whether the file exists and compare its size and checksum at the receiver. Release it for processing only after verification. Retain the same job identifier on retries."
       ],
-      "example": "One match, a successful connection and a smaller destination file point to the transfer stage. Check the transfer result and available space. Another LDAP search cannot establish file integrity.",
-      "limit": "A directory entry alone does not grant access. Make the authorization decision before transferring the file."
+      "example": "Both files are 8 MiB but their checksums differ. Withhold the file from processing. Confirm that you compared the intended copies and retry using a new temporary file.",
+      "limit": "Matching checksums establish copy integrity. If you also need to know whether the consumer processed the file, require a separate acknowledgement keyed by job ID."
     }
   },
   "backend": {

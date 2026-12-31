@@ -173,13 +173,17 @@ const catName=k=>t(...(categories[k]||categories.other)),addr=p=>base+'/'+p.name
 const projectIcon=p=>'<span class="box-icon">'+ic(Object.hasOwn(paths,p.name)?p.name:p.group)+'</span>';
 function stat(n,ru,en,icon){const x=n%100,k=n%10;return '<span class="stat">'+ic(icon)+'<b>'+n+'</b>'+t(ru[x>10&&x<15?2:k===1?0:k>=2&&k<=4?1:2],en+(n===1?'':'s'))+'</span>'}
 function bottom(p){return '<div class="bottom"><span><i class="langdot"></i>'+esc(p.lang)+'</span><span title="'+t('Звёзды','Stars')+'">'+ic('star')+p.stars+'</span><span title="'+t('Форки','Forks')+'">'+ic('fork')+p.forks+'</span></div>'}
-function manualFor(key){
- return Array.from(document.querySelectorAll('.guide-menu a')).find(el=>el.dataset.key===key)
+function manualFor(project){
+ return Array.from(document.querySelectorAll('.guide-menu a')).find(el=>
+  el.dataset.key===project.group && el.dataset.tools.split(' ').includes(project.name));
 }
 function updateManual(){
  const menu=$('manuals'),direct=$('direct');
  if(!menu)return;
- const page=manualFor(group);
+ const links=Array.from(menu.querySelectorAll('.guide-menu a'));
+ const matches=links.filter(el=>el.dataset.key===group);
+ for(const a of links)a.hidden=matches.length>0&&a.dataset.key!==group;
+ const page=matches.length===1?matches[0]:null;
  menu.open=false;
  menu.hidden=!!page;
  direct.hidden=!page;
@@ -207,7 +211,7 @@ function reset(){limit=6;renderProjects()}
 function modal(p){
  const dlg=$('info'),url=addr(p),command='git clone '+url+'.git';
  $('body').innerHTML='<div class="row between">'+projectIcon(p)+'<button id="dismiss" aria-label="'+t('Закрыть','Close')+'">'+ic('close')+'</button></div><h2 id="modalName">'+esc(p.name)+'</h2><p>'+catName(p.group)+' · '+esc(p[lang])+'</p>'+bottom(p)+'<div class="row">'+external(url,ic('github')+t('Репозиторий','Repository'),'button primary')+(p.guide?external(url+'#'+encodeURIComponent(p.guide.anchor),esc(p.guide[lang])+ic('arrow'),'button'):'')+'</div><p>'+t('Клонировать по HTTPS','Clone over HTTPS')+'</p><div class="clone"><code>'+esc(command)+'</code><button id="copy" aria-label="'+t('Копировать','Copy')+'">'+ic('copy')+'</button></div><div class="fineprint">'+(p.updated?t('Последний push','Last push')+' · '+esc(p.updated)+' UTC':'')+'</div>';
- const page=manualFor(p.group);
+ const page=manualFor(p);
  if(page){
   const a=document.createElement('a');
   a.className='modal-guide';
