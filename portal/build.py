@@ -1,5 +1,9 @@
 """Generate localized static pages and social previews from public profile sources. Python 3.10+."""
 import argparse
+import os
+import shutil
+import subprocess
+import tempfile
 import base64
 import html
 import json
@@ -105,6 +109,10 @@ LANGUAGES = {
 def card(lang):
     """Use a fresh image address when the artwork changes, independent of catalog updates."""
     png = (HERE / f'share-{lang}.png').read_bytes()
+    return image_file(lang, png)
+
+
+def image_file(lang, png):
     if (png[:8] != bytes.fromhex('89504e470d0a1a0a') or png[12:16] != b'IHDR'
             or struct.unpack('>II', png[16:24]) != (1200, 630)
             or not png.endswith(bytes.fromhex('49454e44ae426082'))):
@@ -147,16 +155,53 @@ a{{display:block;background:#191626;padding:20px;margin:12px 0;border-radius:12p
         (target/'index.html').write_text(page, encoding='utf-8')
 
 
-def publish(data, out):
+def cover_job(lang, group):
+    if isinstance(group, dict):
+        kind = ('ПРОЕКТ' if lang == 'ru' else 'PROJECT') + '  /  ' + group['lang'].upper()
+        return dict(lang=lang, kind=kind, title=group['name'], body=group[lang],
+                    svg=project_pages.illustration(group))
+    topic = seo.TOPICS[group]
+    return dict(lang=lang, kind='РУКОВОДСТВО' if lang == 'ru' else 'GUIDE',
+                title=topic[lang]['title'], body=seo.tools_label(group), svg='')
+
+
+def covers(data, out):
+    """Make share images offline. Keep the two original cards if no browser is available."""
+    browser = os.environ.get('NGR_CHROME') or shutil.which('google-chrome') or shutil.which('chromium')
+    jobs = [(url, cover_job(lang, group)) for lang, group, url in seo.pages(data, LANGUAGES) if group]
+    if not jobs:
+        return {}
+    if not browser or not shutil.which('node'):
+        print('::warning::Chrome or Node unavailable. Using default share images.')
+        return {}
+    try:
+        with tempfile.TemporaryDirectory() as tmp:
+            subprocess.run(['node', HERE/'covers.mjs', browser, tmp], check=True, timeout=120,
+                           env={k: v for k,v in os.environ.items() if k in ('PATH','HOME','LANG','TMPDIR')},
+                           input=json.dumps([job for url,job in jobs]).encode())
+            images = {}
+            for i, (url, job) in enumerate(jobs):
+                name, png = image_file(job['lang'], (Path(tmp)/f'{i}.png').read_bytes())
+                (out/name).write_bytes(png)
+                images[url] = BASE_URL + name
+            print(f'Generated {len(images)} page previews')
+            return images
+    except (OSError, ValueError, subprocess.SubprocessError) as err:
+        print(f'::warning::Using default share images. {err}')
+        return {}
+
+
+def publish(data, out, *, previews=False):
     """Emit only active collections. Pages uploads a fresh directory on each run."""
     out.mkdir(exist_ok=True, parents=True)
     for lang in LANGUAGES:
         filename, png = card(lang)
         (out / filename).write_bytes(png)
+    images = covers(data, out) if previews else {}
     for lang, group, url in seo.pages(data, LANGUAGES):
         target = out / url.removeprefix(BASE_URL)
         target.mkdir(exist_ok=True, parents=True)
-        (target / 'index.html').write_text(render(data, lang, group), encoding='utf-8')
+        (target / 'index.html').write_text(render(data, lang, group, images.get(url)), encoding='utf-8')
     legacy_access_links(data, out)
     verification_files(HERE, out)
     indexnow.publish_key(out)
@@ -168,7 +213,7 @@ def safe_json(data):
     return raw.replace('<', r'\u003c').replace('>', r'\u003e').replace('&', r'\u0026')
 
 
-def render(data, lang='ru', group=None):
+def render(data, lang='ru', group=None, image=None):
     page = (HERE / 'template.html').read_text(encoding='utf-8')
     localized = {key: dict(info, IMAGE=BASE_URL + card(key)[0]) for key, info in LANGUAGES.items()}
     fields = dict(localized[lang], SOCIAL_TITLE='NGR Softlab Engineering')
@@ -191,6 +236,8 @@ def render(data, lang='ru', group=None):
     else:
         if page.count('%%DATA%%') != 1:
             raise ValueError('Missing data slot')
+    if image:
+        fields.update(IMAGE=image, ALT=fields['SOCIAL_TITLE'])
     slots = {key: html.escape(value, quote=True) for key, value in fields.items()}
     if not group:
         slots.update(seo.static_content(data, lang, LANGUAGES))
@@ -218,5 +265,5 @@ if __name__=='__main__':
     opts=args.parse_args()
     repos=json.loads(opts.snapshot.read_text(encoding='utf-8')) if opts.snapshot else c.fetch()
     data=package(repos)
-    publish(data, opts.out)
+    publish(data, opts.out, previews=True)
     print({k:len(v) if type(v) is list else v for k,v in data.items()})

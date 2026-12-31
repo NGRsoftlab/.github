@@ -97,14 +97,20 @@ def cards(projects, lang, home):
     return ''.join(result)
 
 
+def tools_label(group):
+    names = sorted(names_for(group))
+    return TOPICS[group].get('hint') or ' · '.join(names)
+
+
 def guide_menu(data, languages, lang):
     labels = {'ru': 'Руководства', 'en': 'Guides'}
     links = []
     for group in groups(data):
         ru, en = (languages[key]['URL'] + suffix(group) for key in ('ru','en'))
         href = languages[lang]['URL'] + suffix(group)
+        hint = tools_label(group)
         links.append(f'<a href="{href}" data-key="{category(group)}" data-tools="{h(" ".join(sorted(names_for(group))))}" data-ru="{ru}" data-en="{en}">'
-                     f'<span lang="ru">{h(TOPICS[group]["ru"]["title"])}</span>'
+                     f'<small>{h(hint)}</small><span lang="ru">{h(TOPICS[group]["ru"]["title"])}</span>'
                      f'<span lang="en">{h(TOPICS[group]["en"]["title"])}</span></a>')
     if not links:
         return ''
@@ -126,11 +132,13 @@ def article(fields, projects):
 
 def comparison(group, lang, projects, home):
     ru = lang == 'ru'
-    labels = ['Ваша задача','Что выбрать','На что обратить внимание'] if ru else ['Task','Tool','What to check']
+    labels = ['Ваша задача','Проект','На что обратить внимание'] if ru else ['Task','Project','What to check']
+    quick = 'Быстрый старт →' if ru else 'Quick start →'
     heads = ''.join(f'<th scope="col">{label}</th>' for label in labels)
     rows = []
     for names, (task, detail) in zip(TOPICS[group]['tools'], TOPICS[group][lang]['rows'], strict=True):
         tools = ''.join('<div>'+link(home+suffix(projects[name]), name+' →')
+                        +link(home+suffix(projects[name])+'#quickstart',quick,'source-link')
                         +link(repository(projects[name]), 'GitHub ↗','source-link')+'</div>' for name in names)
         rows.append(f'<tr><th scope="row">{h(task)}</th><td>{tools}</td><td>{h(detail)}</td></tr>')
     return f'<table><thead><tr>{heads}</tr></thead><tbody>{"".join(rows)}</tbody></table>'
@@ -159,6 +167,26 @@ def static_content(data, lang, languages):
             'READTITLE': 'Инженерные публикации' if ru else 'Engineering insights', 'ARTICLES': articles}
 
 
+def practice(group, lang):
+    topic = TOPICS[group]
+    article = topic[lang]
+    check = article['check']
+    ru = lang == 'ru'
+    label = 'Задача для самопроверки' if ru else 'Check your reasoning'
+    options = [('correct', 'Верно' if ru else 'Correct', article['example']),
+               ('alternative', 'Стоит перепроверить' if ru else 'Take another look', check['reason'])]
+    if not topic['correct_first']:
+        options.reverse()
+    choices = ''.join(
+        f'<details name="answer"><summary><b aria-hidden="true">{i}</b>{h(check[key])}</summary>'
+        f'<p><strong>{verdict}.</strong> {h(reason)}</p></details>'
+        for i, (key, verdict, reason) in zip('AB', options))
+    return f"""<aside><div class="exercise">
+<div class="task"><div class="overline">{label}</div><pre dir="ltr"><code>{h(topic['sample'])}</code></pre></div>
+<div class="options"><h2>{h(check['question'])}</h2>{choices}</div>
+</div></aside>"""
+
+
 def topic_body(group, data, projects, languages, lang):
     ru = lang == 'ru'
     other = 'en' if ru else 'ru'
@@ -169,7 +197,9 @@ def topic_body(group, data, projects, languages, lang):
     start = 'Как выбрать инструмент' if ru else 'Choosing a tool'
     if group == 'ldap':
         start = 'Что проверить в настройках' if ru else 'Configuration checks'
-    example = 'Пример разбора' if ru else 'Worked example'
+    elif len(names_for(group)) == 1:
+        start = 'Подготовка к проверке' if ru else 'Test setup'
+    jump = 'Перейти к задаче ↓' if ru else 'Try the exercise ↓'
     caution = 'Что важно учесть' if ru else 'Keep in mind'
     label = 'Практическое руководство' if ru else 'Practical guide'
     active = {p['name']:p for p in projects}
@@ -179,10 +209,11 @@ def topic_body(group, data, projects, languages, lang):
 <div class="topic-intro">
 <div class="overline">{label}</div>
 <h1>{h(article['title'])}</h1><p>{h(article['intro'])}</p>
+<a class="jump" href="#practice">{jump}</a>
 </div>
 <section><h2>{start}</h2>{comparison(group,lang,active,home)}</section>
 <section class="experiment"><h2>{h(article['case'])}</h2><ol>{steps}</ol></section>
-<aside><h2>{example}</h2><p>{h(article['example'])}</p></aside>
+<div id="practice">{practice(group,lang)}</div>
 <section class="caution"><h2>{caution}</h2><p>{h(article['limit'])}</p></section>
 </article>
 '''

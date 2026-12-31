@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="ru"><meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; font-src 'self' file:; img-src 'self' file:; script-src 'unsafe-inline'">
+<title>NGR Softlab · Share preview</title>
+<style>
+@font-face{font-family:Manrope;src:url(fonts/manrope-latin-wght-normal.woff2);font-weight:200 800}
+@font-face{font-family:Manrope;src:url(fonts/manrope-cyrillic-wght-normal.woff2);font-weight:200 800;unicode-range:U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+*{box-sizing:border-box}
+body{margin:0;width:1200px;height:630px;position:relative;overflow:hidden;font-family:Manrope,sans-serif;color:#fcfaff;
+background:radial-gradient(ellipse 42% 82% at 79% 48%,#42178f99,transparent 83%),radial-gradient(ellipse 80% 130% at 7% 143%,#35146c80,transparent 70%),linear-gradient(108deg,#0d0c14 25%,#150c2c)}
+header,footer{position:absolute;left:64px;right:64px;display:flex;align-items:center;justify-content:space-between}
+header{top:48px}header img{width:242px}
+footer{bottom:42px;border-top:1px solid #ffffff30;padding-top:20px;font-size:21px;font-weight:650;color:#c5bbda}
+header b,footer b{font-size:19px;letter-spacing:3px;color:#c8a9ff}
+main{width:666px;position:absolute;top:134px;left:64px;height:365px;display:flex;flex-direction:column;justify-content:center}
+h1{font-size:72px;margin:0 0 25px;line-height:1.13;font-weight:800;letter-spacing:-.043em;overflow-wrap:anywhere;text-wrap:balance}
+p{margin:0;font-size:30px;font-weight:550;letter-spacing:-.015em;line-height:1.36;color:#dbd4ec;overflow-wrap:anywhere}
+.guide p{color:#c19aff;font-weight:700}
+#art{position:absolute;left:711px;top:113px;width:505px;color:#b893ff;mask-image:linear-gradient(90deg,transparent,black 18%,black 85%,transparent)}
+#core{position:absolute;width:795px;left:552px;top:70px;mask-image:linear-gradient(90deg,transparent 18%,black 35%)}
+</style>
+<body><img id="core" alt="" src="core.svg"><div id="art"></div>
+<header><img alt="NGR Softlab" src="logo.png"><b id="kind"></b></header>
+<main><h1></h1><p></p></main>
+<footer><span>NGR Softlab Engineering</span><b>GITHUB  /  OPEN SOURCE</b></footer>
+<script>
+async function draw({lang,kind,title,body,svg}){
+ const get=s=>document.querySelector(s)
+ document.documentElement.lang=lang
+ document.body.className=svg?'':'guide'
+ get('#core').hidden=!!svg
+ // Only fixed path literals from project_pages.illustration are markup.
+ get('#art').innerHTML=svg
+ get('#kind').textContent=kind
+ const heading=get('h1'), copy=get('p')
+ heading.textContent=title
+ copy.textContent=body
+ await Promise.all([...document.images].map(img=>img.decode()))
+ await Promise.all([document.fonts.load('800 64px Manrope','Go От'),document.fonts.load('550 30px Manrope','Go От')])
+ await document.fonts.ready
+ function fit(el,size,min,maxHeight){
+   el.style.fontSize=size+'px'
+   while(size>min && el.scrollHeight>maxHeight) el.style.fontSize=--size+'px'
+   if(el.scrollHeight>maxHeight){
+     let s=Array.from(el.textContent)
+     while(s.length && el.scrollHeight>maxHeight){s.pop();el.textContent=s.join('').trimEnd()+'…'}
+   }
+ }
+ fit(heading,svg?78:58,35,svg?179:245)
+ fit(copy,svg?32:29,22,svg?151:86)
+ return true
+}
+</script></body></html>

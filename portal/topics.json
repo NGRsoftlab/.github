@@ -7,16 +7,10 @@
       ],
       [
         "pulsar"
-      ],
-      [
-        "FileStorm"
-      ],
-      [
-        "Allure-Hub"
       ]
     ],
     "ru": {
-      "title": "Как проверить приём событий в SIEM и видимость трафика в NDR",
+      "title": "Как найти пропущенное событие в SIEM и сверить его с NDR",
       "intro": "Генератор отчитался об отправке, но правило не сработало. Разберём, как отделить потери при доставке от ошибок разбора и корреляции.",
       "rows": [
         [
@@ -26,14 +20,6 @@
         [
           "Повторить отправку Syslog или NetFlow v5 из командной строки",
           "Проект на стадии pre-alpha. Перед серией запусков проверьте один образец на тестовом приёмнике."
-        ],
-        [
-          "Проверить, как обработчик забирает файлы",
-          "Сверяйте счётчики генератора и обработчика. Пустая папка может означать, что файлы уже забрали."
-        ],
-        [
-          "Сравнить прогоны автотестов",
-          "Сохраните отчёты Allure для обеих версий. Сами проверки и подготовку отчётов выполняет ваш CI."
         ]
       ],
       "case": "Куда пропало одно событие",
@@ -43,10 +29,16 @@
         "Для недостающего номера найдите исходное сообщение. Если оно есть, сравните распознанные поля с условиями поиска. Правило корреляции проверяйте после сверки входных данных."
       ],
       "example": "Отправлено 10, на коллекторе 10, в поиске по метке 9. У десятой записи метка осталась в исходном тексте. Проверьте парсер и привязку полей. Увеличение нагрузки здесь не поможет.",
-      "limit": "Чтобы сопоставить SIEM и NDR, на изолированном стенде воспроизведите один разрешённый тестовый сеанс. Сверьте его время, протокол и стороны с записью сенсора. Если сенсор передаёт события в SIEM, найдите там ту же запись по идентификатору или по адресам и времени. Сеанс виден в NDR, но отсутствует в SIEM? Проверьте экспорт с сенсора и приём на коллекторе. Количество пакетов, сеансов и оповещений может различаться."
+      "limit": "Чтобы сопоставить SIEM и NDR, на изолированном стенде воспроизведите один разрешённый тестовый сеанс. Сверьте его время, протокол и стороны с записью сенсора. Если сенсор передаёт события в SIEM, найдите там ту же запись по идентификатору или по адресам и времени. Сеанс виден в NDR, но отсутствует в SIEM? Проверьте экспорт с сенсора и приём на коллекторе. Количество пакетов, сеансов и оповещений может различаться.",
+      "check": {
+        "question": "Где искать расхождение?",
+        "correct": "В разборе поля tag",
+        "alternative": "В канале доставки до коллектора",
+        "reason": "Все десять исходных сообщений уже доступны в SIEM. Повторная отправка может создать дубли."
+      }
     },
     "en": {
-      "title": "How to check SIEM ingestion and NDR traffic visibility",
+      "title": "How to trace a missing SIEM event and cross-check NDR",
       "intro": "The generator reports success but a rule stays silent. Trace delivery, parsing and correlation separately to locate the first mismatch.",
       "rows": [
         [
@@ -56,14 +48,6 @@
         [
           "Repeat a Syslog or NetFlow v5 test from the CLI",
           "This project is pre-alpha. Validate one sample on a test receiver before running a series."
-        ],
-        [
-          "Test a file ingestion worker",
-          "Compare producer and consumer counters. An empty directory can mean the worker already collected the files."
-        ],
-        [
-          "Compare automated test runs",
-          "Save Allure reports from both versions. Your CI runs the checks and generates the reports."
         ]
       ],
       "case": "Trace one missing event",
@@ -73,8 +57,134 @@
         "Locate the raw message for the missing ID. If present, compare parsed fields with the search conditions. Check the correlation rule after reconciling the inputs."
       ],
       "example": "Ten events were sent and collected, yet a label search finds nine. The tenth still has its label in the raw text. Inspect parsing and field mapping before increasing traffic.",
-      "limit": "To compare SIEM and NDR, replay one approved test session in an isolated lab. Match the timestamp, protocol and endpoints with the sensor record. If the sensor forwards events to the SIEM, find the matching record by ID or by endpoints and time. If only the NDR sees the session, check sensor export and collector ingestion. Packet, session and alert counts may differ."
-    }
+      "limit": "To compare SIEM and NDR, replay one approved test session in an isolated lab. Match the timestamp, protocol and endpoints with the sensor record. If the sensor forwards events to the SIEM, find the matching record by ID or by endpoints and time. If only the NDR sees the session, check sensor export and collector ingestion. Packet, session and alert counts may differ.",
+      "check": {
+        "question": "Where is the discrepancy?",
+        "correct": "In the tag parser",
+        "alternative": "On the way to the collector",
+        "reason": "All ten raw events reached the SIEM. Resending may introduce duplicates."
+      }
+    },
+    "sample": "sent=10   collector=10\nSIEM raw=10   tag:run7=9\n#10 raw=\"tag=run7\"   parsed.tag=null",
+    "correct_first": false
+  },
+  "files": {
+    "category": "testing",
+    "slug": "file-processing",
+    "tools": [
+      [
+        "FileStorm"
+      ]
+    ],
+    "ru": {
+      "title": "Как проверить, что обработчик забрал все файлы",
+      "intro": "Входная папка опустела. Как отличить успешную обработку всей партии от пропуска и повтора, которые компенсировали друг друга в счётчике?",
+      "rows": [
+        [
+          "Подготовить контрольную партию",
+          "Для отдельного каталога задайте небольшой объём обычных текстовых файлов. Остановите потребителя до сверки списка."
+        ]
+      ],
+      "case": "Проверка одной партии по именам",
+      "steps": [
+        "Создайте пустой каталог для одного прогона. В запросе /batch-generate из быстрого старта укажите \"file_type\":\"text\" и \"count\":3. Дождитесь окончания записи и сохраните список имён вне каталога.",
+        "Запустите обработчик. Для каждого успешного завершения сохраните имя файла и метку прогона. Отдельно запишите ошибки и повторные попытки.",
+        "После завершения работы сравните исходный список с уникальными именами в журнале успехов. Посчитайте, сколько раз встретилось каждое имя."
+      ],
+      "example": "В журнале два успеха для b.txt и ни одного для c.txt. Найдите c.txt в журнале ошибок и карантине. Для b.txt проверьте, повторилось ли действие или только запись в журнале.",
+      "limit": "Если приложение переименовывает файлы, передавайте идентификатор внутри тестовых данных. Сопоставление по одному имени тогда даст ложные пропуски.",
+      "check": {
+        "question": "Можно закрывать партию?",
+        "correct": "Нет, подтверждены два разных файла",
+        "alternative": "Да, счётчик успехов равен трём",
+        "reason": "Счётчик учитывает повторы. Сверьте уникальные имена с исходным списком."
+      }
+    },
+    "en": {
+      "title": "How to spot missing files and duplicate processing",
+      "intro": "An empty inbox and matching totals can hide a missing file and a duplicate. Compare individual outcomes for one batch.",
+      "rows": [
+        [
+          "Prepare a controlled batch",
+          "Use ordinary text files in a dedicated directory. Keep the consumer paused until you record the input list."
+        ]
+      ],
+      "case": "Reconcile one batch by file name",
+      "steps": [
+        "Use an empty directory for this run. Set \"file_type\":\"text\" and \"count\":3 in the quick start /batch-generate request. Wait for writes to finish and save the list of names outside that directory.",
+        "Start the consumer. Log the run ID and file name on completion. Track retries and failures separately.",
+        "After processing settles, compare the input list with distinct successful names. Count successes per name."
+      ],
+      "example": "There are two successes for b.txt and none for c.txt. Check errors and quarantine for c.txt. Determine whether b.txt triggered two actions or two log entries.",
+      "limit": "If files change names, embed a test ID in the payload. Matching by name alone would flag false omissions.",
+      "check": {
+        "question": "Is the batch complete?",
+        "correct": "No, only two distinct files succeeded",
+        "alternative": "Yes, there are three successes",
+        "reason": "The count includes retries. Compare distinct names with the original list."
+      }
+    },
+    "sample": "input    a.txt b.txt c.txt\nsuccess  a.txt b.txt b.txt",
+    "correct_first": true
+  },
+  "reports": {
+    "category": "testing",
+    "slug": "allure-reports",
+    "tools": [
+      [
+        "Allure-Hub"
+      ]
+    ],
+    "ru": {
+      "title": "Как сравнить два отчёта Allure при разном числе тестов",
+      "intro": "В новом прогоне меньше падений. Проверим, какие тесты действительно исправлены и какие просто перестали запускаться.",
+      "rows": [
+        [
+          "Сохранить отчёты двух сборок",
+          "CI формирует два отчёта. Загрузите каждый отдельным ZIP с index.html в корне и сохраните обе ссылки вместе с номерами сборок."
+        ]
+      ],
+      "case": "Проверка изменения состава тестов",
+      "steps": [
+        "Выберите два прогона с одинаковыми параметрами окружения. Запишите версии, фильтры запуска и правила повторных попыток.",
+        "Откройте обе ссылки. Сопоставьте тесты по полному имени и параметрам. Пропущенные и отсутствующие тесты учитывайте отдельно.",
+        "Для каждого прежнего падения найдите итог последней попытки во втором прогоне. Подтвердите исправление повторным запуском того же сценария."
+      ],
+      "example": "Второй отчёт зелёный, но проверка refund исчезла из запуска. Сверьте фильтр CI и выполните refund с теми же параметрами. Статус исправления пока неизвестен.",
+      "limit": "Allure Hub хранит и показывает готовые отчёты. Сравнение состава выполняет читатель или CI. Перед загрузкой проверьте вложения на наличие секретов.",
+      "check": {
+        "question": "Что известно об исправлении refund?",
+        "correct": "Нужен повторный запуск refund",
+        "alternative": "Исправление подтверждено сборкой 42",
+        "reason": "В отчёте 42 нет результата refund. Успех pay ничего не говорит об этой проверке."
+      }
+    },
+    "en": {
+      "title": "How to compare Allure reports when test counts differ",
+      "intro": "Fewer failures can mean that a failing test no longer runs. Check which tests actually changed status.",
+      "rows": [
+        [
+          "Keep reports from both builds",
+          "Generate reports in CI. Upload separate ZIPs with index.html at the root and save both URLs with their build IDs."
+        ]
+      ],
+      "case": "Check the test population",
+      "steps": [
+        "Select two runs with matching environments. Record versions, filters and retry rules.",
+        "Open both reports. Match tests by full name and parameters. Separate skipped tests from missing ones.",
+        "For each earlier failure, locate the final attempt in the later run. Rerun the same scenario to confirm the fix."
+      ],
+      "example": "The second report is green but refund is missing. Check CI filters and rerun refund with the original parameters. The fix remains unverified.",
+      "limit": "Allure Hub hosts completed reports. Reviewers or CI compare test populations. Check attachments for secrets before uploading.",
+      "check": {
+        "question": "Is the refund fix confirmed?",
+        "correct": "Run refund again",
+        "alternative": "Build 42 confirms the fix",
+        "reason": "Build 42 has no refund result. A passing pay test says nothing about refund."
+      }
+    },
+    "sample": "build 41   pay PASS   refund FAIL\nbuild 42   pay PASS   refund —",
+    "correct_first": false
   },
   "ldap": {
     "slug": "ldap-directory",
@@ -114,7 +224,13 @@
         "Проверьте членство, используя представление, принятое для этого класса группы. Повторите с записью без групп. Отличайте пустой полный ответ от ошибки поиска или достижения лимита."
       ],
       "example": "В тесте с posixGroup в memberUid записано qa-demo, а приложение сравнивает это значение с полным DN. Сравнение не находит совпадения. После перехода на uid ожидаем одну группу у контрольной записи и ни одной у второй.",
-      "limit": "Прямое и вложенное членство проверяйте раздельно. При неполном ответе не заменяйте прежний список групп пустым. Сначала установите причину и повторите синхронизацию."
+      "limit": "Прямое и вложенное членство проверяйте раздельно. При неполном ответе не заменяйте прежний список групп пустым. Сначала установите причину и повторите синхронизацию.",
+      "check": {
+        "question": "С чем сравнить memberUid?",
+        "correct": "С uid пользователя",
+        "alternative": "С полным DN пользователя",
+        "reason": "DN содержит имя ветки и отличается от значения memberUid. Для групп с member проверьте схему отдельно."
+      }
     },
     "en": {
       "title": "How to verify LDAP user and group lookups in Go",
@@ -140,8 +256,16 @@
         "Check membership using the identifier format expected by this group class. Repeat with a user who has no groups. Distinguish an empty complete result from a failed or truncated search."
       ],
       "example": "In a posixGroup test, memberUid holds qa-demo but the application compares it with a full DN. Matching on uid should yield one group for the first user and none for the second.",
-      "limit": "Test nested and direct membership separately. Avoid overwriting a previous group list with an empty result from an incomplete search. Identify the cause before repeating the sync."
-    }
+      "limit": "Test nested and direct membership separately. Avoid overwriting a previous group list with an empty result from an incomplete search. Identify the cause before repeating the sync.",
+      "check": {
+        "question": "What should match memberUid?",
+        "correct": "The user’s uid",
+        "alternative": "The full user DN",
+        "reason": "The DN includes the directory path. For groups using member, check the schema separately."
+      }
+    },
+    "sample": "uid=qa-demo    dn=uid=qa-demo,ou=people,dc=test\nposixGroup     memberUid=qa-demo",
+    "correct_first": true
   },
   "ssh": {
     "slug": "ssh-file-transfer",
@@ -164,7 +288,7 @@
         ],
         [
           "В сервисе уже используется SCP",
-          "В ssh-executor есть передача по SCP и получение вывода команды. Сверьте обработку ошибок в приложении с требованиями к повторной доставке."
+          "В текущем примере ssh-executor проверка ключа сервера настроена через known_hosts. Встроенный GetSshConnection этой версии принимает любой ключ. Для новой интеграции рассмотрите rexec с WithKnownHosts."
         ]
       ],
       "case": "Клиент не дождался ответа после отправки",
@@ -174,7 +298,13 @@
         "При тайм-ауте сначала проверьте наличие, размер и контрольную сумму файла на принимающей стороне. Только после успешной проверки передайте файл обработчику. Для повторной попытки используйте тот же идентификатор задания."
       ],
       "example": "Источник и получатель показывают по 8 МиБ, но контрольные суммы различаются. Файл передавать в обработку нельзя. Проверьте, что сравниваете один и тот же экземпляр, и повторите передачу в новый временный файл.",
-      "limit": "Совпадение контрольных сумм подтверждает целостность копии. Если важно знать, обработал ли получатель файл, добавьте отдельное подтверждение по идентификатору задания."
+      "limit": "Совпадение контрольных сумм подтверждает целостность копии. Если важно знать, обработал ли получатель файл, добавьте отдельное подтверждение по идентификатору задания.",
+      "check": {
+        "question": "Можно отдать копию обработчику?",
+        "correct": "Нет, сначала сверить экземпляры и целостность",
+        "alternative": "Да, размер совпадает",
+        "reason": "Одинаковая длина допускает разное содержимое. Здесь уже различаются окончания контрольных сумм."
+      }
     },
     "en": {
       "title": "How to verify SSH file delivery from Go",
@@ -186,7 +316,7 @@
         ],
         [
           "Maintain a service that already uses SCP",
-          "ssh-executor supports SCP and command output. Compare the application’s error handling with your delivery requirements."
+          "The ssh-executor quick start verifies the host key using known_hosts. The built-in GetSshConnection in this revision accepts any host key. For new work consider rexec with WithKnownHosts."
         ]
       ],
       "case": "The client timed out after sending a file",
@@ -196,8 +326,16 @@
         "On timeout, first check whether the file exists and compare its size and checksum at the receiver. Release it for processing only after verification. Retain the same job identifier on retries."
       ],
       "example": "Both files are 8 MiB but their checksums differ. Withhold the file from processing. Confirm that you compared the intended copies and retry using a new temporary file.",
-      "limit": "Matching checksums establish copy integrity. If you also need to know whether the consumer processed the file, require a separate acknowledgement keyed by job ID."
-    }
+      "limit": "Matching checksums establish copy integrity. If you also need to know whether the consumer processed the file, require a separate acknowledgement keyed by job ID.",
+      "check": {
+        "question": "Release this copy to the consumer?",
+        "correct": "No, verify identity and integrity first",
+        "alternative": "Yes, the sizes match",
+        "reason": "Equal lengths can hide different content. Even the checksum suffixes differ here."
+      }
+    },
+    "sample": "job=34   timeout\nlocal    8388608 B   digest=…13af\nremote   8388608 B   digest=…419c",
+    "correct_first": false
   },
   "backend": {
     "slug": "go-libraries",
@@ -207,34 +345,19 @@
       ],
       [
         "ngr-cacher"
-      ],
-      [
-        "ngr-nested",
-        "ngr-logging"
-      ],
-      [
-        "mailer"
       ]
     ],
     "ru": {
-      "title": "Что кешировать в Go — подключение к БД или результат запроса?",
+      "title": "Когда в Go нужен пул подключений, а когда кеш результатов?",
       "intro": "Повторное использование подключения сокращает затраты на соединение. Кеш результата уменьшает число запросов, но требует правил обновления данных.",
       "rows": [
         [
           "Измерить стоимость повторного подключения",
-          "Проверьте, сколько времени уходит на получение подключения sqlx. Сам SQL продолжит выполняться."
+          "Замерьте отдельно время получения подключения из пула и время выполнения SQL. Повторное использование подключения не отменяет запрос."
         ],
         [
           "Сократить повторные чтения одних данных",
           "Задайте допустимый возраст значения. При включённом NeedRefresh чтение может продлевать срок хранения."
-        ],
-        [
-          "Проверить поля ответа и проследить запрос",
-          "Сравните вложенные поля, а в журнале сохраните метку запроса, источник ответа и длительность без содержимого записи."
-        ],
-        [
-          "Отправить уведомления об изменениях",
-          "Считайте ошибки по получателям. Один неудачный адрес не означает сбой всей рассылки."
         ]
       ],
       "case": "Проверка свежести на одном ключе",
@@ -244,27 +367,25 @@
         "Прочитайте ключ на 20-й и 70-й секундах. Сопоставьте значения с журналом обращений к БД. Затем повторите опыт с продлением при чтении."
       ],
       "example": "При фиксированном сроке и отсутствии других обновлений на 20-й секунде возможен ответ A. На 70-й приложение должно заново прочитать БД и вернуть B. Если вернулось A, проверьте продление срока и путь повторной загрузки.",
-      "limit": "Срок жизни записи и предельный возраст данных могут отличаться. Для часто читаемого ключа с продлением задайте отдельный предел свежести, если этого требует бизнес-логика."
+      "limit": "Срок жизни записи и предельный возраст данных могут отличаться. Для часто читаемого ключа с продлением задайте отдельный предел свежести, если этого требует бизнес-логика.",
+      "check": {
+        "question": "Какой результат ожидаем на 70-й секунде при доступной БД?",
+        "correct": "B после повторного чтения БД",
+        "alternative": "A, потому что на 20-й секунде ключ читали",
+        "reason": "Продление выключено. Чтение на 20-й секунде не переносит срок истечения."
+      }
     },
     "en": {
-      "title": "What should a Go service cache, connections or query results?",
+      "title": "When does Go need a connection pool or a result cache?",
       "intro": "Reusing connections reduces setup work. Caching results reduces database reads and introduces a freshness requirement.",
       "rows": [
         [
           "Measure connection setup",
-          "Time the acquisition of a sqlx connection. Reuse still leaves the SQL query to execute."
+          "Measure time to obtain a pooled connection separately from SQL execution. Each read still runs the query."
         ],
         [
           "Avoid repeated reads of the same data",
           "Set a maximum age. With NeedRefresh enabled, reads can extend the expiration time."
-        ],
-        [
-          "Inspect fields and trace a request",
-          "Compare nested fields. Log the request ID, response source and elapsed time without the record contents."
-        ],
-        [
-          "Notify recipients of changes",
-          "Track failures per recipient. A rejected address need not mean the whole batch failed."
         ]
       ],
       "case": "Check freshness with one key",
@@ -274,15 +395,139 @@
         "Read the key at seconds 20 and 70. Compare responses with the database access log. Repeat with refresh on read enabled."
       ],
       "example": "With a fixed lifetime and no other updates, a read at second 20 can return A. At second 70 the application should reload from the database and return B. If A persists, check refresh behavior and the reload path.",
-      "limit": "Entry lifetime and maximum data age can differ. If a hot key refreshes on every read, enforce a separate freshness limit when the application requires it."
-    }
+      "limit": "Entry lifetime and maximum data age can differ. If a hot key refreshes on every read, enforce a separate freshness limit when the application requires it.",
+      "check": {
+        "question": "What should the service return at 70 seconds with the DB available?",
+        "correct": "B after a fresh database read",
+        "alternative": "A because the key was read at 20 seconds",
+        "reason": "Refresh is disabled. Reading at 20 seconds does not move the expiry time."
+      }
+    },
+    "sample": "t=0s    cache=A    TTL=60s    refresh=false\nt=10s   DB=B\nt=20s   read → A\nt=70s   read → ?",
+    "correct_first": false
+  },
+  "logging": {
+    "category": "backend",
+    "slug": "structured-logs",
+    "tools": [
+      [
+        "ngr-nested",
+        "ngr-logging"
+      ]
+    ],
+    "ru": {
+      "title": "Как найти пропавшее поле JSON по журналу Go-сервиса",
+      "intro": "Сервис записывает ноль для всех запросов. Проверим, различимы ли в журнале нулевое значение, отсутствие поля и ошибка типа.",
+      "rows": [
+        [
+          "Проследить извлечение поля",
+          "Используйте ngr-nested для доступа к вложенным данным, а ngr-logging для записи результата проверки. Состояния поля определяет код приложения."
+        ]
+      ],
+      "case": "Три входа для одного поля",
+      "steps": [
+        "Подготовьте три JSON-объекта. Для order.total передайте число 0, пропустите поле и передайте строку «0». Каждому запросу назначьте свой ID.",
+        "Сначала проверьте наличие ключа, затем тип. Применяйте значение по умолчанию после этих проверок. Присвойте результату метку ok, missing или wrong_type.",
+        "Выведите только ID, путь и метку. Найдите все три ID в тестовом журнале и проверьте, что по каждой записи можно восстановить исход проверки."
+      ],
+      "example": "Поле с числом 0 прошло проверку. Пустой объект требует метки missing. Строка «0» получила wrong_type, потому что контракт допускает только число.",
+      "limit": "Значение null требует отдельного правила. Записывайте в журнал только разрешённые поля, включая текст ошибок.",
+      "check": {
+        "question": "Какие метки нужны для r1, r2 и r3 по порядку?",
+        "correct": "ok · missing · wrong_type",
+        "alternative": "ok · ok · ok",
+        "reason": "Приведение всех трёх значений к нулю скроет две ошибки входных данных."
+      }
+    },
+    "en": {
+      "title": "How to trace a missing JSON field in Go logs",
+      "intro": "A service records zero for every request. Can its logs distinguish a real zero, a missing field and a type error?",
+      "rows": [
+        [
+          "Trace one field",
+          "Use ngr-nested for nested access and ngr-logging for diagnostics. Define field states in application code."
+        ]
+      ],
+      "case": "Three inputs for one field",
+      "steps": [
+        "Prepare three JSON objects. Set order.total to numeric zero, omit it, then use the string “0”. Give each request a different ID.",
+        "Check presence before type. Apply defaults only after both checks. Record ok, missing or wrong_type.",
+        "Log only the ID, path and state. Find all three IDs in the test log and verify that each outcome is clear."
+      ],
+      "example": "Numeric zero is valid. An empty order requires missing. The string “0” gets wrong_type under a number-only contract.",
+      "limit": "Define null handling separately. Allowlist log fields and review error text for sensitive values.",
+      "check": {
+        "question": "Which states describe r1, r2 and r3 in order?",
+        "correct": "ok · missing · wrong_type",
+        "alternative": "ok · ok · ok",
+        "reason": "Converting all three to zero would hide two input errors."
+      }
+    },
+    "sample": "r1   {\"order\":{\"total\":0}}\nr2   {\"order\":{}}\nr3   {\"order\":{\"total\":\"0\"}}",
+    "correct_first": true
+  },
+  "mail": {
+    "category": "backend",
+    "slug": "smtp-retries",
+    "tools": [
+      [
+        "mailer"
+      ]
+    ],
+    "ru": {
+      "title": "Как повторить отправку письма без дублей для остальных адресатов",
+      "intro": "Один получатель принят, второй временно недоступен. Разберём, какие данные нужны приложению для выборочного повтора.",
+      "rows": [
+        [
+          "Проверить отправку по адресатам",
+          "Используйте локальный SMTP-стенд без внешней пересылки. Отправляйте отдельное письмо на каждый тестовый адрес, чтобы сохранить результат каждой операции."
+        ]
+      ],
+      "case": "Проверка очереди повторов",
+      "steps": [
+        "Настройте стенд на приём первого сообщения и временный отказ второму. Задайте каждому сообщению идентификатор задания и адресата.",
+        "Сохраните итоговый ответ SMTP после передачи данных для каждого сообщения. Отдельно выделите попытки с потерянным ответом.",
+        "Снимите временный отказ и повторите только отклонённое сообщение. Убедитесь, что на стенде по одному принятому письму для каждого адресата."
+      ],
+      "example": "Для A уже получено подтверждение приёма. Повторите B после задержки с ограничением числа попыток. Для постоянного отказа 5xx проверьте причину перед новой отправкой.",
+      "limit": "Подтверждение SMTP означает приём сервером. Если после передачи данных ответ потерян, результат неизвестен. Слепой повтор может создать дубль.",
+      "check": {
+        "question": "Кого оставить в очереди повторов?",
+        "correct": "Только B",
+        "alternative": "Оба адресата",
+        "reason": "Сервер уже принял A. Повтор всей группы создаёт риск дублирования."
+      }
+    },
+    "en": {
+      "title": "How to retry email for one recipient without duplicating others",
+      "intro": "One message was accepted and another temporarily rejected. Track enough information to retry selectively.",
+      "rows": [
+        [
+          "Test per-recipient delivery",
+          "Use a local SMTP test server with forwarding disabled. Send separate messages so each recipient has an independent outcome."
+        ]
+      ],
+      "case": "Check the retry queue",
+      "steps": [
+        "Configure the server to accept the first message and temporarily reject the second. Assign each message a job ID and recipient.",
+        "Record the final SMTP response after data transfer for each message. Track missing replies separately.",
+        "Remove the temporary failure and retry only the rejected message. Verify one acceptance per recipient on the server."
+      ],
+      "example": "A is already accepted. Retry B after a delay with a bounded attempt count. Investigate permanent 5xx failures before resending.",
+      "limit": "SMTP acceptance only confirms that the server took responsibility. Losing the final reply leaves an unknown outcome and a blind retry can duplicate mail.",
+      "check": {
+        "question": "Which messages should stay in the retry queue?",
+        "correct": "B only",
+        "alternative": "Both messages",
+        "reason": "The server already accepted A. Retrying the group risks duplication."
+      }
+    },
+    "sample": "A   DATA → 250 OK\nB   DATA → 451 Temporary failure",
+    "correct_first": false
   },
   "data": {
     "slug": "event-pipelines",
     "tools": [
-      [
-        "ngr-sysloger"
-      ],
       [
         "ngr-nats-client"
       ],
@@ -291,13 +536,9 @@
       ]
     ],
     "ru": {
-      "title": "Где обогащать событие — в Go или в Logstash?",
-      "intro": "Разберём, как передать идентификатор узла и добавить владельца из JetStream KV, если справочник меняется независимо от источника событий.",
+      "title": "Как обогатить событие данными о владельце узла из JetStream KV",
+      "intro": "Go-сервис ведёт справочник узлов в JetStream KV. Logstash добавляет владельца к событию. Проверим, что произойдёт при повторной обработке старой записи.",
       "rows": [
-        [
-          "Сервис уже знает нужные поля",
-          "Сформируйте Syslog-сообщение в приложении. Проверьте у получателя разбор CEF и сохранность идентификатора."
-        ],
         [
           "Справочником управляет Go-сервис",
           "Клиент позволяет работать с KV и потоками. Повторные попытки и обработку окончательных ошибок определяет приложение."
@@ -314,16 +555,18 @@
         "Смените владельца host-17 на team-b и повторите передачу с новым идентификатором события. Сопоставьте время события, время чтения KV и полученный результат."
       ],
       "example": "Вчера узел принадлежал team-a. Сегодня при повторной обработке вчерашней записи поиск по текущему справочнику вернул team-b. Для исторического отчёта сохраните первоначальное значение или используйте версию справочника на момент события.",
-      "limit": "Syslog, поток сообщений и KV выполняют разные функции. Для передачи из Syslog в другой транспорт нужен настроенный приёмник. Автоматическая связка этих проектов не предполагается."
+      "limit": "Для отчёта о прошлом нужен владелец на момент события. Для уведомления дежурной команды может понадобиться текущий владелец. Храните эти значения в разных полях.",
+      "check": {
+        "question": "Кто владел узлом в момент события?",
+        "correct": "team-a",
+        "alternative": "team-b",
+        "reason": "team-b отвечает за узел при повторном чтении. Событие произошло до смены владельца."
+      }
     },
     "en": {
-      "title": "Enrich events in Go or in Logstash?",
-      "intro": "Pass a host identifier through the pipeline and add its owner from JetStream KV when the inventory changes independently of the event source.",
+      "title": "How to enrich events with host ownership from JetStream KV",
+      "intro": "A Go service maintains the host directory in JetStream KV. Logstash adds ownership to incoming events. Check what happens when you replay an old record.",
       "rows": [
-        [
-          "The producer already knows the fields",
-          "Format Syslog in the application. Check CEF parsing and identifier preservation at the receiver."
-        ],
         [
           "A Go service maintains the lookup table",
           "The client handles KV and streams. Application code defines retries and final failure handling."
@@ -340,15 +583,79 @@
         "Change host-17 to team-b and submit a fresh event ID. Compare event time, KV lookup time and the returned value."
       ],
       "example": "Yesterday the host belonged to team-a. Replaying yesterday’s event against the current inventory now returns team-b. For historical reporting, retain the original value or use a time-specific inventory version.",
-      "limit": "Syslog, streams and KV serve different purposes. Moving from Syslog to another transport requires a configured receiver. These components do not wire themselves together."
-    }
+      "limit": "A historical report needs the owner at event time. An alert may need the current on-call team. Store the two values separately.",
+      "check": {
+        "question": "Who owned the host at event time?",
+        "correct": "team-a",
+        "alternative": "team-b",
+        "reason": "team-b owns the host at replay time. The event predates the ownership change."
+      }
+    },
+    "sample": "09:00   host-17 → team-a\n09:10   event #15\n10:00   host-17 → team-b\n11:00   replay #15",
+    "correct_first": true
+  },
+  "syslog": {
+    "category": "data",
+    "slug": "syslog-cef",
+    "tools": [
+      [
+        "ngr-sysloger"
+      ]
+    ],
+    "ru": {
+      "title": "Как проверить разбор CEF на приёмнике Syslog",
+      "intro": "Приложение успешно отправило сообщение, но в поиске нет нужного поля. Проследим одну запись от исходной строки до результата разбора.",
+      "rows": [
+        [
+          "Проверить передачу одного события",
+          "С локальным приёмником сохраните исходный текст сообщения. Затем проверьте его тем же парсером, который использует тестовый коллектор."
+        ]
+      ],
+      "case": "Проверка идентификатора события",
+      "steps": [
+        "В примере быстрого старта добавьте в карту fields пару \"externalId\": \"demo-17\" до вызова MakeCefString. Отправьте одно сообщение и найдите его на входе приёмника по времени.",
+        "Сопоставьте содержимое исходного сообщения и полученной строки. Отдельно проверьте заголовок Syslog, заголовок CEF и расширение с полями.",
+        "Проверьте, как парсер назвал поле после нормализации. Найдите значение demo-17 в сохранённой записи и выполните поиск по итоговому имени поля."
+      ],
+      "example": "Исходный текст сохранил externalId, а парсер записал значение в event.id. Для этой схемы используйте event.id и проверьте привязку полей в правиле.",
+      "limit": "Имена после нормализации зависят от парсера. Успешная запись в UDP-сокет сама по себе не подтверждает приём сообщения.",
+      "check": {
+        "question": "Какое поле выбрать в поиске по нормализованным данным?",
+        "correct": "event.id",
+        "alternative": "externalId",
+        "reason": "Так поле называется в исходном CEF. Посмотрите, куда парсер поместил значение."
+      }
+    },
+    "en": {
+      "title": "How to verify CEF parsing at a Syslog receiver",
+      "intro": "A message was sent but a field search returns nothing. Follow one record from its original text to the parsed result.",
+      "rows": [
+        [
+          "Check a single message",
+          "Capture raw text on a local receiver. Pass it through the parser used by your test collector."
+        ]
+      ],
+      "case": "Trace an event ID",
+      "steps": [
+        "In the quick start, add \"externalId\": \"demo-17\" to the fields map before calling MakeCefString. Send one message and locate it by time at the receiver.",
+        "Compare the source and captured text. Inspect the Syslog header, CEF header and extension fields separately.",
+        "Find the normalized field name. Locate demo-17 in the stored record and search by that name."
+      ],
+      "example": "The raw text retains externalId while this parser maps it to event.id. Search event.id and check the field mapping in the rule.",
+      "limit": "Normalized names depend on the parser. A successful UDP socket write alone cannot confirm receipt.",
+      "check": {
+        "question": "Which normalized field should you query?",
+        "correct": "event.id",
+        "alternative": "externalId",
+        "reason": "That is the original CEF name. Check where the parser stored its value."
+      }
+    },
+    "sample": "raw      externalId=demo-17\nparsed   {\"event\":{\"id\":\"demo-17\"}}",
+    "correct_first": false
   },
   "devops": {
     "slug": "build-and-publish",
     "tools": [
-      [
-        "Image-builder"
-      ],
       [
         "Nexus-publisher-toolkit"
       ],
@@ -360,10 +667,6 @@
       "title": "Как проверить перенос артефактов в Nexus на чистой сборке",
       "intro": "Файл появился в интерфейсе Nexus. Как убедиться, что сборка найдёт нужную версию без локального кеша и обращения к старому источнику?",
       "rows": [
-        [
-          "Подготовить базовый образ Astra Linux",
-          "Зафиксируйте версию ОС, состав пакетов и идентификатор образа. Меняйте источник артефактов отдельно от среды сборки."
-        ],
         [
           "Создать тестовый репозиторий",
           "Сначала просмотрите тело запроса в режиме dry-run скрипта create_repos.sh. Проверьте формат и тип репозитория."
@@ -380,16 +683,18 @@
         "Получите пакет штатным клиентом. Проверьте в журнале адрес загрузки, затем сравните версию и контрольную сумму с исходными. Запустите короткий тест приложения."
       ],
       "example": "Стандартный запуск CI прошёл, а чистая сборка не нашла пакет. Проверьте, не использовал ли первый запуск локальный кеш. Если прямое скачивание работает, проверьте индекс пакетов и адрес, который запрашивает клиент.",
-      "limit": "Успех одного пакета проверяет выбранный путь доставки. Перед массовым переносом повторите опыт для каждого формата и для пакета с транзитивными зависимостями."
+      "limit": "Успех одного пакета проверяет выбранный путь доставки. Перед массовым переносом повторите опыт для каждого формата и для пакета с транзитивными зависимостями.",
+      "check": {
+        "question": "Как проверить источник пакета?",
+        "correct": "Сверить запрос чистого клиента с путём в Nexus",
+        "alternative": "Считать первую сборку доказательством переноса",
+        "reason": "При попадании в кеш клиент мог вообще не обращаться к Nexus."
+      }
     },
     "en": {
       "title": "How to verify a Nexus migration with a clean build",
       "intro": "An artifact appears in Nexus. Can the build resolve that exact version without a local cache or a fallback to the old source?",
       "rows": [
-        [
-          "Prepare an Astra Linux base image",
-          "Record the OS version, package set and image digest. Change the artifact source independently of the build environment."
-        ],
         [
           "Create a test repository",
           "Inspect the request body in the default dry run of create_repos.sh. Check repository format and type."
@@ -406,8 +711,75 @@
         "Fetch the package with its native client. Check the download URL in the log and compare version and checksum with the original. Run a small application test."
       ],
       "example": "A routine CI run passes while a clean build cannot resolve the package. Check for local cache hits in the first run. If a direct download works, inspect the package index and the URL requested by the client.",
-      "limit": "One package checks one delivery path. Before migrating in bulk, repeat with each format and with a package that has transitive dependencies."
-    }
+      "limit": "One package checks one delivery path. Before migrating in bulk, repeat with each format and with a package that has transitive dependencies.",
+      "check": {
+        "question": "How can you verify the package source?",
+        "correct": "Compare the clean client request with the Nexus path",
+        "alternative": "Accept the first build as proof of migration",
+        "reason": "A cache hit can skip Nexus entirely."
+      }
+    },
+    "sample": "CI #1   cache HIT    build OK\nCI #2   cache EMPTY  package not found",
+    "correct_first": true
+  },
+  "base": {
+    "category": "devops",
+    "slug": "base-image",
+    "tools": [
+      [
+        "Image-builder"
+      ]
+    ],
+    "ru": {
+      "title": "Как проверить обновление базового образа Astra Linux",
+      "intro": "После пересборки с прежним тегом изменилось поведение приложения. Выясним, какие пакеты действительно попали в образ.",
+      "rows": [
+        [
+          "Сравнить две сборки базового образа",
+          "Зафиксируйте исходный образ по digest, архитектуру, версию Dockerfile и источник пакетов. Для сравнения сохраните обе сборки."
+        ]
+      ],
+      "case": "Сравнение состава пакетов",
+      "steps": [
+        "Соберите два варианта с одним исходным образом и разными снимками репозитория пакетов. Присвойте результатам разные локальные теги.",
+        "Сохраните для каждого образа отсортированный список пакетов с версиями. Для образа с dpkg-query подойдёт команда dpkg-query -W внутри контейнера.",
+        "Сравните списки через diff -u old.txt new.txt. Повторите один и тот же тест приложения на обоих вариантах и сохраните результаты рядом с идентификаторами образов."
+      ],
+      "example": "Версия одного пакета изменилась при неизменном исходном образе. Сверьте снимки репозитория и повторите сборку с прежним набором версий, чтобы проверить гипотезу.",
+      "limit": "Разные идентификаторы образов сами по себе не доказывают изменение пакетов. Сравните также конфигурацию, права и файлы приложения.",
+      "check": {
+        "question": "Какую переменную зафиксировать в следующем опыте?",
+        "correct": "Версии пакетов из репозитория",
+        "alternative": "Только digest родительского образа",
+        "reason": "Он уже одинаковый. Состав устанавливаемых поверх него пакетов изменился."
+      }
+    },
+    "en": {
+      "title": "How to check an Astra Linux base image update",
+      "intro": "The application changed behavior after a rebuild with the same tag. Find out which packages actually changed.",
+      "rows": [
+        [
+          "Compare two base builds",
+          "Record the parent digest, architecture, Dockerfile revision and package source. Keep both builds."
+        ]
+      ],
+      "case": "Compare package inventories",
+      "steps": [
+        "Build two variants from one parent with different package repository snapshots. Give each a distinct local tag.",
+        "Save sorted package names and versions. In an image with dpkg-query, run dpkg-query -W inside the container.",
+        "Compare inventories using diff -u old.txt new.txt. Run the same application test on both variants and retain results with their image IDs."
+      ],
+      "example": "One package changed while the parent stayed fixed. Compare repository snapshots and rebuild with the old package versions to test the hypothesis.",
+      "limit": "Different image IDs alone cannot establish that packages changed. Compare configuration, permissions and application files too.",
+      "check": {
+        "question": "What should you pin in the next test?",
+        "correct": "Package versions from the repository",
+        "alternative": "Only the parent digest",
+        "reason": "The parent is already identical. Installed packages changed."
+      }
+    },
+    "sample": "parent digest   A = B\nold.txt   libdemo  1.0\nnew.txt   libdemo  1.1",
+    "correct_first": false
   },
   "astra": {
     "slug": "astra-linux",
@@ -423,13 +795,7 @@
         "Astra-python-build-utils-image"
       ],
       [
-        "Astra-axiomjdk-image",
-        "Astra-docker-image"
-      ],
-      [
-        "Astra-NGINX-scratch",
-        "Astra-apache-httpd",
-        "Astra-postgrespro-image"
+        "Astra-axiomjdk-image"
       ]
     ],
     "ru": {
@@ -445,12 +811,8 @@
           "Образы build-utils содержат зависимости для сборки инструментов. Для приложения с готовым компилятором этот этап часто можно пропустить."
         ],
         [
-          "Нужна Java или Docker в CI",
-          "Для Java выберите вариант JDK. Для Docker проверьте, достаточно ли клиента или нужен отдельный демон и разрешит ли это среда CI."
-        ],
-        [
-          "Запустить инфраструктурный компонент",
-          "Веб-сервер и СУБД проверяйте отдельно. Для минимального образа заранее определите способ диагностики без оболочки внутри контейнера."
+          "Собрать Java-приложение",
+          "Выберите версию JDK под целевую версию Java. Проверьте запуск собранного JAR в конечном образе."
         ]
       ],
       "case": "Проверка двух этапов на примере Go",
@@ -460,7 +822,13 @@
         "Запустите контейнер с рабочими правами приложения. Проверьте старт, ответ на контрольный запрос и подключение к тестовому HTTPS-сервису."
       ],
       "example": "Сервис запускается, но получает ошибку проверки сертификата при первом HTTPS-запросе. Сравните набор доверенных корневых сертификатов в двух образах и проверьте цепочку сервера. Сохраните проверку TLS включённой.",
-      "limit": "Размер образа имеет смысл сравнивать после одинаковых функциональных проверок. Образ NGINX на базе scratch предназначен для веб-сервера и не заменяет универсальную среду запуска Go."
+      "limit": "Сравнивайте размер образов после одинаковых проверок. В финальном образе повторите тест с теми же правами и точками монтирования, что и при развёртывании.",
+      "check": {
+        "question": "Что сравнить первым для одного и того же сервера?",
+        "correct": "Доверенные корневые сертификаты",
+        "alternative": "Версию компилятора Go",
+        "reason": "Тот же бинарный файл запускается. Ошибка возникает на этапе проверки доверия к сертификату."
+      }
     },
     "en": {
       "title": "Choosing Astra Linux images for builds and runtime",
@@ -475,12 +843,8 @@
           "The build-utils images provide toolchain build dependencies. You can usually skip this step if a suitable compiler is already available."
         ],
         [
-          "Use Java or Docker in CI",
-          "Select a JDK variant for Java. For Docker, determine whether a client is sufficient or your CI must allow a separate daemon."
-        ],
-        [
-          "Run an infrastructure component",
-          "Check web servers and databases independently. Plan diagnostics for minimal images without relying on an in-container shell."
+          "Build a Java application",
+          "Match the JDK to the Java target and run the resulting JAR in the final image."
         ]
       ],
       "case": "Test two stages with a Go service",
@@ -490,7 +854,194 @@
         "Start with the intended application permissions. Check startup, a sample request and connectivity to a test HTTPS endpoint."
       ],
       "example": "The service starts but its first HTTPS request fails certificate verification. Compare the trust stores in the two images and inspect the server chain. Keep TLS verification enabled.",
-      "limit": "Compare image sizes after both pass the same functional checks. The scratch-based NGINX image serves a web server and is not a general Go runtime."
-    }
+      "limit": "Compare image sizes after identical checks. Repeat the test in the final image with the intended permissions and mount points.",
+      "check": {
+        "question": "What should you compare first for the same server?",
+        "correct": "Trusted root certificates",
+        "alternative": "Go compiler versions",
+        "reason": "The same binary starts. The failure occurs during certificate validation."
+      }
+    },
+    "sample": "build     HTTPS OK\nruntime   startup OK\nruntime   x509: certificate signed by unknown authority",
+    "correct_first": false,
+    "hint": "Go · Node.js · Python · Java"
+  },
+  "docker": {
+    "category": "astra",
+    "slug": "docker-engine",
+    "tools": [
+      [
+        "Astra-docker-image"
+      ]
+    ],
+    "ru": {
+      "title": "Как проверить подключение Docker CLI к Engine в CI",
+      "intro": "Клиент показывает версию Docker, а сборка не начинается. Проверим, видит ли клиент нужный тестовый сервер и доверяет ли его сертификату.",
+      "rows": [
+        [
+          "Проверить клиент в контейнере CI",
+          "Используйте выделенный тестовый Docker Engine с TLS. Передайте клиентские сертификаты через защищённые параметры CI."
+        ]
+      ],
+      "case": "Где оборвалось подключение",
+      "steps": [
+        "В том же контейнере и под тем же пользователем запустите docker --version. Запишите версию клиента.",
+        "Проверьте выбранный контекст, DOCKER_HOST и параметры TLS. Запустите docker version и найдите секции Client и Server.",
+        "Если секция Server получена, сверьте сервер с ожидаемым через docker info --format \"{{.Name}}\". Отдельно проверьте разрешение на нужную операцию в тестовой среде."
+      ],
+      "example": "Ошибка unknown authority возникает при проверке цепочки. Проверьте адрес Engine, доступность файла ca.pem и соответствие доверенного центра сертификату сервера.",
+      "limit": "Сохраняйте проверку TLS включённой. Доступ к Engine даёт широкие полномочия. Для диагностики достаточно выделенного стенда.",
+      "check": {
+        "question": "С чего начать диагностику?",
+        "correct": "Проверить адрес Engine и доверенный CA",
+        "alternative": "Переустановить Docker CLI",
+        "reason": "Клиент уже запустился и начал TLS-соединение. Проверьте цепочку доверия."
+      }
+    },
+    "en": {
+      "title": "How to check Docker CLI connectivity to Engine in CI",
+      "intro": "The client prints a Docker version yet the build fails to start. Verify the target test server and its certificate chain.",
+      "rows": [
+        [
+          "Test the CI container client",
+          "Use a dedicated test Docker Engine with TLS. Supply client certificates through protected CI settings."
+        ]
+      ],
+      "case": "Locate the failed connection step",
+      "steps": [
+        "Run docker --version as the job user in the same container. Record the client version.",
+        "Check the active context, DOCKER_HOST and TLS settings. Run docker version and look for Client and Server sections.",
+        "If Server is present, identify the target using docker info --format \"{{.Name}}\". Verify permissions for the intended operation separately in the lab."
+      ],
+      "example": "An unknown authority error occurs during certificate validation. Check the Engine address, ca.pem access and the issuer of the server certificate.",
+      "limit": "Keep TLS verification enabled. Engine access is powerful. Use a dedicated test environment for diagnostics.",
+      "check": {
+        "question": "Where should diagnostics start?",
+        "correct": "Check the Engine address and trusted CA",
+        "alternative": "Reinstall Docker CLI",
+        "reason": "The client started and initiated TLS. Inspect the chain of trust."
+      }
+    },
+    "sample": "Client   Docker CLI OK\nServer   x509: certificate signed by unknown authority",
+    "correct_first": true
+  },
+  "web": {
+    "category": "astra",
+    "slug": "web-static",
+    "tools": [
+      [
+        "Astra-NGINX-scratch",
+        "Astra-apache-httpd"
+      ]
+    ],
+    "ru": {
+      "title": "Как проверить раздачу статики после смены веб-сервера",
+      "intro": "Главная страница открывается, но браузер не применяет стили. Проверим, что оба контейнера отдают один и тот же файл по ожидаемому пути.",
+      "rows": [
+        [
+          "Сравнить ответы NGINX и Apache",
+          "Разместите одинаковые index.html и assets/site.css в корне сайта каждого сервера. Уточните фактический корень в конфигурации каждого образа."
+        ]
+      ],
+      "case": "Проверка CSS за пределами контейнера",
+      "steps": [
+        "Запустите серверы на разных локальных портах. Запишите URL файла стилей из HTML. Для каждого адреса запросите файл командой curl -sS -D headers.txt -o result.css \"$URL\".",
+        "Сохраните результаты каждого запроса отдельно. Сравните код ответа, Content-Type и тело с исходным CSS, например командой cmp result.css assets/site.css.",
+        "Запросите заведомо отсутствующий файл. Для каталога со статикой проверьте ожидаемый 404 и убедитесь, что резервный маршрут приложения не подменяет стили содержимым index.html."
+      ],
+      "example": "Ответ с кодом 200 содержит HTML вместо стилей. Проверьте путь assets, корень сайта и обработку отсутствующих файлов до изменения заголовков.",
+      "limit": "Для минимального образа на базе scratch выполняйте запросы снаружи. Внутри может не быть оболочки и curl.",
+      "check": {
+        "question": "Какой шаг поможет вернуть стили?",
+        "correct": "Проверить маршрут и расположение файла",
+        "alternative": "Заменить только Content-Type на text/css",
+        "reason": "Тело ответа останется HTML. Браузеру нужен сам CSS-файл."
+      }
+    },
+    "en": {
+      "title": "How to verify static assets after switching web servers",
+      "intro": "The home page loads but styles are missing. Check whether both containers serve the intended file at the expected path.",
+      "rows": [
+        [
+          "Compare NGINX and Apache responses",
+          "Serve identical index.html and assets/site.css files. Check each image configuration for the effective document root."
+        ]
+      ],
+      "case": "Test CSS outside the container",
+      "steps": [
+        "Expose the servers on different local ports. Find the stylesheet URL in the HTML. For each URL run curl -sS -D headers.txt -o result.css \"$URL\".",
+        "Keep each response separately. Compare the status, Content-Type and body against the source with cmp result.css assets/site.css.",
+        "Request a missing file. Check for the expected 404 in the static directory and ensure the application fallback does not serve index.html for stylesheets."
+      ],
+      "example": "The 200 response contains HTML instead of CSS. Check the assets path, document root and fallback route before changing headers.",
+      "limit": "Run requests externally for a scratch-based image. A shell and curl may be absent.",
+      "check": {
+        "question": "What could restore the styles?",
+        "correct": "Check routing and the file location",
+        "alternative": "Only change Content-Type to text/css",
+        "reason": "The body would still be HTML. The browser needs the actual CSS file."
+      }
+    },
+    "sample": "GET /assets/site.css   200 OK\nContent-Type: text/html\n<!doctype html><html>…",
+    "correct_first": false
+  },
+  "postgres": {
+    "category": "astra",
+    "slug": "postgres-restore",
+    "tools": [
+      [
+        "Astra-postgrespro-image"
+      ]
+    ],
+    "ru": {
+      "title": "Как проверить восстановление базы Postgres Pro в контейнере",
+      "intro": "Дамп создан без ошибок. Проверим в отдельной базе, сможет ли приложение прочитать восстановленные данные с обычными правами.",
+      "rows": [
+        [
+          "Поднять тестовую базу для восстановления",
+          "Выберите совместимую версию сервера и утилит. Создайте пустую базу restore_lab на изолированном экземпляре с отдельным томом."
+        ]
+      ],
+      "case": "Проверка данных и прав после восстановления",
+      "steps": [
+        "На тестовом источнике без конкурентных записей подготовьте таблицу public.orders с тремя строками. Сохраните результат SELECT count(*), sum(amount) FROM public.orders; и создайте дамп в формате custom.",
+        "Убедитесь, что подключены к тестовому экземпляру. Подготовьте нужные роли и расширения. Восстановите дамп командой pg_restore --exit-on-error -d restore_lab orders.dump с параметрами подключения стенда.",
+        "Повторите контрольный запрос под ролью приложения. Сравните обе величины и откройте одну заранее выбранную запись по ID."
+      ],
+      "example": "Владелец видит три строки и сумму 120, а роль приложения получает permission denied. Сверьте роль подключения и права USAGE на схему и SELECT на таблицу.",
+      "limit": "Сверка двух чисел проверяет только выбранную выборку. Для полноценной репетиции проверьте также последовательности, ограничения и время восстановления.",
+      "check": {
+        "question": "Что проверить перед повторным восстановлением?",
+        "correct": "Права роли приложения на orders",
+        "alternative": "Только размер дампа",
+        "reason": "Владелец уже прочитал контрольные строки. Размер архива не объяснит отказ в доступе."
+      }
+    },
+    "en": {
+      "title": "How to test a Postgres Pro restore in a container",
+      "intro": "The dump completed successfully. Check whether the application can read restored data with its usual privileges in a separate database.",
+      "rows": [
+        [
+          "Prepare an isolated restore target",
+          "Choose compatible server and utility versions. Create an empty restore_lab database on an isolated instance with its own volume."
+        ]
+      ],
+      "case": "Check restored data and permissions",
+      "steps": [
+        "On a quiet test source, create public.orders with three rows. Record SELECT count(*), sum(amount) FROM public.orders; and produce a custom-format dump.",
+        "Confirm the test target. Prepare required roles and extensions. Run pg_restore --exit-on-error -d restore_lab orders.dump with lab connection settings.",
+        "Repeat the check as the application role. Compare both aggregates and read one preselected row by ID."
+      ],
+      "example": "The owner sees three rows totaling 120 but the application gets permission denied. Check the active role, schema USAGE and table SELECT permissions.",
+      "limit": "Two aggregates cover a limited sample. For a full rehearsal also check sequences, constraints and recovery time.",
+      "check": {
+        "question": "What should you check before restoring again?",
+        "correct": "Application role privileges on orders",
+        "alternative": "Only the dump size",
+        "reason": "The owner read the rows. Archive size cannot explain the permission error."
+      }
+    },
+    "sample": "source   count=3   sum=120\nowner    count=3   sum=120\napp      permission denied for table orders",
+    "correct_first": true
   }
 }

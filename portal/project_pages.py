@@ -163,7 +163,7 @@ def body(p, data, languages, lang, slots):
 <h1>{h(name)}</h1><p>{h(p[lang])}</p>
 <div class="actions">{seo.link(repo,t('Репозиторий ↗','Repository ↗'),'button primary')}{readme}</div>
 </div>{illustration(p)}</div>
-<div class="columns"><section class="walk">
+<div class="columns"><section class="walk" id="quickstart">
 {tutorial}
 {related}
 </section>

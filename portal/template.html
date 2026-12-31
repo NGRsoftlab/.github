@@ -108,6 +108,25 @@ html:not(.interactive) :is(.controls,#lang,#theme,#menu,#more,#allposts){display
 .topic aside p{max-width:930px;margin-top:10px;color:var(--text);line-height:1.65}
 .topic .title{margin-bottom:22px}
 @media(max-width:680px){.topic aside{padding:19px}.topic .tools .button{display:flex}.topic h1{overflow-wrap:anywhere}.topic-intro{padding:24px 0}.card.static{min-height:165px}}
+.guide-menu a small{display:block;color:var(--accent);font-weight:750;margin-bottom:3px;overflow-wrap:anywhere}
+.manual .jump{display:inline-flex;font-size:14px;font-weight:750;color:var(--accent);margin-top:20px;align-items:center;gap:7px}
+.manual .jump:hover{text-decoration:underline}
+.manual .exercise{display:grid;grid-template-columns:1fr 1.15fr;align-items:start;gap:32px}
+.manual .exercise>*{min-width:0}
+.exercise .overline{font-size:12px;letter-spacing:.11em}
+.exercise pre{margin:16px 0 0;background:#100d1c;color:#f6eeff;padding:18px;border-radius:12px;white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.75;font-size:14px}
+.exercise details{border:1px solid var(--line);border-radius:12px;margin-top:10px;background:var(--pane)}
+.exercise summary{list-style:none;padding:13px 15px;display:flex;align-items:center;gap:12px;font-size:15px;line-height:1.45;font-weight:700;cursor:pointer;border-radius:12px}
+.exercise summary::-webkit-details-marker{display:none}
+.exercise summary b{display:grid;place-items:center;flex:none;width:28px;height:28px;border-radius:8px;background:var(--tile);color:var(--accent);font-size:13px}
+.exercise summary:hover{background:var(--hover)}
+.exercise details[open]{border-color:var(--accent)}
+.exercise details[open] summary b{background:#7136cc;color:white}
+.topic .exercise details p{padding:0 16px 16px;margin:0;font-size:15px}
+.exercise strong{color:var(--accent)}
+.manual .experiment li{overflow-wrap:anywhere}
+@media(max-width:375px){.manual .exercise pre{font-size:12px;padding:10px}}
+@media(max-width:850px){.manual .exercise{grid-template-columns:1fr;gap:20px}.exercise pre{font-size:13px;padding:12px}}
 </style>
 <script type="application/ld+json" id="schema">%%SCHEMA%%</script>
 </head>
