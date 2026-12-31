@@ -1,0 +1,65 @@
+name: IndexNow · NGR Engineering
+
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/indexnow.yml']
+  workflow_run:
+    workflows: ['Deploy NGR Engineering']
+    types: [completed]
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      preview:
+        description: 'Только проверить изменения, без отправки и записи истории'
+        type: boolean
+        default: true
+
+permissions:
+  contents: read
+
+concurrency:
+  group: indexnow-ngr-engineering
+  cancel-in-progress: false
+
+jobs:
+  notify:
+    if: >-
+      github.repository == 'NGRsoftlab/.github' &&
+      github.ref == 'refs/heads/main' &&
+      (github.event_name != 'workflow_run' ||
+      (github.event.workflow_run.conclusion == 'success' &&
+      github.event.workflow_run.head_repository.full_name == github.repository))
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: main
+          persist-credentials: false
+      - name: Test offline
+        run: python3 -B -m unittest discover -s portal -p 'test_indexnow.py' -v
+      - uses: actions/cache/restore@v5
+        id: history
+        with:
+          path: .indexnow/state.json
+          key: ngr-indexnow-v1-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: |
+            ngr-indexnow-v1-
+      - name: Check published pages and process changes
+        id: run
+        env:
+          PREVIEW: ${{ github.event_name == 'workflow_dispatch' && inputs.preview }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [[ "$PREVIEW" == "true" ]]; then
+            python3 -B portal/indexnow.py
+          else
+            python3 -B portal/indexnow.py --send
+          fi
+      - uses: actions/cache/save@v5
+        if: steps.run.outputs.save_state == 'yes'
+        with:
+          path: .indexnow/state.json
+          key: ngr-indexnow-v1-${{ github.run_id }}-${{ github.run_attempt }}
