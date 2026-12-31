@@ -1,0 +1,1282 @@
+{
+  "ngr-cacher": {
+    "revision": "1a90da60dc40e14fb1b5d916f1e9341b70dc6502",
+    "source": "README.md",
+    "needs": {
+      "ru": "Go 1.23.5+, Git, Linux",
+      "en": "Go 1.23.5+, Git, Linux"
+    },
+    "steps": [
+      {
+        "title": {
+          "ru": "Скачайте версию для примера",
+          "en": "Get the example revision"
+        },
+        "code": "git clone --no-checkout https://github.com/NGRsoftlab/ngr-cacher.git &&\ncd ngr-cacher &&\ngit checkout --detach 1a90da60dc40e14fb1b5d916f1e9341b70dc6502 &&\nmkdir demo-local",
+        "syntax": "bash"
+      },
+      {
+        "title": {
+          "ru": "Сохраните код в demo-local/main.go",
+          "en": "Save the code as demo-local/main.go"
+        },
+        "code": "package main\n\nimport (\n\t\"fmt\"\n\tapp \"github.com/NGRsoftlab/ngr-cacher\"\n\t\"time\"\n)\n\nfunc main() {\n\tc := app.New(time.Minute, 2*time.Minute)\n\tc.Set(\"env\", \"lab\", time.Minute)\n\tv, ok := c.Get(\"env\")\n\tfmt.Println(v, ok)\n}",
+        "syntax": "go"
+      },
+      {
+        "title": {
+          "ru": "Выполните из корня репозитория",
+          "en": "Run from the repository root"
+        },
+        "code": "go run ./demo-local",
+        "syntax": "bash"
+      }
+    ],
+    "expect": {
+      "ru": "Терминал выводит lab true — значение найдено по ключу env.",
+      "en": "The terminal prints lab true. The value is available under env."
+    },
+    "gate": {
+      "ru": "Проверьте, как истекает TTL при постоянном чтении. Измерьте расход памяти при максимальном числе ключей.",
+      "en": "Check expiration under continuous reads and measure memory at peak key count."
+    },
+    "title": {
+      "ru": "Запишите и прочитайте ключ с TTL",
+      "en": "Write and read a key with a TTL"
+    }
+  },
+  "ngr-nested": {
+    "revision": "d43b44b18bc3e0c4c5917c15c36a4494c5067617",
+    "source": "README.md",
+    "needs": {
+      "ru": "Go 1.22+, Git, Linux",
+      "en": "Go 1.22+, Git, Linux"
+    },
+    "steps": [
+      {
+        "title": {
+          "ru": "Скачайте версию для примера",
+          "en": "Get the example revision"
+        },
+        "code": "git clone --no-checkout https://github.com/NGRsoftlab/ngr-nested.git &&\ncd ngr-nested &&\ngit checkout --detach d43b44b18bc3e0c4c5917c15c36a4494c5067617 &&\nmkdir demo-local",
+        "syntax": "bash"
+      },
+      {
+        "title": {
+          "ru": "Сохраните код в demo-local/main.go",
+          "en": "Save the code as demo-local/main.go"
+        },
+        "code": "package main\n\nimport (\n\t\"fmt\"\n\tapp \"github.com/NGRsoftlab/ngr-nested\"\n)\n\nfunc main() {\n\tdoc := app.FromJSONString(`{\"user\":{\"name\":\"Alice\"}}`)\n\tv, err := doc.GetValue(\"user\", \"name\")\n\tif err != nil {\n\t\tpanic(err)\n\t}\n\tfmt.Println(v)\n}",
+        "syntax": "go"
+      },
+      {
+        "title": {
+          "ru": "Выполните из корня репозитория",
+          "en": "Run from the repository root"
+        },
+        "code": "go run ./demo-local",
+        "syntax": "bash"
+      }
+    ],
+    "expect": {
+      "ru": "В терминале появится Alice — значение извлечено по пути user → name.",
+      "en": "The terminal prints Alice from the path user → name."
+    },
+    "gate": {
+      "ru": "Добавьте тесты для отсутствующих полей, null и неверного типа. Проверьте, что при записи соседние поля сохраняются.",
+      "en": "Cover missing fields, nulls and type mismatches. Verify writes leave sibling fields intact."
+    },
+    "title": {
+      "ru": "Извлеките значение из вложенного JSON",
+      "en": "Read a value from nested JSON"
+    }
+  },
+  "ngr-logging": {
+    "revision": "12202973673d68daa1fac1d93e4b8b97418ab654",
+    "source": "README.md",
+    "needs": {
+      "ru": "Go 1.23.5+, Git, Linux",
+      "en": "Go 1.23.5+, Git, Linux"
+    },
+    "steps": [
+      {
+        "title": {
+          "ru": "Скачайте версию для примера",
+          "en": "Get the example revision"
+        },
+        "code": "git clone --no-checkout https://github.com/NGRsoftlab/ngr-logging.git &&\ncd ngr-logging &&\ngit checkout --detach 12202973673d68daa1fac1d93e4b8b97418ab654 &&\nmkdir demo-local",
+        "syntax": "bash"
+      },
+      {
+        "title": {
+          "ru": "Сохраните код в demo-local/main.go",
+          "en": "Save the code as demo-local/main.go"
+        },
+        "code": "package main\n\nimport (\n\tapp \"github.com/NGRsoftlab/ngr-logging\"\n)\n\nfunc main() {\n\tapp.Logger.Info(\"demo-42 start\")\n\tapp.Logger.Error(\"demo-42 test error\")\n}",
+        "syntax": "go"
+      },
+      {
+        "title": {
+          "ru": "Выполните из корня репозитория",
+          "en": "Run from the repository root"
+        },
+        "code": "go run ./demo-local",
+        "syntax": "bash"
+      }
+    ],
+    "expect": {
+      "ru": "В stderr видны две записи с меткой demo-42. Вторая имитирует ошибку приложения.",
+      "en": "Two demo-42 lines appear on stderr. The second simulates an application error."
+    },
+    "gate": {
+      "ru": "Убедитесь, что сборщик различает уровни, а в тестовых журналах нет токенов и паролей.",
+      "en": "Verify the collector distinguishes levels and sample logs contain no tokens or passwords."
+    },
+    "title": {
+      "ru": "Запишите два сообщения с разными уровнями",
+      "en": "Log messages at two severity levels"
+    }
+  },
+  "ngr-sysloger": {
+    "revision": "8c3833450c3039c6924ea90dc647e01eae8b8cd3",
+    "source": "cef_formatter_test.go",
+    "needs": {
+      "ru": "Go 1.25.5+, Git, Linux",
+      "en": "Go 1.25.5+, Git, Linux"
+    },
+    "steps": [
+      {
+        "title": {
+          "ru": "Скачайте версию для примера",
+          "en": "Get the example revision"
+        },
+        "code": "git clone --no-checkout https://github.com/NGRsoftlab/ngr-sysloger.git &&\ncd ngr-sysloger &&\ngit checkout --detach 8c3833450c3039c6924ea90dc647e01eae8b8cd3 &&\nmkdir demo-local",
+        "syntax": "bash"
+      },
+      {
+        "title": {
+          "ru": "Сохраните код в demo-local/main.go",
+          "en": "Save the code as demo-local/main.go"
+        },
+        "code": "package main\n\nimport (\n\t\"fmt\"\n\tapp \"github.com/NGRsoftlab/ngr-sysloger\"\n)\n\nfunc main() {\n\theader := app.CefHeader{\n\t\tVersion: 0, DeviceVendor: \"Demo\",\n\t\tDeviceProduct: \"Lab\", DeviceVersion: \"1\",\n\t\tDeviceEventClassId: \"CHECK\", Name: \"Test\", Severity: \"Medium\",\n\t}\n\tfields := map[string]interface{}{\"src\": \"127.0.0.1\"}\n\tmsg, err := app.MakeCefString(header, fields, true, false, true)\n\tif err != nil {\n\t\tpanic(err)\n\t}\n\tfmt.Println(msg)\n}",
+        "syntax": "go"
+      },
+      {
+        "title": {
+          "ru": "Выполните из корня репозитория",
+          "en": "Run from the repository root"
+        },
+        "code": "go run ./demo-local",
+        "syntax": "bash"
+      }
+    ],
+    "expect": {
+      "ru": "В CEF-строке видны CHECK и IP 127.0.0.1. Сеть не используется.",
+      "en": "The CEF string includes CHECK and 127.0.0.1. No network connection is made."
+    },
+    "gate": {
+      "ru": "Сверьте разбор специальных символов в коллекторе и оцените потери при разрыве соединения.",
+      "en": "Check escaping in the collector and measure event loss on disconnect."
+    },
+    "title": {
+      "ru": "Сформируйте первое событие CEF",
+      "en": "Format your first CEF event"
+    }
+  },
+  "ldapper": {
+    "revision": "dec2a4fe7e092133bfede601245c6bc8e72801cf",
+    "source": "ldapper_options.go",
+    "needs": {
+      "ru": "Go 1.26.8+, Git, Linux",
+      "en": "Go 1.26.8+, Git, Linux"
+    },
+    "steps": [
+      {
+        "title": {
+          "ru": "Скачайте версию для примера",
+          "en": "Get the example revision"
+        },
+        "code": "git clone --no-checkout https://github.com/NGRsoftlab/ldapper.git &&\ncd ldapper &&\ngit checkout --detach dec2a4fe7e092133bfede601245c6bc8e72801cf &&\nmkdir demo-local",
+        "syntax": "bash"
+      },
+      {
+        "title": {
+          "ru": "Сохраните код в demo-local/main.go",
+          "en": "Save the code as demo-local/main.go"
+        },
+        "code": "package main\n\nimport (\n\t\"fmt\"\n\tapp \"github.com/NGRsoftlab/ldapper\"\n)\n\nfunc main() {\n\tlimits := app.DefaultSearchLimits()\n\tlimits.MaxEntries = 500\n\tlimits.MaxPages = 10\n\tfmt.Println(limits.MaxEntries, limits.MaxPages, limits.RequirePaging)\n}",
+        "syntax": "go"
+      },
+      {
+        "title": {
+          "ru": "Выполните из корня репозитория",
+          "en": "Run from the repository root"
+        },
+        "code": "go run ./demo-local",
+        "syntax": "bash"
+      }
+    ],
+    "expect": {
+      "ru": "Вывод 500 10 true. Подготовлены лимиты для постраничного поиска, подключения к каталогу ещё нет.",
+      "en": "Output is 500 10 true. Paging limits are configured without a directory connection."
+    },
+    "gate": {
+      "ru": "На тестовом каталоге проверьте TLS, постраничную выдачу и обработку частичных ответов. Неполные данные нельзя считать отсутствием членства.",
+      "en": "Verify TLS, paging and partial results on a test directory. Missing results must not imply missing membership."
+    },
+    "title": {
+      "ru": "Задайте лимиты поиска в LDAP",
+      "en": "Set LDAP search limits"
+    }
+  },
+  "ssh-executor": {
+    "revision": "bed86f545aded04974968e453fa666c2727a96e0",
+    "source": "executor_utils.go",
+    "needs": {
+      "ru": "Go 1.23.5+, Git, Linux",
+      "en": "Go 1.23.5+, Git, Linux"
+    },
+    "steps": [
+      {
+        "title": {
+          "ru": "Скачайте версию для примера",
+          "en": "Get the example revision"
+        },
+        "code": "git clone --no-checkout https://github.com/NGRsoftlab/ssh-executor.git &&\ncd ssh-executor &&\ngit checkout --detach bed86f545aded04974968e453fa666c2727a96e0 &&\nmkdir demo-local",
+        "syntax": "bash"
+      },
+      {
+        "title": {
+          "ru": "Сохраните код в demo-local/main.go",
+          "en": "Save the code as demo-local/main.go"
+        },
+        "code": "package main\n\nimport (\n\t\"fmt\"\n\tapp \"github.com/NGRsoftlab/ssh-executor\"\n\t\"time\"\n)\n\nfunc main() {\n\tout, err := app.LocalExecContext(3*time.Second, \"echo\", \"local-ok\")\n\tif err != nil {\n\t\tpanic(err)\n\t}\n\tfmt.Print(string(out))\n}",
+        "syntax": "go"
+      },
+      {
+        "title": {
+          "ru": "Выполните из корня репозитория",
+          "en": "Run from the repository root"
+        },
+        "code": "go run ./demo-local",
+        "syntax": "bash"
+      }
+    ],
+    "expect": {
+      "ru": "Терминал выводит local-ok. Проверен локальный запуск команды без SSH и ключей.",
+      "en": "The terminal prints local-ok. This tests local execution without SSH or keys."
+    },
+    "gate": {
+      "ru": "До удалённого запуска проверьте валидацию ключа хоста, минимальные права и тайм-аут. Остановите проверку, если чужой ключ принимается.",
+      "en": "Before remote use, check host key validation, least privilege and timeouts. Stop if an unexpected host key is accepted."
+    },
+    "title": {
+      "ru": "Выполните локальную команду с тайм-аутом",
+      "en": "Run a local command with a timeout"
+    }
+  },
+  "rexec": {
+    "revision": "384ec7308041b588d4128f220241fda21d5b7485",
+    "source": "local/client_test.go",
+    "needs": {
+      "ru": "Go 1.23.5+, Git, Linux",
+      "en": "Go 1.23.5+, Git, Linux"
+    },
+    "steps": [
+      {
+        "title": {
+          "ru": "Скачайте версию для примера",
+          "en": "Get the example revision"
+        },
+        "code": "git clone --no-checkout https://github.com/NGRsoftlab/rexec.git &&\ncd rexec &&\ngit checkout --detach 384ec7308041b588d4128f220241fda21d5b7485 &&\nmkdir demo-local",
+        "syntax": "bash"
+      },
+      {
+        "title": {
+          "ru": "Сохраните код в demo-local/main.go",
+          "en": "Save the code as demo-local/main.go"
+        },
+        "code": "package main\n\nimport (\n\t\"context\"\n\t\"fmt\"\n\t\"github.com/ngrsoftlab/rexec/command\"\n\t\"github.com/ngrsoftlab/rexec/local\"\n)\n\nfunc main() {\n\tclient := local.NewClient(nil)\n\tdefer client.Close()\n\tcmd := command.New(\"echo local-ok\")\n\tr, err := client.Run(context.Background(), cmd, nil)\n\tif err != nil {\n\t\tpanic(err)\n\t}\n\tfmt.Print(r.Stdout)\n}",
+        "syntax": "go"
+      },
+      {
+        "title": {
+          "ru": "Выполните из корня репозитория",
+          "en": "Run from the repository root"
+        },
+        "code": "go run ./demo-local",
+        "syntax": "bash"
+      }
+    ],
+    "expect": {
+      "ru": "На экране появится local-ok из stdout локальной команды. Подключение к SSH не требуется.",
+      "en": "The local command prints local-ok on stdout. No SSH connection is needed."
+    },
+    "gate": {
+      "ru": "На стенде проверьте код возврата, прерывание по тайм-ауту и проверку ключа хоста для SSH.",
+      "en": "Verify exit codes, cancellation on timeout and SSH host key verification in the lab."
+    },
+    "title": {
+      "ru": "Прочитайте вывод локальной команды",
+      "en": "Read the output of a local command"
+    }
+  },
+  "ngr-dbpool": {
+    "revision": "775be0f74506e2d6fc60cde9e7845a2d7a823aeb",
+    "source": "README.md",
+    "needs": {
+      "ru": "Go 1.23.5+, Git, Linux",
+      "en": "Go 1.23.5+, Git, Linux"
+    },
+    "steps": [
+      {
+        "title": {
+          "ru": "Скачайте версию для примера",
+          "en": "Get the example revision"
+        },
+        "code": "git clone --no-checkout https://github.com/NGRsoftlab/ngr-dbpool.git &&\ncd ngr-dbpool &&\ngit checkout --detach 775be0f74506e2d6fc60cde9e7845a2d7a823aeb &&\nmkdir demo-local",
+        "syntax": "bash"
+      },
+      {
+        "title": {
+          "ru": "Сохраните код в demo-local/main.go",
+          "en": "Save the code as demo-local/main.go"
+        },
+        "code": "package main\n\nimport (\n\t\"fmt\"\n\tapp \"github.com/NGRsoftlab/ngr-dbpool\"\n\t\"time\"\n)\n\nfunc main() {\n\tcache := app.New(10*time.Second, 5*time.Second)\n\tdefer cache.ClearAll()\n\t_, found := cache.Get(\"demo\")\n\tfmt.Println(\"cached:\", found)\n}",
+        "syntax": "go"
+      },
+      {
+        "title": {
+          "ru": "Выполните из корня репозитория",
+          "en": "Run from the repository root"
+        },
+        "code": "go run ./demo-local",
+        "syntax": "bash"
+      }
+    ],
+    "expect": {
+      "ru": "Вывод cached: false. Кеш создан, ключ demo отсутствует. Подключение к СУБД пока не открывалось.",
+      "en": "Output is cached: false. The fresh cache has no demo key. No database connection was opened."
+    },
+    "gate": {
+      "ru": "На тестовой БД проверьте повторное подключение после сбоя, число открытых соединений и закрытие по TTL.",
+      "en": "Check reconnection after database outages, open connection counts and TTL cleanup."
+    },
+    "title": {
+      "ru": "Создайте кеш подключений к БД",
+      "en": "Create a database connection cache"
+    }
+  },
+  "ngr-nats-client": {
+    "revision": "10b2152efeb7b216993c5a0cce7140bba478b36e",
+    "source": "README.MD",
+    "needs": {
+      "ru": "Go 1.26.3+, Git, Linux · Локальный NATS с JetStream на порте 4222",
+      "en": "Go 1.26.3+, Git, Linux · Local NATS with JetStream on port 4222"
+    },
+    "steps": [
+      {
+        "title": {
+          "ru": "Скачайте версию для примера",
+          "en": "Get the example revision"
+        },
+        "code": "git clone --no-checkout https://github.com/NGRsoftlab/ngr-nats-client.git &&\ncd ngr-nats-client &&\ngit checkout --detach 10b2152efeb7b216993c5a0cce7140bba478b36e &&\nmkdir demo-local",
+        "syntax": "bash"
+      },
+      {
+        "title": {
+          "ru": "Сохраните код в demo-local/main.go",
+          "en": "Save the code as demo-local/main.go"
+        },
+        "code": "package main\n\nimport (\n\t\"fmt\"\n\tapp \"github.com/NGRsoftlab/ngr-nats-client\"\n\t\"github.com/NGRsoftlab/ngr-nats-client/types\"\n\t\"time\"\n)\n\nfunc main() {\n\tcfg := &types.Settings{\n\t\tServers:  \"nats://127.0.0.1:4222\",\n\t\tReplicas: 1,\n\t\tTimeout:  5 * time.Second,\n\t}\n\tc, err := app.New(cfg)\n\tif err != nil {\n\t\tpanic(err)\n\t}\n\tdefer c.Close()\n\tfmt.Println(\"connected\")\n}",
+        "syntax": "go"
+      },
+      {
+        "title": {
+          "ru": "Выполните из корня репозитория",
+          "en": "Run from the repository root"
+        },
+        "code": "go run ./demo-local",
+        "syntax": "bash"
+      }
+    ],
+    "expect": {
+      "ru": "Появится connected. Проверено соединение с NATS. Создание потока и доставка сообщений проверяются отдельно.",
+      "en": "Look for connected. The example checks the NATS connection. Stream creation and delivery require separate tests."
+    },
+    "gate": {
+      "ru": "Убедитесь, что после переподключения нет пропусков, а повторная доставка не меняет результат обработки.",
+      "en": "After reconnects, check for missing messages and verify duplicate deliveries are handled safely."
+    },
+    "title": {
+      "ru": "Подключитесь к локальному NATS",
+      "en": "Connect to a local NATS server"
+    }
+  },
+  "FileStorm": {
+    "revision": "05609aa8f4e33fa52e38eb50334a4763e288664b",
+    "source": "README.md",
+    "needs": {
+      "ru": "Git, Docker, curl и свободный порт 8080. В репозитории есть образцы для антивирусных тестов. Работайте на изолированном стенде с отдельной папкой вывода.",
+      "en": "Git, Docker, curl and an available port 8080. The repository includes antivirus test samples. Use an isolated lab and a separate output directory."
+    },
+    "steps": [
+      {
+        "title": {
+          "ru": "Скачайте версию для примера",
+          "en": "Get the example revision"
+        },
+        "code": "git clone --no-checkout https://github.com/NGRsoftlab/FileStorm.git &&\ncd FileStorm &&\ngit checkout --detach 05609aa8f4e33fa52e38eb50334a4763e288664b",
+        "syntax": "bash"
+      },
+      {
+        "title": {
+          "ru": "Соберите образ и запустите сервер. Оставьте терминал открытым",
+          "en": "Build the image and start the server. Keep this terminal open"
+        },
+        "code": "mkdir -p ../filestorm-output\ndocker build -t file-generator:local . &&\ndocker run --rm --name filestorm-local \\\n  -p 127.0.0.1:8080:8080 \\\n  -v \"$(cd ../filestorm-output && pwd):/app/multicheck/storage/input\" \\\n  file-generator:local",
+        "syntax": "bash"
+      },
+      {
+        "title": {
+          "ru": "Во втором терминале создайте один текстовый файл размером 1 МБ",
+          "en": "In a second terminal, generate one 1 MB text file"
+        },
+        "code": "API=http://127.0.0.1:8080/api/v1\ncurl -fsS -w '\\n' \"$API/status\" &&\ncurl -fsS \"$API/batch-generate\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\"mode\":\"uniform\",\"file_type\":\"text\",\"size_mb\":1,\"count\":1,\"rate_per_minute\":60}'",
+        "syntax": "bash"
+      },
+      {
+        "title": {
+          "ru": "В том же терминале введите task_id из ответа без кавычек",
+          "en": "Use the same terminal. Enter the returned task_id without quotes"
+        },
+        "code": "{\n  printf 'task_id: '\n  read -r TASK_ID\n  curl -fsS \"$API/batch-generate/$TASK_ID/status\"\n}",
+        "syntax": "bash"
+      }
+    ],
+    "expect": {
+      "ru": "Дождитесь status = completed, generated_files = 1 и failed_files = 0. Если задача ещё идёт, повторите только проверку статуса. Для остановки нажмите Ctrl+C в первом терминале.",
+      "en": "Look for status = completed, generated_files = 1 and failed_files = 0. If still running, repeat only the status check. Press Ctrl+C in the first terminal to stop."
+    },
+    "gate": {
+      "ru": "Перед нагрузочным тестом сверьте число созданных и обработанных файлов, лимит диска и порядок очистки. Ограничьте доступ к API.",
+      "en": "Before increasing load, reconcile generated and processed counts, check disk limits and cleanup, and restrict API access."
+    },
+    "title": {
+      "ru": "Создайте первый файл через API",
+      "en": "Generate your first file via the API"
+    }
+  },
+  "Eventra": {
+    "revision": "9c110c78d37263367b2778ffe6d6b5182451c62b",
+    "source": "README.md",
+    "needs": {
+      "ru": "Git, Linux x86_64, Docker и Compose v2. Выделите изолированную машину с 2 CPU, 4 ГБ ОЗУ и 20 ГБ диска. Compose открывает порты, включая PostgreSQL.",
+      "en": "Git, Linux x86_64, Docker and Compose v2. Use an isolated host with 2 CPUs, 4 GB RAM and 20 GB disk. Compose publishes ports including PostgreSQL."
+    },
+    "steps": [
+      {
+        "title": {
+          "ru": "Скачайте версию для примера",
+          "en": "Get the example revision"
+        },
+        "code": "git clone --no-checkout https://github.com/NGRsoftlab/Eventra.git &&\ncd Eventra &&\ngit checkout --detach 9c110c78d37263367b2778ffe6d6b5182451c62b",
+        "syntax": "bash"
+      },
+      {
+        "title": {
+          "ru": "Запустите сервер для разработки",
+          "en": "Start the development backend"
+        },
+        "code": "docker compose -f docker-compose.dev.yml up -d --build epsgen",
+        "syntax": "bash"
+      },
+      {
+        "title": {
+          "ru": "Запустите интерфейс на localhost и проверьте состояние сервисов",
+          "en": "Start the UI on localhost and check the services"
+        },
+        "code": "export EPSGEN_FRONTEND_DEV_BIND=127.0.0.1:5173\ndocker compose -f docker-compose.dev.yml --profile dev \\\n  up -d --build --no-deps frontend-dev\ndocker compose -f docker-compose.dev.yml --profile dev ps",
+        "syntax": "bash"
+      }
+    ],
+    "expect": {
+      "ru": "После запуска на http://127.0.0.1:5173 появится интерфейс. При первом входе смените начальный пароль из README. Для остановки выполните docker compose -f docker-compose.dev.yml --profile dev down.",
+      "en": "Once ready, open http://127.0.0.1:5173. Change the initial password from the README at first sign-in. Stop with docker compose -f docker-compose.dev.yml --profile dev down."
+    },
+    "gate": {
+      "ru": "Убедитесь, что тестовые события дошли до нужного приёмника и остановка задачи прекращает поток. Для постоянной установки используйте инструкцию для сервера из README.",
+      "en": "Confirm the right receiver gets events and stopping the task ends the stream. Use the README server deployment instructions for persistent use."
+    },
+    "title": {
+      "ru": "Запустите веб-интерфейс Eventra",
+      "en": "Start the Eventra web interface"
+    }
+  },
+  "Allure-Hub": {
+    "revision": "0d8bb539c8a5e522338bc7133658e86abf64c54f",
+    "source": "README.md",
+    "needs": {
+      "ru": "Git, Docker Compose v2, Python 3 и curl. Нужны свободные порты 8080 и 8443. Команды рассчитаны на свежую копию репозитория.",
+      "en": "Git, Docker Compose v2, Python 3 and curl. Free ports 8080 and 8443 are required. Use a fresh checkout."
+    },
+    "steps": [
+      {
+        "title": {
+          "ru": "Скачайте версию для примера",
+          "en": "Get the example revision"
+        },
+        "code": "git clone --no-checkout https://github.com/NGRsoftlab/Allure-Hub.git &&\ncd Allure-Hub &&\ngit checkout --detach 0d8bb539c8a5e522338bc7133658e86abf64c54f",
+        "syntax": "bash"
+      },
+      {
+        "title": {
+          "ru": "Создайте локальный .env с новым токеном. Сохраните токен в менеджере паролей",
+          "en": "Create a local .env with a new token. Store the token in a password manager"
+        },
+        "code": "umask 077\npython3 - <<'PYTHON'\nimport secrets\nwith open(\".env\", \"x\") as cfg:\n    print(\"ALLURE_HUB_ADMIN_TOKEN=\" + secrets.token_urlsafe(48), file=cfg)\n    print(\"ALLURE_HUB_PORT=127.0.0.1:8080\", file=cfg)\n    print(\"ALLURE_HUB_TLS_PORT=127.0.0.1:8443\", file=cfg)\nPYTHON",
+        "syntax": "bash"
+      },
+      {
+        "title": {
+          "ru": "Запустите Hub и проверьте API",
+          "en": "Start the Hub and check the API"
+        },
+        "code": "docker compose up -d --build --wait\ncurl -fsS http://127.0.0.1:8080/api/v1/health",
+        "syntax": "bash"
+      }
+    ],
+    "expect": {
+      "ru": "API отвечает без ошибки. Откройте http://127.0.0.1:8080 и создайте проект через «Администрирование» с токеном из .env. Для остановки выполните docker compose down.",
+      "en": "The API responds successfully. Open http://127.0.0.1:8080 and create a project under Administration using the token from .env. Stop with docker compose down."
+    },
+    "gate": {
+      "ru": "До загрузки настоящих отчётов закройте внешний доступ и убедитесь, что токен проекта не даёт прав администратора.",
+      "en": "Restrict access before uploading real reports. Verify project tokens do not grant administrator privileges."
+    },
+    "title": {
+      "ru": "Поднимите локальный сервер отчётов",
+      "en": "Start a local report server"
+    }
+  },
+  "pulsar": {
+    "revision": "be7905a386b4b0de11393fc3351b1b4d0a26b1cd",
+    "source": "README.md",
+    "needs": {
+      "ru": "Git и Go 1.24.0+. Для проверки CLI приёмник не нужен.",
+      "en": "Git and Go 1.24.0+. The CLI check requires no receiver."
+    },
+    "steps": [
+      {
+        "title": {
+          "ru": "Скачайте версию для примера",
+          "en": "Get the example revision"
+        },
+        "code": "git clone --no-checkout https://github.com/NGRsoftlab/pulsar.git &&\ncd pulsar &&\ngit checkout --detach be7905a386b4b0de11393fc3351b1b4d0a26b1cd",
+        "syntax": "bash"
+      },
+      {
+        "title": {
+          "ru": "Соберите CLI и проверьте справку",
+          "en": "Build the CLI and check its help"
+        },
+        "code": "go build -o ./pulsar ./cmd &&\n./pulsar --help",
+        "syntax": "bash"
+      }
+    ],
+    "expect": {
+      "ru": "Появится список параметров CLI. Генератор не отправляет трафик в режиме справки.",
+      "en": "The CLI lists its flags. Help mode sends no traffic."
+    },
+    "gate": {
+      "ru": "Оставайтесь на стенде. Вернитесь к оценке после изменения статуса у авторов и проверки доставки при сбоях.",
+      "en": "Keep this in the lab. Reassess after the maintainers change the status and delivery under failure has been tested."
+    },
+    "title": {
+      "ru": "Соберите CLI и откройте справку",
+      "en": "Build the CLI and view its help"
+    }
+  },
+  "mailer": {
+    "revision": "b71f30975de79129036ca3fb39d8725c2b6926b0",
+    "source": "examples/basic/main.go",
+    "needs": {
+      "ru": "Git, Go 1.26.10+ и локальная SMTP-песочница на порте 1025 без авторизации и внешней пересылки.",
+      "en": "Git, Go 1.26.10+ and a local SMTP capture server on port 1025 with no authentication or external forwarding."
+    },
+    "steps": [
+      {
+        "title": {
+          "ru": "Скачайте версию для примера",
+          "en": "Get the example revision"
+        },
+        "code": "git clone --no-checkout https://github.com/NGRsoftlab/mailer.git &&\ncd mailer &&\ngit checkout --detach b71f30975de79129036ca3fb39d8725c2b6926b0",
+        "syntax": "bash"
+      },
+      {
+        "title": {
+          "ru": "Запустите готовый пример из examples/basic",
+          "en": "Run the bundled examples/basic program"
+        },
+        "code": "SMTP_HOST=127.0.0.1 SMTP_PORT=1025 \\\nSMTP_FROM=demo@example.com \\\ngo run ./examples/basic",
+        "syntax": "bash"
+      }
+    ],
+    "expect": {
+      "ru": "В терминале появится message sent. Проверьте в песочнице письмо с темой Hello from mailer для recipient@example.com.",
+      "en": "Look for message sent and the subject Hello from mailer addressed to recipient@example.com in the capture server."
+    },
+    "gate": {
+      "ru": "Проверьте тайм-аут, частичный отказ и повторную отправку без дубликатов. Внешнее подключение требует проверки TLS.",
+      "en": "Check timeouts, partial failures and retries without duplicate delivery. Verify TLS for external connections."
+    },
+    "title": {
+      "ru": "Отправьте письмо в локальную песочницу",
+      "en": "Send a message to a local capture server"
+    }
+  },
+  "Nexus-publisher-toolkit": {
+    "revision": "ab95b7236f28ac6a562b8e93ed35ba89eeb976cb",
+    "source": "create_repos.sh",
+    "needs": {
+      "ru": "Git, Bash 4+ и jq 1.6+. В режиме dry run используются фиктивные данные. Сервер Nexus не нужен.",
+      "en": "Git, Bash 4+ and jq 1.6+. The dry run uses dummy values. No Nexus server is needed."
+    },
+    "steps": [
+      {
+        "title": {
+          "ru": "Скачайте версию для примера",
+          "en": "Get the example revision"
+        },
+        "code": "git clone --no-checkout https://github.com/NGRsoftlab/Nexus-publisher-toolkit.git &&\ncd Nexus-publisher-toolkit &&\ngit checkout --detach ab95b7236f28ac6a562b8e93ed35ba89eeb976cb",
+        "syntax": "bash"
+      },
+      {
+        "title": {
+          "ru": "Посмотрите JSON для raw-hosted. Не добавляйте флаг -y",
+          "en": "Preview the raw-hosted JSON. Leave out the -y flag"
+        },
+        "code": "bash ./create_repos.sh \\\n  -r http://127.0.0.1:8081 -u demo -p demo \\\n  -k raw-hosted -s demo-raw",
+        "syntax": "bash"
+      }
+    ],
+    "expect": {
+      "ru": "В строке [dry-run] отображаются demo-raw и тело запроса. В конце скрипт подтверждает, что изменений нет.",
+      "en": "The [dry-run] line shows demo-raw and the request body. The last line confirms nothing changed."
+    },
+    "gate": {
+      "ru": "До применения проверьте список объектов, целевое хранилище и восстановление тестового репозитория из резервной копии.",
+      "en": "Review the target objects and blob store and test restoring a lab repository before applying changes."
+    },
+    "title": {
+      "ru": "Сформируйте запрос без изменения Nexus",
+      "en": "Preview a request without changing Nexus"
+    }
+  },
+  "ngr-logstash-filter-jetstream": {
+    "revision": "4f3e4fd0c7f560d9bee02eae5783ced83a99e16c",
+    "source": "README.md",
+    "needs": {
+      "ru": "Logstash с установленным фильтром jetstream, локальный NATS с JetStream и утилита nats. Выполняйте из каталога Logstash на отдельном стенде.",
+      "en": "Logstash with the jetstream filter installed, local NATS with JetStream and the nats CLI. Run from the Logstash directory in an isolated lab."
+    },
+    "steps": [
+      {
+        "title": {
+          "ru": "Создайте тестовый бакет с одним ключом",
+          "en": "Create a test bucket and one key"
+        },
+        "code": "nats --server nats://127.0.0.1:4222 kv add ngr_lab\nnats --server nats://127.0.0.1:4222 kv put ngr_lab host01 '[\"alice\"]'",
+        "syntax": "bash"
+      },
+      {
+        "title": {
+          "ru": "Сохраните конфигурацию в lab.conf",
+          "en": "Save the pipeline as lab.conf"
+        },
+        "code": "input { stdin { codec => json } }\nfilter {\n  jetstream {\n    hosts => [\"nats://127.0.0.1:4222\"]\n    bucket => \"ngr_lab\"\n    get => { \"%{[node]}\" => \"[owner]\" }\n  }\n}\noutput { stdout { codec => rubydebug } }",
+        "syntax": "conf"
+      },
+      {
+        "title": {
+          "ru": "Передайте одно событие",
+          "en": "Send one event"
+        },
+        "code": "echo '{\"node\":\"host01\"}' | bin/logstash -f lab.conf",
+        "syntax": "bash"
+      }
+    ],
+    "expect": {
+      "ru": "Поле owner содержит массив с элементом alice. Если его нет, проверьте доступность бакета и совпадение имени ключа.",
+      "en": "The owner field contains an array with alice. If missing, verify the bucket and the exact key."
+    },
+    "gate": {
+      "ru": "Для отсутствующего ключа и недоступного хранилища должна быть понятна причина, по которой данные не добавились.",
+      "en": "Verify that operators can distinguish missing keys from an unavailable store."
+    },
+    "title": {
+      "ru": "Добавьте владельца узла из JetStream KV",
+      "en": "Look up a host owner in JetStream KV"
+    }
+  },
+  "Astra-golang-image": {
+    "revision": "c0995e513d1d9390f2f21e61e0527e12ec4f201d",
+    "source": "Dockerfile",
+    "needs": {
+      "ru": "Git, Docker с BuildKit, локальный базовый образ astra:1.8.2-slim и доступ к репозиториям пакетов.",
+      "en": "Git, Docker with BuildKit, local base image astra:1.8.2-slim and package repository access."
+    },
+    "steps": [
+      {
+        "title": {
+          "ru": "Скачайте версию для примера",
+          "en": "Get the example revision"
+        },
+        "code": "git clone --no-checkout https://github.com/NGRsoftlab/Astra-golang-image.git &&\ncd Astra-golang-image &&\ngit checkout --detach c0995e513d1d9390f2f21e61e0527e12ec4f201d",
+        "syntax": "bash"
+      },
+      {
+        "title": {
+          "ru": "Проверьте базовый образ и соберите тестовую версию",
+          "en": "Check the base image and build a test image"
+        },
+        "code": "docker image inspect astra:1.8.2-slim >/dev/null &&\nDOCKER_BUILDKIT=1 docker build -t ngr-lab/astra-golang-image:demo .",
+        "syntax": "bash"
+      },
+      {
+        "title": {
+          "ru": "Запустите компилятор",
+          "en": "Run the compiler"
+        },
+        "code": "docker run --rm ngr-lab/astra-golang-image:demo go version",
+        "syntax": "bash"
+      }
+    ],
+    "expect": {
+      "ru": "Строка go version содержит версию и платформу сборки.",
+      "en": "The go version line includes the compiler version and platform."
+    },
+    "gate": {
+      "ru": "Соберите свой модуль, запустите тесты и проверьте бинарный файл в целевой системе.",
+      "en": "Build your module, run its tests and try the binary on the target system."
+    },
+    "title": {
+      "ru": "Узнайте версию Go в контейнере",
+      "en": "Check the container’s Go version"
+    }
+  },
+  "Astra-python-image": {
+    "revision": "a9a715b457d4081459d1e4ad9665685b4a9d0f22",
+    "source": "Dockerfile",
+    "needs": {
+      "ru": "Git, Docker с BuildKit, локальный базовый образ astra:1.8.2-slim и доступ к репозиториям пакетов.",
+      "en": "Git, Docker with BuildKit, local base image astra:1.8.2-slim and package repository access."
+    },
+    "steps": [
+      {
+        "title": {
+          "ru": "Скачайте версию для примера",
+          "en": "Get the example revision"
+        },
+        "code": "git clone --no-checkout https://github.com/NGRsoftlab/Astra-python-image.git &&\ncd Astra-python-image &&\ngit checkout --detach a9a715b457d4081459d1e4ad9665685b4a9d0f22",
+        "syntax": "bash"
+      },
+      {
+        "title": {
+          "ru": "Проверьте базовый образ и соберите тестовую версию",
+          "en": "Check the base image and build a test image"
+        },
+        "code": "docker image inspect astra:1.8.2-slim >/dev/null &&\nDOCKER_BUILDKIT=1 docker build -t ngr-lab/astra-python-image:demo .",
+        "syntax": "bash"
+      },
+      {
+        "title": {
+          "ru": "Запустите интерпретатор",
+          "en": "Run the interpreter"
+        },
+        "code": "docker run --rm ngr-lab/astra-python-image:demo python3 -c 'import sys, ssl; print(sys.version, ssl.OPENSSL_VERSION)'",
+        "syntax": "bash"
+      }
+    ],
+    "expect": {
+      "ru": "Отображаются версии Python и OpenSSL. Импорт ssl прошёл успешно.",
+      "en": "Python and OpenSSL versions appear. The ssl import succeeded."
+    },
+    "gate": {
+      "ru": "Проверьте установку зафиксированных зависимостей и запуск тестов приложения в чистом контейнере.",
+      "en": "Install pinned dependencies and run the application tests in a clean container."
+    },
+    "title": {
+      "ru": "Проверьте Python и модуль ssl",
+      "en": "Check Python and the ssl module"
+    }
+  },
+  "Astra-nodejs-image": {
+    "revision": "b6b8db8380552c4ee55327e411fb46c899981334",
+    "source": "Dockerfile",
+    "needs": {
+      "ru": "Git, Docker с BuildKit, локальный базовый образ astra:1.8.2-slim и доступ к репозиториям пакетов.",
+      "en": "Git, Docker with BuildKit, local base image astra:1.8.2-slim and package repository access."
+    },
+    "steps": [
+      {
+        "title": {
+          "ru": "Скачайте версию для примера",
+          "en": "Get the example revision"
+        },
+        "code": "git clone --no-checkout https://github.com/NGRsoftlab/Astra-nodejs-image.git &&\ncd Astra-nodejs-image &&\ngit checkout --detach b6b8db8380552c4ee55327e411fb46c899981334",
+        "syntax": "bash"
+      },
+      {
+        "title": {
+          "ru": "Проверьте базовый образ и соберите тестовую версию",
+          "en": "Check the base image and build a test image"
+        },
+        "code": "docker image inspect astra:1.8.2-slim >/dev/null &&\nDOCKER_BUILDKIT=1 docker build -t ngr-lab/astra-nodejs-image:demo .",
+        "syntax": "bash"
+      },
+      {
+        "title": {
+          "ru": "Выведите версии Node.js и V8",
+          "en": "Print the Node.js and V8 versions"
+        },
+        "code": "docker run --rm ngr-lab/astra-nodejs-image:demo node -p 'process.version + \" / \" + process.versions.v8'",
+        "syntax": "bash"
+      }
+    ],
+    "expect": {
+      "ru": "Появятся две версии через косую черту.",
+      "en": "Two versions appear separated by a slash."
+    },
+    "gate": {
+      "ru": "Проверьте совместимость нативных модулей и срок поддержки фактической версии Node.js.",
+      "en": "Check native module compatibility and the support window of the actual Node.js version."
+    },
+    "title": {
+      "ru": "Проверьте версии Node.js и V8",
+      "en": "Check the Node.js and V8 versions"
+    }
+  },
+  "Astra-axiomjdk-image": {
+    "revision": "4a7e13a91da988311fd7b3b6d208372ef0047ffc",
+    "source": "Dockerfile",
+    "needs": {
+      "ru": "Git, Docker с BuildKit, локальный базовый образ astra:1.8.x и доступ к репозиториям пакетов. Задайте AXIOM_KEY_URL и AXIOM_REPO_URL — проверенные адреса ключа и репозитория пакетов Axiom.",
+      "en": "Git, Docker with BuildKit, local base image astra:1.8.x and package repository access. Set AXIOM_KEY_URL and AXIOM_REPO_URL to trusted Axiom key and package repository URLs."
+    },
+    "steps": [
+      {
+        "title": {
+          "ru": "Скачайте версию для примера",
+          "en": "Get the example revision"
+        },
+        "code": "git clone --no-checkout https://github.com/NGRsoftlab/Astra-axiomjdk-image.git &&\ncd Astra-axiomjdk-image &&\ngit checkout --detach 4a7e13a91da988311fd7b3b6d208372ef0047ffc",
+        "syntax": "bash"
+      },
+      {
+        "title": {
+          "ru": "Проверьте базовый образ и соберите тестовую версию",
+          "en": "Check the base image and build a test image"
+        },
+        "code": "docker image inspect astra:1.8.x >/dev/null &&\nDOCKER_BUILDKIT=1 docker build \\\n  --build-arg repo_key_url=\"${AXIOM_KEY_URL:?Set AXIOM_KEY_URL}\" \\\n  --build-arg repo_package_url=\"${AXIOM_REPO_URL:?Set AXIOM_REPO_URL}\" \\\n  -t ngr-lab/astra-axiomjdk-image:demo .",
+        "syntax": "bash"
+      },
+      {
+        "title": {
+          "ru": "Проверьте JVM",
+          "en": "Check the JVM"
+        },
+        "code": "docker run --rm ngr-lab/astra-axiomjdk-image:demo java -version",
+        "syntax": "bash"
+      }
+    ],
+    "expect": {
+      "ru": "JVM печатает версию и название сборки.",
+      "en": "The JVM prints its version and build name."
+    },
+    "gate": {
+      "ru": "Проверьте запуск своего JAR и доверие к нужным сертификатам в тестовом окружении.",
+      "en": "Launch your JAR and verify trusted certificates in your test environment."
+    },
+    "title": {
+      "ru": "Соберите образ и запустите JVM",
+      "en": "Build an image and start the JVM"
+    }
+  },
+  "Astra-NGINX-scratch": {
+    "revision": "b664388aa5c06460fa15ff9fbb6f0ca1b30175f8",
+    "source": "Dockerfile",
+    "needs": {
+      "ru": "Git, Docker с BuildKit, локальный базовый образ astra:1.8.2-slim и доступ к репозиториям пакетов. Понадобятся curl и свободный порт 8080.",
+      "en": "Git, Docker with BuildKit, local base image astra:1.8.2-slim and package repository access. Requires curl and a free port 8080."
+    },
+    "steps": [
+      {
+        "title": {
+          "ru": "Скачайте версию для примера",
+          "en": "Get the example revision"
+        },
+        "code": "git clone --no-checkout https://github.com/NGRsoftlab/Astra-NGINX-scratch.git &&\ncd Astra-NGINX-scratch &&\ngit checkout --detach b664388aa5c06460fa15ff9fbb6f0ca1b30175f8",
+        "syntax": "bash"
+      },
+      {
+        "title": {
+          "ru": "Проверьте базовый образ и соберите тестовую версию",
+          "en": "Check the base image and build a test image"
+        },
+        "code": "docker image inspect astra:1.8.2-slim >/dev/null &&\nDOCKER_BUILDKIT=1 docker build -t ngr-lab/astra-nginx-scratch:demo .",
+        "syntax": "bash"
+      },
+      {
+        "title": {
+          "ru": "Запустите NGINX и проверьте HTTP",
+          "en": "Start NGINX and check HTTP"
+        },
+        "code": "docker run --rm -d --name astra-nginx-scratch-lab \\\n  -p 127.0.0.1:8080:80 ngr-lab/astra-nginx-scratch:demo\ncurl --retry 5 --retry-connrefused -i http://127.0.0.1:8080/\ndocker stop astra-nginx-scratch-lab",
+        "syntax": "bash"
+      }
+    ],
+    "expect": {
+      "ru": "Строка HTTP-статуса подтверждает ответ сервера. Для стартовой страницы ожидается 200. Последняя команда останавливает контейнер.",
+      "en": "The HTTP status line confirms the server responded. Expect 200 for a default index page. The final command stops the container."
+    },
+    "gate": {
+      "ru": "Проверьте доступность статики и перезагрузку конфигурации без входа в контейнер.",
+      "en": "Check static content and reload configuration without a shell in the container."
+    },
+    "title": {
+      "ru": "Получите первый HTTP-ответ от NGINX",
+      "en": "Get an HTTP response from NGINX"
+    }
+  },
+  "Astra-apache-httpd": {
+    "revision": "b7d1c08f1fdde049ac86c53bafab55835518a334",
+    "source": "Dockerfile",
+    "needs": {
+      "ru": "Git, Docker с BuildKit, локальный базовый образ astra:1.8.x-slim и доступ к репозиториям пакетов. Понадобятся curl и свободный порт 8080.",
+      "en": "Git, Docker with BuildKit, local base image astra:1.8.x-slim and package repository access. Requires curl and a free port 8080."
+    },
+    "steps": [
+      {
+        "title": {
+          "ru": "Скачайте версию для примера",
+          "en": "Get the example revision"
+        },
+        "code": "git clone --no-checkout https://github.com/NGRsoftlab/Astra-apache-httpd.git &&\ncd Astra-apache-httpd &&\ngit checkout --detach b7d1c08f1fdde049ac86c53bafab55835518a334",
+        "syntax": "bash"
+      },
+      {
+        "title": {
+          "ru": "Проверьте базовый образ и соберите тестовую версию",
+          "en": "Check the base image and build a test image"
+        },
+        "code": "docker image inspect astra:1.8.x-slim >/dev/null &&\nDOCKER_BUILDKIT=1 docker build -t ngr-lab/astra-apache-httpd:demo .",
+        "syntax": "bash"
+      },
+      {
+        "title": {
+          "ru": "Запустите Apache и проверьте HTTP",
+          "en": "Start Apache and check HTTP"
+        },
+        "code": "docker run --rm -d --name astra-apache-httpd-lab \\\n  -p 127.0.0.1:8080:80 ngr-lab/astra-apache-httpd:demo\ncurl --retry 5 --retry-connrefused -i http://127.0.0.1:8080/\ndocker stop astra-apache-httpd-lab",
+        "syntax": "bash"
+      }
+    ],
+    "expect": {
+      "ru": "Строка HTTP-статуса подтверждает ответ сервера. Для стартовой страницы ожидается 200. Последняя команда останавливает контейнер.",
+      "en": "The HTTP status line confirms the server responded. Expect 200 for a default index page. The final command stops the container."
+    },
+    "gate": {
+      "ru": "Проверьте права на DocumentRoot, состав модулей и запись запросов в журнал.",
+      "en": "Check DocumentRoot permissions, loaded modules and access logging."
+    },
+    "title": {
+      "ru": "Проверьте ответ Apache на localhost",
+      "en": "Check the Apache response on localhost"
+    }
+  },
+  "Astra-postgrespro-image": {
+    "revision": "65ad40951ed39f8417aeb23af281d15cd4ec77da",
+    "source": "Dockerfile",
+    "needs": {
+      "ru": "Git, Docker с BuildKit, локальный базовый образ astra:1.8.2-slim и доступ к репозиториям пакетов. Нужен доступ к пакетам Postgres Pro. Не добавляйте auth.conf в Git.",
+      "en": "Git, Docker with BuildKit, local base image astra:1.8.2-slim and package repository access. Requires access to Postgres Pro packages. Keep auth.conf out of Git."
+    },
+    "steps": [
+      {
+        "title": {
+          "ru": "Скачайте версию для примера",
+          "en": "Get the example revision"
+        },
+        "code": "git clone --no-checkout https://github.com/NGRsoftlab/Astra-postgrespro-image.git &&\ncd Astra-postgrespro-image &&\ngit checkout --detach 65ad40951ed39f8417aeb23af281d15cd4ec77da",
+        "syntax": "bash"
+      },
+      {
+        "title": {
+          "ru": "Создайте локальный файл и заполните его по образцу до сборки",
+          "en": "Create a local file and fill it in using the template before building"
+        },
+        "code": "umask 077\ncp -n configuration/auth.conf.example configuration/auth.conf",
+        "syntax": "bash"
+      },
+      {
+        "title": {
+          "ru": "Проверьте базовый образ и соберите тестовую версию",
+          "en": "Check the base image and build a test image"
+        },
+        "code": "docker image inspect astra:1.8.2-slim >/dev/null &&\nDOCKER_BUILDKIT=1 docker build \\\n  --secret id=pg_auth,src=configuration/auth.conf \\\n  -t ngr-lab/astra-postgrespro-image:demo .",
+        "syntax": "bash"
+      },
+      {
+        "title": {
+          "ru": "Проверьте версию сервера без запуска БД",
+          "en": "Check the server version without starting a database"
+        },
+        "code": "docker run --rm --entrypoint postgres ngr-lab/astra-postgrespro-image:demo --version",
+        "syntax": "bash"
+      }
+    ],
+    "expect": {
+      "ru": "Сервер выводит версию Postgres Pro. Том с данными не создаётся вручную.",
+      "en": "The server reports the Postgres Pro version. No persistent data volume is required."
+    },
+    "gate": {
+      "ru": "Восстановите резервную копию на отдельном томе и сверьте контрольные строки до работы с реальными данными.",
+      "en": "Restore a backup on a separate volume and check sample rows before using real data."
+    },
+    "title": {
+      "ru": "Проверьте версию Postgres Pro",
+      "en": "Check the Postgres Pro version"
+    }
+  },
+  "Astra-docker-image": {
+    "revision": "fc816cedf12fa3149dd3db4bce34fe86123f1ab0",
+    "source": "Dockerfile",
+    "needs": {
+      "ru": "Git, Docker с BuildKit, локальный базовый образ astra:1.8.2-slim и доступ к репозиториям пакетов.",
+      "en": "Git, Docker with BuildKit, local base image astra:1.8.2-slim and package repository access."
+    },
+    "steps": [
+      {
+        "title": {
+          "ru": "Скачайте версию для примера",
+          "en": "Get the example revision"
+        },
+        "code": "git clone --no-checkout https://github.com/NGRsoftlab/Astra-docker-image.git &&\ncd Astra-docker-image &&\ngit checkout --detach fc816cedf12fa3149dd3db4bce34fe86123f1ab0",
+        "syntax": "bash"
+      },
+      {
+        "title": {
+          "ru": "Проверьте базовый образ и соберите тестовую версию",
+          "en": "Check the base image and build a test image"
+        },
+        "code": "docker image inspect astra:1.8.2-slim >/dev/null &&\nDOCKER_BUILDKIT=1 docker build -t ngr-lab/astra-docker-image:demo .",
+        "syntax": "bash"
+      },
+      {
+        "title": {
+          "ru": "Проверьте клиент без подключения к демону",
+          "en": "Check the CLI without daemon access"
+        },
+        "code": "docker run --rm --entrypoint docker ngr-lab/astra-docker-image:demo --version",
+        "syntax": "bash"
+      }
+    ],
+    "expect": {
+      "ru": "Отображается версия Docker CLI. Передавать сокет хоста не требуется.",
+      "en": "The Docker CLI version appears without mounting the host socket."
+    },
+    "gate": {
+      "ru": "В отдельном исполнителе CI проверьте сборку и публикацию тестового образа с минимальными правами.",
+      "en": "Use an isolated CI runner to test least-privilege builds and publishing."
+    },
+    "title": {
+      "ru": "Запустите клиент Docker без демона",
+      "en": "Run the Docker CLI without a daemon"
+    }
+  },
+  "Astra-golang-build-utils-image": {
+    "revision": "19e9cf66ee3d02ecaa40722fe79d8b0955187447",
+    "source": "Dockerfile",
+    "needs": {
+      "ru": "Git, Docker с BuildKit, локальный базовый образ astra:1.7.5 и доступ к репозиториям пакетов.",
+      "en": "Git, Docker with BuildKit, local base image astra:1.7.5 and package repository access."
+    },
+    "steps": [
+      {
+        "title": {
+          "ru": "Скачайте версию для примера",
+          "en": "Get the example revision"
+        },
+        "code": "git clone --no-checkout https://github.com/NGRsoftlab/Astra-golang-build-utils-image.git &&\ncd Astra-golang-build-utils-image &&\ngit checkout --detach 19e9cf66ee3d02ecaa40722fe79d8b0955187447",
+        "syntax": "bash"
+      },
+      {
+        "title": {
+          "ru": "Проверьте базовый образ и соберите тестовую версию",
+          "en": "Check the base image and build a test image"
+        },
+        "code": "docker image inspect astra:1.7.5 >/dev/null &&\nDOCKER_BUILDKIT=1 docker build -t ngr-lab/astra-golang-build-utils-image:demo .",
+        "syntax": "bash"
+      },
+      {
+        "title": {
+          "ru": "Проверьте инструменты сборки",
+          "en": "Check the build tools"
+        },
+        "code": "docker run --rm ngr-lab/astra-golang-build-utils-image:demo bash -c 'command -v go-builder'",
+        "syntax": "bash"
+      }
+    ],
+    "expect": {
+      "ru": "В выводе виден путь к go-builder. Это проверка среды до сборки исходников.",
+      "en": "Look for the path to go-builder. This verifies the build environment before compiling sources."
+    },
+    "gate": {
+      "ru": "Соберите выбранный Go и проверьте новый компилятор на небольшом модуле.",
+      "en": "Build the selected Go release and compile a small module with it."
+    },
+    "title": {
+      "ru": "Найдите go-builder в образе",
+      "en": "Locate go-builder inside the image"
+    }
+  },
+  "Astra-python-build-utils-image": {
+    "revision": "77cbc7a5e218a4df7d9bb9731904f1cb31530601",
+    "source": "Dockerfile",
+    "needs": {
+      "ru": "Git, Docker с BuildKit, локальный базовый образ astra:1.7.5-slim и доступ к репозиториям пакетов.",
+      "en": "Git, Docker with BuildKit, local base image astra:1.7.5-slim and package repository access."
+    },
+    "steps": [
+      {
+        "title": {
+          "ru": "Скачайте версию для примера",
+          "en": "Get the example revision"
+        },
+        "code": "git clone --no-checkout https://github.com/NGRsoftlab/Astra-python-build-utils-image.git &&\ncd Astra-python-build-utils-image &&\ngit checkout --detach 77cbc7a5e218a4df7d9bb9731904f1cb31530601",
+        "syntax": "bash"
+      },
+      {
+        "title": {
+          "ru": "Проверьте базовый образ и соберите тестовую версию",
+          "en": "Check the base image and build a test image"
+        },
+        "code": "docker image inspect astra:1.7.5-slim >/dev/null &&\nDOCKER_BUILDKIT=1 docker build -t ngr-lab/astra-python-build-utils-image:demo .",
+        "syntax": "bash"
+      },
+      {
+        "title": {
+          "ru": "Проверьте инструменты сборки",
+          "en": "Check the build tools"
+        },
+        "code": "docker run --rm ngr-lab/astra-python-build-utils-image:demo bash -c 'gcc --version && make --version'",
+        "syntax": "bash"
+      }
+    ],
+    "expect": {
+      "ru": "В выводе видны версии GCC и Make. Это проверка среды до сборки исходников.",
+      "en": "Look for the GCC and Make versions. This verifies the build environment before compiling sources."
+    },
+    "gate": {
+      "ru": "Соберите CPython и убедитесь, что ssl и sqlite3 доступны в новом интерпретаторе.",
+      "en": "Build CPython and import ssl and sqlite3 with the new interpreter."
+    },
+    "title": {
+      "ru": "Проверьте инструменты для сборки CPython",
+      "en": "Check the CPython build tools"
+    }
+  },
+  "Astra-nodejs-build-utils-image": {
+    "revision": "4cc92b0f665bc9ba31841034711efb0f37d81ae3",
+    "source": "Dockerfile",
+    "needs": {
+      "ru": "Git, Docker с BuildKit, локальный базовый образ astra:1.7.5-slim и доступ к репозиториям пакетов.",
+      "en": "Git, Docker with BuildKit, local base image astra:1.7.5-slim and package repository access."
+    },
+    "steps": [
+      {
+        "title": {
+          "ru": "Скачайте версию для примера",
+          "en": "Get the example revision"
+        },
+        "code": "git clone --no-checkout https://github.com/NGRsoftlab/Astra-nodejs-build-utils-image.git &&\ncd Astra-nodejs-build-utils-image &&\ngit checkout --detach 4cc92b0f665bc9ba31841034711efb0f37d81ae3",
+        "syntax": "bash"
+      },
+      {
+        "title": {
+          "ru": "Проверьте базовый образ и соберите тестовую версию",
+          "en": "Check the base image and build a test image"
+        },
+        "code": "docker image inspect astra:1.7.5-slim >/dev/null &&\nDOCKER_BUILDKIT=1 docker build -t ngr-lab/astra-nodejs-build-utils-image:demo .",
+        "syntax": "bash"
+      },
+      {
+        "title": {
+          "ru": "Проверьте инструменты сборки",
+          "en": "Check the build tools"
+        },
+        "code": "docker run --rm ngr-lab/astra-nodejs-build-utils-image:demo bash -c 'python3 --version && g++ --version'",
+        "syntax": "bash"
+      }
+    ],
+    "expect": {
+      "ru": "В выводе видны версии Python и G++. Это проверка среды до сборки исходников.",
+      "en": "Look for the Python and G++ versions. This verifies the build environment before compiling sources."
+    },
+    "gate": {
+      "ru": "Проверьте сборку выбранной версии Node.js при лимитах CPU и памяти вашего CI.",
+      "en": "Build the selected Node.js version within your CI CPU and memory limits."
+    },
+    "title": {
+      "ru": "Подготовьте среду сборки Node.js",
+      "en": "Prepare a Node.js build environment"
+    }
+  },
+  "Image-builder": {
+    "revision": "15ffc5b8736073c0b9fc50db4dfb15370b399891",
+    "source": "Dockerfile-astra-slim",
+    "needs": {
+      "ru": "Git, Docker с BuildKit, локальный базовый образ astra:1.8.1 и доступ к репозиториям пакетов.",
+      "en": "Git, Docker with BuildKit, local base image astra:1.8.1 and package repository access."
+    },
+    "steps": [
+      {
+        "title": {
+          "ru": "Скачайте версию для примера",
+          "en": "Get the example revision"
+        },
+        "code": "git clone --no-checkout https://github.com/NGRsoftlab/Image-builder.git &&\ncd Image-builder &&\ngit checkout --detach 15ffc5b8736073c0b9fc50db4dfb15370b399891",
+        "syntax": "bash"
+      },
+      {
+        "title": {
+          "ru": "Проверьте базовый образ и соберите тестовую версию",
+          "en": "Check the base image and build a test image"
+        },
+        "code": "docker image inspect astra:1.8.1 >/dev/null &&\nDOCKER_BUILDKIT=1 docker build -f Dockerfile-astra-slim -t ngr-lab/image-builder:demo .",
+        "syntax": "bash"
+      },
+      {
+        "title": {
+          "ru": "Сравните размеры двух образов",
+          "en": "Compare the two image sizes"
+        },
+        "code": "docker image inspect astra:1.8.1 ngr-lab/image-builder:demo \\\n  --format '{{.Id}} {{.Size}}'",
+        "syntax": "bash"
+      }
+    ],
+    "expect": {
+      "ru": "Две строки содержат идентификаторы образов и размеры в байтах.",
+      "en": "Two lines show image IDs and sizes in bytes."
+    },
+    "gate": {
+      "ru": "Убедитесь, что компактный образ сохраняет необходимые библиотеки и подходит под условия распространения.",
+      "en": "Verify that the slim image retains required libraries and complies with redistribution terms."
+    },
+    "title": {
+      "ru": "Соберите компактный образ Astra Linux",
+      "en": "Build a compact Astra Linux image"
+    }
+  }
+}

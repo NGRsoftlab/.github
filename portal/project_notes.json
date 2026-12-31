@@ -71,7 +71,7 @@
         "Начните с небольшого потока. Сравните счётчики генератора и приёмника за один интервал."
       ],
       "result": "Коллектор распознаёт выбранный формат. Разницу в числе отправленных и принятых сообщений можно измерить.",
-      "limit": "Авторы обозначают проект как pre-alpha. Возможны несовместимые изменения, есть ограничения повторных попыток TCP. Для продакшена пока не подходит."
+      "limit": "Возможны несовместимые изменения. Для TCP есть ограничения повторных попыток."
     },
     "en": {
       "scenario": "Check a collector’s input format",
@@ -80,7 +80,7 @@
         "Start with a small stream. Compare generator and receiver counters over the same interval."
       ],
       "result": "The receiver recognizes the format and you can quantify any delivery gap.",
-      "limit": "The maintainers mark this project pre-alpha. Breaking changes and limited TCP retries are expected. It is not ready for production."
+      "limit": "Breaking changes are possible. TCP retries have limitations."
     }
   },
   "ldapper": {

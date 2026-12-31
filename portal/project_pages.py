@@ -9,10 +9,11 @@ from portal import seo
 
 HERE = Path(__file__).parent
 NOTES = json.loads((HERE / 'project_notes.json').read_text(encoding='utf-8'))
+STARTS = json.loads((HERE / 'quickstarts.json').read_text(encoding='utf-8'))
 LEVELS = {
     'pre': ('Pre-alpha · по README', 'Pre-alpha · README'),
-    'lab': ('Проверка на стенде', 'Lab evaluation'),
-    'pilot': ('Кандидат для пилота', 'Pilot candidate'),
+    'lab': ('Тестовый стенд', 'Test environment'),
+    'pilot': ('Ограниченный пилот', 'Limited pilot'),
     'unknown': ('Требует оценки', 'Needs assessment'),
 }
 CATEGORIES = {
@@ -67,7 +68,8 @@ def body(p, data, languages, lang, slots):
     category = t(*CATEGORIES.get(p['group'], ('Проекты','Projects')))
     record = NOTES.get(name, {})
     note = record.get(lang)
-    stage = t(*LEVELS[record.get('level','unknown')])
+    level = record.get('level','unknown')
+    stage = t(*LEVELS[level])
     guide = p.get('guide')
     docs = repo+'#'+(quote(guide['anchor']) if guide else 'readme')
     readme = seo.link(docs, 'README ↗', 'button')
@@ -79,19 +81,65 @@ def body(p, data, languages, lang, slots):
         related = '<h3>'+t('По теме','Related guide')+'</h3>'+related
     if note:
         steps = ''.join('<li>'+h(s)+'</li>' for s in note['steps'])
-        scenario = f"""<h2>{h(note['scenario'])}</h2><ol>{steps}</ol>
+        scenario = f"""<ol>{steps}</ol>
 <div class="outcome"><strong>{t('Ожидаемый результат','Expected result')}</strong><p>{h(note['result'])}</p></div>"""
         caution = note['limit']
     else:
-        scenario = '<h2>'+t('Знакомство с проектом','Explore the project')+'</h2><p>'+t(
+        scenario = '<p>'+t(
             'Откройте репозиторий и проверьте требования к окружению. Если в документации есть пример, повторите его на тестовых данных и сравните результат с описанием.',
             'Check the environment requirements in the repository. If the documentation includes an example, try it with test data and compare the result with the documentation.')+'</p>'
         caution = t('Для проекта пока нет отдельной оценки. Уточните совместимость, условия лицензии и поддержку у авторов.',
                     'This project has no individual assessment yet. Check compatibility, licensing and support with the maintainers.')
-    summary = t('Рекомендация для первой проверки. Готовность к промышленной эксплуатации зависит от вашей среды.',
-                'Suggested evaluation scope. Production suitability depends on your environment.')
-    if not note or record.get('level')=='pre':
-        summary = ''
+    start = STARTS.get(name)
+    scopes = {
+        'lab': t('Начните на отдельном стенде с тестовыми данными. Для рабочей среды нужна дополнительная проверка.',
+                 'Start with sample data in an isolated lab. Further validation is needed before production use.'),
+        'pilot': t('Попробуйте на одном некритичном процессе с возможностью отката. Результат пилота определит, можно ли расширять применение.',
+                   'Try one non-critical workflow with a rollback plan. Use the results to decide whether to expand.'),
+        'pre': t('Авторы пометили версию как экспериментальную. Используйте её только в изолированной лаборатории.',
+                 'The maintainers mark this version as experimental. Use it only in an isolated lab.'),
+        'unknown': t('Уровень готовности пока не оценён.', 'Readiness has not been assessed yet.')
+    }
+    scope = scopes[level]
+    caveat = t('Что важно учесть','What to watch for')
+    next_label = t('Перед следующим этапом','Before expanding use')
+    if start:
+        blocks = []
+        for i, block in enumerate(start['steps'], 1):
+            title = h(block['title'][lang])
+            hint = {'bash':'Bash', 'go':'Go · main.go', 'conf':'Logstash · lab.conf'}[block['syntax']]
+            blocks.append(f"""<div class="instruction">
+<h3><span>{i}</span>{title}</h3>
+<div class="sample"><div class="copybar"><span>{hint}</span>
+<button class="copy-code" data-code="cmd-{i}" hidden aria-live="polite">{t('Копировать','Copy')}</button></div>
+<pre><code id="cmd-{i}">{h(block['code'])}</code></pre></div></div>""")
+        source = repo+'/blob/'+start['revision']+'/'+quote(start['source'])
+        label = h(start['source'])+' · '+start['revision'][:7]
+        heading = h(start['title'][lang])
+        tutorial = f"""<div class="overline">{t('Быстрый старт','Quick start')}</div>
+<h2>{heading}</h2><p class="needs"><b>{t('Перед запуском','Requirements')}</b> · {h(start['needs'][lang])}</p>
+<div class="provenance">{t('По материалам','Adapted from')} <a href="{source}">{label} ↗</a></div>
+{''.join(blocks)}
+<div class="outcome"><strong>{t('Как понять, что всё работает','How to verify')}</strong><p>{h(start['expect'][lang])}</p></div>
+<details class="beyond"><summary>{t('Следующий шаг','Next exercise')} · {h(note['scenario']) if note else next_label}</summary>{scenario}</details>"""
+        check = f'<h3>{next_label}</h3><p>{h(start["gate"][lang])}</p>'
+    else:
+        tutorial = f"""<h2>{h(note['scenario']) if note else t('Знакомство с проектом','Explore the project')}</h2>{scenario}<h3>{t('Исходный код','Source code')}</h3>
+<div class="sample"><div class="copybar"><span>Bash</span>
+<button class="copy-code" data-code="cmd-1" hidden aria-live="polite">{t('Копировать','Copy')}</button></div>
+<pre><code id="cmd-1">git clone {h(repo)}.git</code></pre></div>"""
+        check = ''
+    editorial = t('Это рекомендация редакции портала. Готовность к промышленной эксплуатации не подтверждена.',
+                  'Editorial recommendation. Production readiness is unverified.')
+    if level in ('pre','unknown'):
+        editorial = ''
+    readiness = f"""<section class="readiness">
+<h2>{t('Готовность к внедрению','Adoption readiness')}</h2>
+<strong class="stage">{stage}</strong><p class="scope">{scope}</p>
+<h3>{caveat}</h3><p>{h(caution)}</p>
+{check}
+{('<p class="clarify">'+editorial+'</p>') if editorial else ''}
+</section>"""
     rows = [(t('Язык','Language'),p['lang']), (t('Звёзды','Stars'),p['stars']),
             (t('Форки','Forks'),p['forks']), (t('Последний push','Last push'),p.get('updated'))]
     if p.get('license') not in (None,'NOASSERTION','OTHER'):
@@ -111,29 +159,30 @@ def body(p, data, languages, lang, slots):
 <div class="actions">{seo.link(repo,t('Репозиторий ↗','Repository ↗'),'button primary')}{readme}</div>
 </div>{illustration(p)}</div>
 <div class="columns"><section class="walk">
-<div class="overline">{t('Быстрый старт','Quick start')}</div>
-{scenario}
-<h3>{t('Клонировать по HTTPS','Clone over HTTPS')}</h3>
-<div class="clone"><code id="cmd">git clone {h(repo)}.git</code>
-<button id="copy" hidden aria-live="polite">{t('Копировать','Copy')}</button></div>
+{tutorial}
 {related}
 </section>
-<div class="sidebar"><section>
-<h2>{t('Готовность к внедрению','Adoption readiness')}</h2>
-<strong class="stage">{stage}</strong><p>{h(caution)}</p>
-{('<p class="clarify">'+summary+'</p>') if summary else ''}
-</section><section>
+<div class="sidebar">{readiness}<section>
 <h2>{t('На GitHub','On GitHub')}</h2><dl>{stats}</dl>
 {seo.link(repo+'/releases',t('Релизы на GitHub ↗','GitHub releases ↗'),'more')}
 </section></div></div></article>
 <script>
-const copyBtn=document.getElementById('copy'), cmd=document.getElementById('cmd');
-copyBtn.hidden=false;
-copyBtn.onclick=async()=>{{
- try{{await navigator.clipboard.writeText(cmd.textContent);copyBtn.textContent="{t('Скопировано','Copied')}"}}
- catch{{window.getSelection().selectAllChildren(cmd);copyBtn.textContent="{t('Выделено','Selected')}"}}
- setTimeout(()=>copyBtn.textContent="{t('Копировать','Copy')}",2200);
-}};
+for(const button of document.querySelectorAll('.copy-code')){{
+ const cmd=document.getElementById(button.dataset.code);
+ button.hidden=false;
+ let timer;
+ button.onclick=async()=>{{
+  clearTimeout(timer);
+  try{{
+   await navigator.clipboard.writeText(cmd.textContent);
+   button.textContent="{t('Скопировано','Copied')}";
+  }}catch{{
+   window.getSelection().selectAllChildren(cmd);
+   button.textContent="{t('Выделено · Ctrl/Cmd+C','Selected · Ctrl/Cmd+C')}";
+  }}
+  timer=setTimeout(()=>button.textContent="{t('Копировать','Copy')}",2700);
+ }};
+}}
 </script>'''
     frame = seo.frame(home, back, change, other, '%%CONTENT%%')
     return frame.replace('%%LOGO%%',slots['LOGO']).replace('%%LICENSE%%',slots['LICENSE']).replace('%%CONTENT%%',content)

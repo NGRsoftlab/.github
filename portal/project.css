@@ -29,3 +29,27 @@
 .sidebar dt{color:var(--text)}.sidebar dd{margin:0;font-weight:750}
 @media(max-width:850px){.project .columns{grid-template-columns:100%}.project .p-hero{grid-template-columns:100%;padding:12px 23px}.p-hero>div{z-index:1}.p-hero .orbit{position:absolute;width:270px;right:-94px;top:-75px;opacity:.13}.sidebar{grid-template-columns:1fr 1fr}}
 @media(max-width:620px){.sidebar{grid-template-columns:100%}.project h1{font-size:clamp(28px,7vw,38px)}.project .overline{letter-spacing:.1em}.actions .button{font-size:13px;padding:9px 12px}.project section{padding:20px}.walk li{gap:10px}.topic main{padding-top:21px}.project{margin-top:16px}.actions{gap:8px}.topic .tools{gap:10px}.topic header .wrap{gap:8px}.topic .brand img{max-width:36vw}.topic .tools .button{padding:0 10px}.project .clone{padding:12px}}
+.project .needs{font-size:14px;line-height:1.6}
+.needs b,.readiness .scope{color:var(--ink)}
+.provenance{font-size:13px;margin:9px 0 25px;color:var(--muted)}
+.provenance a,.beyond summary{color:var(--accent);font-weight:750}
+.provenance a:hover,.beyond summary:hover{text-decoration:underline}
+.instruction h3{display:flex;align-items:baseline;line-height:1.45;gap:12px;letter-spacing:-.02em;margin:23px 0 12px}
+.instruction h3 span{font-size:14px;flex:0 0 28px;border-radius:50%;line-height:28px;background:var(--tile);color:var(--accent);text-align:center}
+.sample{background:var(--bg);border:1px solid var(--line);border-radius:13px;overflow:hidden}
+.copybar{display:flex;justify-content:space-between;align-items:center;padding:0 16px;background:var(--hero);border-bottom:1px solid var(--line);font-size:12px;font-weight:750;color:var(--text);min-height:40px}
+.copy-code{color:var(--accent);min-height:40px;line-height:1.4;font-size:13px}
+.copy-code:before{content:'';display:inline-block;width:9px;height:10px;border:1.3px solid currentColor;border-radius:2px;box-shadow:-3px -3px 0 -1px var(--hero),-3px -3px 0 0 currentColor;margin:0 7px -1px 4px}
+.copy-code:hover{text-decoration:underline}
+.sample pre{white-space:pre-wrap;overflow-wrap:anywhere;tab-size:2;margin:0;line-height:1.6;padding:15px 17px;color:var(--ink);font:13px/1.65 ui-monospace,Consolas,monospace}
+.sample pre code{font:inherit}
+.instruction+.outcome{margin-top:24px}
+.beyond{margin:23px 0 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:17px 0}
+.beyond summary{cursor:pointer;line-height:1.5}
+.readiness h3{font-size:15px;line-height:1.4;margin:16px 0 0}
+.readiness p{margin:5px 0 0}
+.readiness p.clarify{margin-top:16px;border-top:1px solid var(--line);padding-top:13px}
+.readiness .stage{margin:16px 0 6px}
+@media(min-width:851px){.project .columns{grid-template-columns:minmax(0,1.8fr) minmax(315px,1fr)}}
+@media(max-width:850px){.project .columns{display:flex;flex-direction:column;align-items:stretch}.project .sidebar{display:contents}.project .readiness{order:-1}.project .walk{min-width:0}}
+@media(max-width:620px){.sample pre{padding:12px;font-size:12px}.copybar{padding:0 11px}.copy-code{font-size:12px}.instruction h3{font-size:15px;gap:9px}.project .walk{padding:17px}.project .outcome{padding:14px}.project .p-hero .button{overflow-wrap:anywhere;max-width:100%}}

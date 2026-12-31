@@ -33,7 +33,7 @@ class ProjectTests(unittest.TestCase):
                     page = b.render(self.data,lang,p)
                     self.assertIn('href="'+info['URL']+b.seo.suffix(p)+'"',guide)
                     self.assertIn('href="'+info['URL']+b.seo.suffix(group)+'"',page)
-                    self.assertIn('git clone '+b.seo.repository(p)+'.git',page)
+                    self.assertIn(b.seo.repository(p),page)
                     self.assertNotRegex(page,r'%%[A-Z_]+%%')
 
     def test_automatic_page(self):
@@ -86,3 +86,57 @@ class ProjectTests(unittest.TestCase):
         added = dict(self.seed[0],name='new-tool')
         before, after = snapshot(self.seed+[added]),snapshot(self.seed+[dict(added,archived=True)])
         self.assertEqual(set(before)-set(after),{v['URL']+'projects/new-tool/' for v in b.LANGUAGES.values()})
+
+    def test_quickstart_sources_and_steps(self):
+        for name, item in b.project_pages.STARTS.items():
+            with self.subTest(name=name):
+                self.assertRegex(item['revision'], r'^[0-9a-f]{40}$')
+                self.assertRegex(item['source'], r'^[A-Za-z0-9._/-]+$')
+                self.assertNotIn('..',item['source'])
+                self.assertNotIn('//',item['source'])
+                self.assertIn(name, b.project_pages.NOTES)
+                self.assertGreaterEqual(len(item['steps']),2)
+                for lang in b.LANGUAGES:
+                    for part in ('title','needs','expect','gate'):
+                        self.assertTrue(item[part][lang].strip())
+                    for step in item['steps']:
+                        self.assertIn(step['syntax'], ('bash','go','conf'))
+                        self.assertTrue(step['code'].strip() and step['title'][lang].strip())
+                clone = item['steps'][0]['code']
+                if 'git clone' in clone:
+                    self.assertIn(b.seo.GITHUB+'/'+name+'.git',clone)
+                    self.assertIn(item['revision'],clone)
+
+    def test_embedded_examples(self):
+        for name, item in b.project_pages.STARTS.items():
+            if name not in self.items:
+                continue
+            for lang in b.LANGUAGES:
+                with self.subTest(name=name,lang=lang):
+                    page = b.render(self.data,lang,self.items[name])
+                    self.assertIn('/blob/'+item['revision']+'/'+item['source'],page)
+                    self.assertEqual(page.count('class="copy-code"'),len(item['steps']))
+                    self.assertIn(b.html.escape(item['expect'][lang]),page)
+                    for i, block in enumerate(item['steps'],1):
+                        self.assertIn(f'<code id="cmd-{i}">'+b.html.escape(block['code'])+'</code>',page)
+                        self.assertIn(f'data-code="cmd-{i}"',page)
+                    self.assertIn(b.html.escape(item['gate'][lang]),page)
+                    self.assertIn('class="readiness"',page)
+
+    def test_new_project_does_not_inherit_examples(self):
+        project = dict(self.items['FileStorm'],name='NewRepo',guide=None)
+        for lang in b.LANGUAGES:
+            html = b.render({'projects':[project]},lang,project)
+            self.assertNotIn('class="instruction"',html)
+            self.assertNotIn('/batch-generate',html)
+            self.assertIn('git clone '+b.seo.repository(project)+'.git',html)
+
+    def test_code_is_inert(self):
+        from unittest.mock import patch
+        name = 'FileStorm'
+        raw = '</code><script>alert(1)</script>%%LOGO%%'
+        item = b.project_pages.STARTS[name]
+        with patch.dict(item['steps'][1], code=raw):
+            page = b.render(self.data,'ru',self.items[name])
+            self.assertNotIn(raw,page)
+            self.assertIn(b.html.escape(raw),page)
