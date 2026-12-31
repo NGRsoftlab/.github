@@ -18,7 +18,7 @@ ENDPOINT = 'https://yandex.com/indexnow'
 # Public, single-purpose verification proof for this project directory.
 KEY = '5975d86952c079484c95ed13ba7301b3'
 KEY_FILE = KEY + '.txt'
-ALLOWED = re.compile(re.escape(BASE) + r'(?:en/)?(?:topics/[a-z0-9][a-z0-9-]*/)?')
+ALLOWED = re.compile(re.escape(BASE) + r'(?:en/)?(?:topics/[a-z0-9][a-z0-9-]*/|projects/(?:[a-z0-9]|p~[._-])[a-z0-9._-]*/)?')
 MAX_PAGES = 200
 LIMIT = 2_000_000
 
@@ -65,7 +65,7 @@ class Content(HTMLParser):
             self.title = True
         if tag == 'main':
             self.main = True
-        if tag in ('svg','script','style'):
+        if tag in ('svg','script','style','data'):
             self.skip = True
         if self.main and not self.skip:
             if tag == 'h1':
@@ -76,7 +76,7 @@ class Content(HTMLParser):
                 self.add(values['href'])
 
     def handle_endtag(self, tag):
-        if tag in ('svg','script','style'):
+        if tag in ('svg','script','style','data'):
             self.skip = False
         if tag == 'title':
             self.title = False

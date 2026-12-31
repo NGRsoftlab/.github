@@ -54,6 +54,8 @@ dialog{background:var(--pane);color:var(--ink);width:min(510px,92vw);border-radi
 @media(max-width:380px){.stat .ico{display:none}.tools{gap:11px}.brand img{width:126px}.control select{padding-left:7px;padding-right:23px}.sel .ico{right:6px}}
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
 html[lang=ru] .guide-bar [lang=en],html[lang=en] .guide-bar [lang=ru]{display:none}
+.bottom{flex-wrap:wrap}.detail{position:relative;color:var(--accent);font-weight:750;padding:4px 0}.detail:hover{text-decoration:underline}
+.manual table a.source-link{font-size:12px;color:var(--text);margin:2px 0 6px}
 .guide,.back,.modal-guide{color:var(--accent)}
 .filter-row{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:22px 0}
 .filter-row .filters{margin:0}
@@ -172,7 +174,7 @@ const categories={all:['Все','All'],testing:['Тестирование','Test
 const catName=k=>t(...(categories[k]||categories.other)),addr=p=>base+'/'+p.name;
 const projectIcon=p=>'<span class="box-icon">'+ic(Object.hasOwn(paths,p.name)?p.name:p.group)+'</span>';
 function stat(n,ru,en,icon){const x=n%100,k=n%10;return '<span class="stat">'+ic(icon)+'<b>'+n+'</b>'+t(ru[x>10&&x<15?2:k===1?0:k>=2&&k<=4?1:2],en+(n===1?'':'s'))+'</span>'}
-function bottom(p){return '<div class="bottom"><span><i class="langdot"></i>'+esc(p.lang)+'</span><span title="'+t('Звёзды','Stars')+'">'+ic('star')+p.stars+'</span><span title="'+t('Форки','Forks')+'">'+ic('fork')+p.forks+'</span></div>'}
+function bottom(p){return '<div class="bottom"><span><i class="langdot"></i>'+esc(p.lang)+'</span><span title="'+t('Звёзды','Stars')+'">'+ic('star')+p.stars+'</span><span title="'+t('Форки','Forks')+'">'+ic('fork')+p.forks+'</span><a class="detail" href="'+esc(localized[lang].URL+p.route)+'" aria-label="'+esc(t('О проекте ','About ')+p.name)+'">'+t('О проекте','Details')+' →</a></div>'}
 function manualFor(project){
  return Array.from(document.querySelectorAll('.guide-menu a')).find(el=>
   el.dataset.key===project.group && el.dataset.tools.split(' ').includes(project.name));
@@ -245,7 +247,7 @@ function render(){
  }
  const schema=JSON.parse($('schema').textContent);
  Object.assign(schema,{name:info.TITLE,url:info.URL,inLanguage:lang,description:info.DESCRIPTION});
- schema.mainEntity.itemListElement.forEach((v,i)=>v.description=db.projects[i][lang]);
+ schema.mainEntity.itemListElement.forEach((v,i)=>Object.assign(v,{description:db.projects[i][lang],url:info.URL+db.projects[i].route}));
  $('schema').textContent=JSON.stringify(schema).replaceAll('<','\\u003c');
  document.querySelectorAll('.guide-menu a').forEach(el=>el.href=el.dataset[lang]);
  $('gh').innerHTML=ic('github')+'<span>GitHub</span>';

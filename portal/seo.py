@@ -1,5 +1,6 @@
 """Static markup shared by the interactive portal and its bilingual topic pages."""
 import json
+import re
 from html import escape as h
 from pathlib import Path
 from urllib.parse import quote
@@ -26,13 +27,22 @@ def groups(data):
     return [k for k in TOPICS if all((category(k),n) in live for n in names_for(k))]
 
 
+def project_slug(name):
+    if name in ('.','..') or not re.fullmatch(r'[A-Za-z0-9._-]+', name):
+        raise ValueError('Unsafe project path')
+    # GitHub names cannot contain ~. Keep hidden directories out of Pages artifacts.
+    return ('' if name[0].isalnum() else 'p~') + name.lower()
+
+
 def suffix(group):
+    if isinstance(group, dict):
+        return 'projects/' + project_slug(group['name']) + '/'
     return 'topics/' + TOPICS[group]['slug'] + '/' if group else ''
 
 
 def pages(data, languages):
     for lang in languages:
-        for group in [None, *groups(data)]:
+        for group in [None, *groups(data), *data.get('projects', [])]:
             yield lang, group, languages[lang]['URL'] + suffix(group)
 
 
@@ -56,7 +66,7 @@ def repository(p):
 
 def structured(fields, projects):
     entries = [
-        {'@type': 'ListItem', 'position': n, 'url': repository(p),
+        {'@type': 'ListItem', 'position': n, 'url': fields['URL'] + suffix(p),
          'name': p['name'], 'description': p[fields['LANG']]}
         for n, p in enumerate(projects, 1)
     ]
@@ -75,15 +85,15 @@ def link(url, label, cls=''):
     return f'<a class="{cls}" href="{h(url)}">{h(label)}</a>'
 
 
-def cards(projects, lang):
+def cards(projects, lang, home):
     result = []
     for p in projects:
         url = repository(p)
         guide = p.get('guide')
         anchor = link(url+'#'+quote(guide['anchor']), guide[lang]+' ↗', 'guide') if guide else ''
-        result.append(f'<article class="card static"><h3>{link(url,p["name"])}</h3>'
+        result.append(f'<article class="card static"><h3>{link(home+suffix(p),p["name"])}</h3>'
                       f'<p>{h(p[lang])}</p><div class="bottom"><span>{h(p["lang"])}</span>'
-                      f'{anchor}</div></article>')
+                      f'{anchor}{link(url,"GitHub ↗","guide")}</div></article>')
     return ''.join(result)
 
 
@@ -114,13 +124,14 @@ def article(fields, projects):
                        'codeRepository': repository(p)} for p in projects]}
 
 
-def comparison(group, lang, projects):
+def comparison(group, lang, projects, home):
     ru = lang == 'ru'
     labels = ['Ваша задача','Что выбрать','На что обратить внимание'] if ru else ['Task','Tool','What to check']
     heads = ''.join(f'<th scope="col">{label}</th>' for label in labels)
     rows = []
     for names, (task, detail) in zip(TOPICS[group]['tools'], TOPICS[group][lang]['rows'], strict=True):
-        tools = ''.join(link(repository(projects[name]), name+' ↗') for name in names)
+        tools = ''.join('<div>'+link(home+suffix(projects[name]), name+' →')
+                        +link(repository(projects[name]), 'GitHub ↗','source-link')+'</div>' for name in names)
         rows.append(f'<tr><th scope="row">{h(task)}</th><td>{tools}</td><td>{h(detail)}</td></tr>')
     return f'<table><thead><tr>{heads}</tr></thead><tbody>{"".join(rows)}</tbody></table>'
 
@@ -140,7 +151,7 @@ def static_content(data, lang, languages):
     return {'INITIAL_NAV': ''.join(link('#'+k, v) for k,v in zip(['projects','releases','articles','discussions'],labels)),
             'OTHER_LANG': link(languages[other]['URL'], other.upper(), 'static-lang'),
             'LEAD': LEAD[lang], 'CAT': 'Каталог проектов' if ru else 'Project catalog',
-            'ITEMS': cards(projects, lang), 'COUNT': str(len(projects)),
+            'ITEMS': cards(projects, lang, languages[lang]['URL']), 'COUNT': str(len(projects)),
             'GUIDE_MENU': guide_menu(data, languages, lang),
             'RELTITLE': 'Последние релизы' if ru else 'Latest releases', 'RELEASES': releases,
             'DISTITLE': 'Обсуждения на GitHub' if ru else 'GitHub Discussions',
@@ -163,6 +174,22 @@ def topic_body(group, data, projects, languages, lang):
     label = 'Практическое руководство' if ru else 'Practical guide'
     active = {p['name']:p for p in projects}
     steps = ''.join(f'<li>{h(line)}</li>' for line in article['steps'])
+    content = f'''<article class="manual">
+
+<div class="topic-intro">
+<div class="overline">{label}</div>
+<h1>{h(article['title'])}</h1><p>{h(article['intro'])}</p>
+</div>
+<section><h2>{start}</h2>{comparison(group,lang,active,home)}</section>
+<section class="experiment"><h2>{h(article['case'])}</h2><ol>{steps}</ol></section>
+<aside><h2>{example}</h2><p>{h(article['example'])}</p></aside>
+<section class="caution"><h2>{caution}</h2><p>{h(article['limit'])}</p></section>
+</article>
+'''
+    return frame(home, back, change, other, content)
+
+
+def frame(home, back, change, other, content):
     return f'''<body class="topic">
 <header><div class="wrap row between">
 <a class="brand" href="{home}"><img alt="NGR Softlab" src="data:image/png;base64,%%LOGO%%"></a>
@@ -170,16 +197,7 @@ def topic_body(group, data, projects, languages, lang):
 </div></header>
 <main class="wrap">
 <p>{back}</p>
-<article class="manual">
-<div class="topic-intro">
-<div class="overline">{label}</div>
-<h1>{h(article['title'])}</h1><p>{h(article['intro'])}</p>
-</div>
-<section><h2>{start}</h2>{comparison(group,lang,active)}</section>
-<section class="experiment"><h2>{h(article['case'])}</h2><ol>{steps}</ol></section>
-<aside><h2>{example}</h2><p>{h(article['example'])}</p></aside>
-<section class="caution"><h2>{caution}</h2><p>{h(article['limit'])}</p></section>
-</article>
+{content}
 </main>
 <footer><div class="wrap row between">{back}{link(home,'NGR Softlab Engineering')}</div></footer>
 <template id="manrope-license">%%LICENSE%%</template>

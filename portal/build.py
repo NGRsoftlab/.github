@@ -16,7 +16,7 @@ HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
 sys.path.insert(0,str(ROOT))
 from scripts import catalog as c
-from portal import seo, indexnow
+from portal import seo, indexnow, project_pages
 
 def decode(s):
     return html.unescape(s).strip()
@@ -38,6 +38,7 @@ def metadata(repos):
             if guide and not re.fullmatch(r"[\w-]+",guide["anchor"]):
                 raise ValueError("Invalid guide")
             result.append(dict(name=name,lang=decode(language),group=key,ru=decode(texts[1]),en=decode(texts[0]),
+                               route=seo.suffix(item),license=(item.get('license') or {}).get('spdx_id'),
                                guide=guide,stars=stars,forks=forks,updated=date.fromisoformat(item['pushed_at'][:10]).isoformat() if item.get('pushed_at') else ''))
     if not result:
         raise ValueError('No projects')
@@ -172,7 +173,15 @@ def render(data, lang='ru', group=None):
     localized = {key: dict(info, IMAGE=BASE_URL + card(key)[0]) for key, info in LANGUAGES.items()}
     fields = dict(localized[lang], SOCIAL_TITLE='NGR Softlab Engineering')
     items = data.get('projects', [])
-    if group:
+    project = isinstance(group, dict)
+    if project:
+        title = group['name'] + ' · NGR Softlab'
+        fields.update(TITLE=title, SOCIAL_TITLE=title, DESCRIPTION=group[lang],
+                      URL=fields['URL'] + seo.suffix(group))
+        page = page.split('<body', 1)[0] + '%%PROJECT_BODY%%'
+        css = (HERE / 'project.css').read_text(encoding='utf-8')
+        page = page.replace('</style>', css + '</style>', 1)
+    elif group:
         topic = seo.TOPICS[group][lang]
         title, description = topic['title'], topic['intro']
         fields.update(TITLE=title+' · NGR Softlab', SOCIAL_TITLE=title+' · NGR Softlab',
@@ -187,12 +196,17 @@ def render(data, lang='ru', group=None):
         slots.update(seo.static_content(data, lang, LANGUAGES))
         slots.update(DATA=safe_json(data), LOCALIZED=safe_json(localized),
                      ART=(HERE/'core.svg').read_text(encoding='utf-8'))
-    schema = safe_json(seo.article(fields, items)) if group else seo.structured(fields, items)
+    if project:
+        schema = safe_json(project_pages.schema(fields, group))
+    else:
+        schema = safe_json(seo.article(fields, items)) if group else seo.structured(fields, items)
     slots.update(SCHEMA=schema, ALTERNATES=seo.alternates(LANGUAGES, group))
     for key, filename in [('LOGO','logo.png'), ('CYR','fonts/manrope-cyrillic-wght-normal.woff2'),
                           ('LAT','fonts/manrope-latin-wght-normal.woff2')]:
         slots[key] = base64.b64encode((HERE/filename).read_bytes()).decode()
     slots['LICENSE'] = html.escape((HERE/'fonts/OFL.txt').read_text(encoding='utf-8'))
+    if project:
+        slots['PROJECT_BODY'] = project_pages.body(group, data, LANGUAGES, lang, slots)
     # Never treat descriptions or titles from GitHub as a second template.
     return re.sub(r'%%([A-Z_]+)%%', lambda match: slots[match[1]], page)
 

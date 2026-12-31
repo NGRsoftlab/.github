@@ -4,7 +4,7 @@
 
 1. Распакуйте архив и загрузите папку `portal` в корень [NGRsoftlab/.github](https://github.com/NGRsoftlab/.github) с сохранением путей. Обновляйте файлы внутри существующей папки. В ней должны остаться шрифты, логотип, core.svg, карточки для соцсетей и тесты прошлого этапа.
 2. После попадания изменений в `main` проверьте задания **build** и **deploy** в [Deploy NGR Engineering](https://github.com/NGRsoftlab/.github/actions/workflows/pages.yml).
-3. Откройте [карту сайта](https://ngrsoftlab.github.io/.github/sitemap.xml). В первой сборке ожидаются две главные страницы и семь пар руководств. Изменение состава каталога может менять их число.
+3. Откройте [карту сайта](https://ngrsoftlab.github.io/.github/sitemap.xml). На каждый язык приходится главная страница, активные руководства и по одной [странице проекта](PROJECTS.md) на каждую запись каталога.
 4. Откройте [тестирование](https://ngrsoftlab.github.io/.github/topics/security-testing/) и переключитесь на EN. Должна открыться [английская версия того же руководства](https://ngrsoftlab.github.io/.github/en/topics/security-testing/). Проверьте переход из карточки к репозиторию и ссылку на раздел README.
 
 ## Как подключить Google Search Console

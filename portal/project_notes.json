@@ -1,0 +1,590 @@
+{
+  "Eventra": {
+    "level": "pilot",
+    "ru": {
+      "scenario": "Проверка парсера после обновления SIEM",
+      "steps": [
+        "На изолированном стенде разверните Eventra по инструкции для Linux и Docker Compose. Подключите тестовый приёмник.",
+        "Отправьте одно событие с уникальной меткой. Найдите его в SIEM и сравните время, источник и метку с исходной записью."
+      ],
+      "result": "Запись найдена один раз, поля распознаны корректно. Теперь этот образец можно использовать для сравнения версий парсера.",
+      "limit": "Сначала проверьте доставку и разбор. Срабатывание корреляционного правила зависит от его собственных условий."
+    },
+    "en": {
+      "scenario": "Check a parser after a SIEM upgrade",
+      "steps": [
+        "Deploy Eventra in an isolated lab using the Linux and Docker Compose instructions. Connect a test receiver.",
+        "Send one uniquely labeled event. Find it in the SIEM and compare its time, source and label with the input."
+      ],
+      "result": "Exactly one matching record appears with the expected fields. Reuse this sample to compare parser versions.",
+      "limit": "Verify ingestion and parsing first. A correlation rule has its own conditions for triggering."
+    }
+  },
+  "FileStorm": {
+    "level": "lab",
+    "ru": {
+      "scenario": "Шесть файлов за минуту",
+      "steps": [
+        "Запустите FileStorm через Docker или Go. Выберите отдельную папку вывода на машине с генератором.",
+        "Создайте равномерную задачу на одну минуту. Выберите Text, размер 1 МБ и скорость 6 файлов в минуту. Запустите задачу один раз."
+      ],
+      "result": "Через минуту счётчик показывает 6 созданных файлов. Если папка пуста, сверьтесь с журналом обработчика — он мог уже забрать файлы.",
+      "limit": "Папка вывода общая для пользователей стенда. До увеличения нагрузки проверьте свободное место и согласуйте смену каталога."
+    },
+    "en": {
+      "scenario": "Six files in one minute",
+      "steps": [
+        "Start FileStorm with Docker or Go. Choose a dedicated output directory on the generator host.",
+        "Create a uniform one-minute task. Select Text, set size to 1 MB and rate to six files per minute. Start once."
+      ],
+      "result": "After one minute the counter shows six files created. An empty folder may mean the worker already collected them. Check its log.",
+      "limit": "The output directory is shared by users of the instance. Coordinate changes and check free space before scaling up."
+    }
+  },
+  "Allure-Hub": {
+    "level": "pilot",
+    "ru": {
+      "scenario": "История тестов двух веток в GitLab CI",
+      "steps": [
+        "Разверните сервис через Docker Compose, задайте собственный токен администратора и создайте тестовый проект.",
+        "Подключите пример GitLab CI. Загрузите два отчёта Allure с разными именами веток, используя токен проекта из защищённой переменной CI."
+      ],
+      "result": "Оба прогона доступны в истории своего проекта. Фильтр по ветке показывает нужный запуск.",
+      "limit": "Просмотр отчётов доступен без авторизации. До загрузки реальных отчётов ограничьте доступ к сервису и удалите чувствительные вложения."
+    },
+    "en": {
+      "scenario": "Keep test history for two GitLab branches",
+      "steps": [
+        "Deploy with Docker Compose, set a private admin token and create a test project.",
+        "Use the GitLab CI example. Send two Allure reports from different branches with a project token held in a protected CI variable."
+      ],
+      "result": "Both runs appear in the project history and the branch filter selects the expected run.",
+      "limit": "Viewing reports does not require authentication. Restrict service access and remove sensitive attachments before uploading real results."
+    }
+  },
+  "pulsar": {
+    "level": "pre",
+    "ru": {
+      "scenario": "Проверка формата событий коллектора",
+      "steps": [
+        "Выберите изолированный тестовый приёмник и один формат из примера CLI — Syslog CEF или NetFlow v5.",
+        "Начните с небольшого потока. Сравните счётчики генератора и приёмника за один интервал."
+      ],
+      "result": "Коллектор распознаёт выбранный формат. Разницу в числе отправленных и принятых сообщений можно измерить.",
+      "limit": "Авторы обозначают проект как pre-alpha. Возможны несовместимые изменения, есть ограничения повторных попыток TCP. Для продакшена пока не подходит."
+    },
+    "en": {
+      "scenario": "Check a collector’s input format",
+      "steps": [
+        "Select an isolated test receiver and one CLI format, either Syslog CEF or NetFlow v5.",
+        "Start with a small stream. Compare generator and receiver counters over the same interval."
+      ],
+      "result": "The receiver recognizes the format and you can quantify any delivery gap.",
+      "limit": "The maintainers mark this project pre-alpha. Breaking changes and limited TCP retries are expected. It is not ready for production."
+    }
+  },
+  "ldapper": {
+    "level": "pilot",
+    "ru": {
+      "scenario": "Поиск одной записи в LDAP",
+      "steps": [
+        "Подберите адаптер для своей службы каталогов. В тестовой ветке подготовьте запись с известным логином и группой.",
+        "Выполните поиск по примеру Quick start. Сопоставьте DN и значение атрибута членства, затем повторите поиск для отсутствующего логина."
+      ],
+      "result": "Первый запрос находит ожидаемую запись. Второй даёт завершённый пустой результат.",
+      "limit": "У разных служб различается схема членства. Проверяйте лимиты и постраничную выдачу, чтобы обнаружить неполный ответ."
+    },
+    "en": {
+      "scenario": "Look up a single LDAP entry",
+      "steps": [
+        "Choose an adapter for your directory. Create a test entry with a known login and group.",
+        "Use the Quick start example. Compare its DN and membership attribute, then repeat with a missing login."
+      ],
+      "result": "The first search finds the expected entry. The second completes with no matches.",
+      "limit": "Membership schemas vary. Check paging and client limits to detect incomplete results."
+    }
+  },
+  "mailer": {
+    "level": "pilot",
+    "ru": {
+      "scenario": "Рассылка с одним отклонённым адресом",
+      "steps": [
+        "Подключите тестовый SMTP-приёмник. Настройте два локальных адреса, для одного задайте отказ.",
+        "По примеру Bulk send отправьте одно тестовое сообщение обоим адресатам. Сверьте результат по каждому получателю."
+      ],
+      "result": "Успешная отправка и отказ различимы. Можно повторить только неудачную попытку.",
+      "limit": "Приём SMTP-сервером не гарантирует доставку в почтовый ящик. Учитывайте лимиты параллелизма сервера."
+    },
+    "en": {
+      "scenario": "Handle a rejected recipient",
+      "steps": [
+        "Connect a test SMTP sink with two local recipients. Configure it to reject one address.",
+        "Follow Bulk send to send the same message to both recipients. Inspect the result for each."
+      ],
+      "result": "Success and rejection are distinguishable, so only the failed delivery needs a retry.",
+      "limit": "SMTP acceptance does not guarantee inbox delivery. Respect the server’s concurrency limits."
+    }
+  },
+  "rexec": {
+    "level": "pilot",
+    "ru": {
+      "scenario": "Контроль доставки файла по SFTP",
+      "steps": [
+        "На разрешённом тестовом узле проверьте ключ сервера. Создайте отдельную папку и небольшой файл с известной контрольной суммой.",
+        "Используйте FileSpec и пример SFTP. Ограничьте время операции через context и сверьте контрольные суммы на обоих узлах."
+      ],
+      "result": "Содержимое совпало. Журнал позволяет отличить ошибку соединения от ошибки передачи.",
+      "limit": "После тайм-аута проверьте файл на получателе перед повтором. Для SCP размер источника нужен заранее."
+    },
+    "en": {
+      "scenario": "Verify a file sent over SFTP",
+      "steps": [
+        "Verify the host key on an authorized test host. Use a dedicated directory and a small file with a known checksum.",
+        "Follow the FileSpec and SFTP example. Set a context deadline and compare checksums at both ends."
+      ],
+      "result": "The contents match and the log distinguishes connection errors from transfer errors.",
+      "limit": "After a timeout, check the destination before retrying. SCP needs the size in advance."
+    }
+  },
+  "ssh-executor": {
+    "level": "lab",
+    "ru": {
+      "scenario": "Проверка вывода удалённой команды",
+      "steps": [
+        "На разрешённом тестовом узле подготовьте каталог с одним известным файлом и учётную запись с минимальными правами.",
+        "Адаптируйте пример чтения списка файлов для этого каталога. Отдельно проверьте обработку ошибки при отсутствии каталога."
+      ],
+      "result": "В первом случае виден ожидаемый файл. Во втором приложение распознаёт ошибку.",
+      "limit": "До внедрения проверьте контроль ключа сервера, тайм-ауты и возврат ошибок в выбранном методе. Для SFTP рассмотрите rexec."
+    },
+    "en": {
+      "scenario": "Verify remote command output",
+      "steps": [
+        "Prepare a folder containing a known file on an authorized test host. Use a least-privilege account.",
+        "Adapt the directory listing example for that folder. Repeat with a nonexistent folder and check error handling."
+      ],
+      "result": "The first result contains the file. The second case is handled as an error.",
+      "limit": "Review host key checks, timeouts and error propagation for the chosen method. Consider rexec for SFTP."
+    }
+  },
+  "ngr-nested": {
+    "level": "lab",
+    "ru": {
+      "scenario": "Изменение одного поля в JSON",
+      "steps": [
+        "Подготовьте JSON с объектом пользователя и массивом ролей. Прочитайте его через FromJSONString.",
+        "Измените одно вложенное поле и сравните остальные значения с исходными. Повторите с отсутствующим ключом."
+      ],
+      "result": "Изменилось только заданное поле. Приложение различает отсутствие ключа и пустое значение.",
+      "limit": "README предупреждает, что структура не потокобезопасна. Для общего состояния понадобится синхронизация."
+    },
+    "en": {
+      "scenario": "Change one nested JSON field",
+      "steps": [
+        "Create a user object containing an array of roles and parse it with FromJSONString.",
+        "Change one nested field, compare its siblings with the input and repeat with a missing key."
+      ],
+      "result": "Only the selected field changes. The application distinguishes a missing key from an empty value.",
+      "limit": "The README states that the structure is not concurrency-safe. Synchronize shared access."
+    }
+  },
+  "ngr-sysloger": {
+    "level": "pilot",
+    "ru": {
+      "scenario": "Проверка CEF на стороне приёмника",
+      "steps": [
+        "Заполните тестовый CefHeader и добавьте идентификатор события в расширение.",
+        "Отправьте образец в свой коллектор и сравните поля производителя, продукта и события до и после разбора."
+      ],
+      "result": "В поиске коллектора поля доступны по отдельности, идентификатор сохранился.",
+      "limit": "Согласуйте формат заголовка Syslog с приёмником. Проверьте разделители и экранирование на реальных типах полей."
+    },
+    "en": {
+      "scenario": "Verify CEF parsing at the receiver",
+      "steps": [
+        "Create a test CefHeader and add an event identifier to the extension.",
+        "Send one sample to your collector and compare vendor, product and event fields before and after parsing."
+      ],
+      "result": "The fields are individually searchable and the identifier is intact.",
+      "limit": "Match the Syslog header format to the receiver. Test escaping and separators with representative fields."
+    }
+  },
+  "ngr-dbpool": {
+    "level": "pilot",
+    "ru": {
+      "scenario": "Повторное получение подключения sqlx",
+      "steps": [
+        "Поднимите тестовую БД и создайте кеш с коротким временем хранения по примеру README.",
+        "Дважды запросите подключение с одинаковыми параметрами. Проверьте повторное использование объекта, затем повторите после истечения срока хранения."
+      ],
+      "result": "По метрикам сервиса видно, когда он возвращает прежний объект подключения и когда создаёт новый.",
+      "limit": "Кеш объектов подключения не кеширует результат SQL. Проверьте закрытие ресурсов и восстановление после разрыва связи."
+    },
+    "en": {
+      "scenario": "Reuse a sqlx database handle",
+      "steps": [
+        "Set up a test database and create a short-lived connection cache following the README.",
+        "Request a handle twice with matching parameters. Check reuse, then repeat after expiration."
+      ],
+      "result": "Service metrics distinguish reuse of a handle from creation of a new one.",
+      "limit": "Caching handles does not cache query results. Check cleanup and recovery after a connection loss."
+    }
+  },
+  "ngr-cacher": {
+    "level": "pilot",
+    "ru": {
+      "scenario": "Срок жизни часто читаемого ключа",
+      "steps": [
+        "Задайте TTL 60 секунд и отключите продление. Сохраните тестовый ключ и прочитайте через 40 секунд.",
+        "Проверьте ключ на 70-й секунде. Повторите с NeedRefresh и интервалом продления 60 секунд."
+      ],
+      "result": "Без продления ключ уже истёк. С продлением после чтения он ещё доступен.",
+      "limit": "У часто читаемой записи срок может постоянно продлеваться. Задайте предел допустимого возраста данных в приложении."
+    },
+    "en": {
+      "scenario": "Check the lifetime of a hot key",
+      "steps": [
+        "Set a 60-second TTL with refresh disabled. Insert a test key and read it after 40 seconds.",
+        "Check again at second 70. Repeat with NeedRefresh and a 60-second refresh interval."
+      ],
+      "result": "The fixed lifetime has elapsed. The refreshed key should still be available.",
+      "limit": "Frequent access may keep a record alive. Enforce a separate maximum data age in the application."
+    }
+  },
+  "ngr-logging": {
+    "level": "lab",
+    "ru": {
+      "scenario": "Единый формат журнала Go-сервиса",
+      "steps": [
+        "В небольшой программе подключите пакет и запишите два сообщения с общей меткой на уровнях Info и Error.",
+        "Сравните уровни в выводе, затем проверьте их распознавание в системе сбора журналов."
+      ],
+      "result": "Обе записи находятся по метке, а уровень ошибки распознан отдельно.",
+      "limit": "В README несколько каналов вывода указаны в планах. Проверьте нужный способ записи до замены текущего логгера."
+    },
+    "en": {
+      "scenario": "Standardize a Go service log",
+      "steps": [
+        "Import the package in a small program and log a shared marker at Info and Error levels.",
+        "Compare the output and check how your log collector interprets both levels."
+      ],
+      "result": "Both lines can be located by marker and the error has its own severity.",
+      "limit": "Multiple writers appear on the README roadmap. Verify your output requirements before replacing the current logger."
+    }
+  },
+  "ngr-nats-client": {
+    "level": "pilot",
+    "ru": {
+      "scenario": "Проверка чтения из JetStream",
+      "steps": [
+        "На тестовом NATS с JetStream создайте отдельный поток и потребителя по примерам Streams и Consumer group.",
+        "Опубликуйте три сообщения с разными номерами. Прочитайте их и зафиксируйте подтверждения после успешной обработки."
+      ],
+      "result": "Получены три уникальных номера. Повторная доставка, если она произошла, различима по идентификатору.",
+      "limit": "Логику повторов, обработки дублей и окончательных ошибок определяет приложение."
+    },
+    "en": {
+      "scenario": "Read messages from JetStream",
+      "steps": [
+        "On a test NATS server with JetStream enabled, create a dedicated stream and consumer using the examples.",
+        "Publish three numbered messages. Read them and record acknowledgements after processing succeeds."
+      ],
+      "result": "Three distinct IDs are observed. Any redelivery is recognizable by ID.",
+      "limit": "The application is responsible for retries, duplicate handling and terminal failures."
+    }
+  },
+  "ngr-logstash-filter-jetstream": {
+    "level": "lab",
+    "ru": {
+      "scenario": "Добавление владельца узла к событию",
+      "steps": [
+        "В тестовом JetStream KV заведите одну пару «узел — владелец». Настройте фильтр Logstash по примеру Basic Get Operations.",
+        "Передайте события для известного и отсутствующего ключей. Проверьте исходные поля и добавленное значение."
+      ],
+      "result": "Владелец известного узла появился в нужном поле. Для второго узла приложение может обнаружить отсутствие данных.",
+      "limit": "Отличайте отсутствие ключа от недоступности KV. При повторной обработке старого события справочник уже мог измениться."
+    },
+    "en": {
+      "scenario": "Add a host owner to an event",
+      "steps": [
+        "Store one host-to-owner mapping in a test JetStream KV bucket. Set up the Logstash filter using Basic Get Operations.",
+        "Process events for a known key and a missing key. Inspect the original fields and lookup result."
+      ],
+      "result": "The known host gets its owner in the expected field. The other record can be identified as missing data.",
+      "limit": "Distinguish a missing key from an unavailable KV store. Historical events may be enriched using changed data."
+    }
+  },
+  "Image-builder": {
+    "level": "lab",
+    "ru": {
+      "scenario": "Сравнение полного и компактного образов Astra Linux",
+      "steps": [
+        "Соберите две версии в отдельной среде из одного набора источников. Параметры компактной сборки возьмите из README.",
+        "В обоих образах запустите одну тестовую программу. Проверьте её зависимости, локаль и доступность сертификатов."
+      ],
+      "result": "Можно сравнить размеры образов и назвать функции, которые потерялись при сокращении состава.",
+      "limit": "Сверьте права на распространение, происхождение пакетов и требования к сертификации выбранного образа."
+    },
+    "en": {
+      "scenario": "Compare full and compact Astra Linux images",
+      "steps": [
+        "Build both images from identical sources in a disposable environment. Use the compact build options from the README.",
+        "Run the same sample application in both images. Check dependencies, locale and certificate availability."
+      ],
+      "result": "You can compare image sizes and identify any functionality lost in the compact build.",
+      "limit": "Review redistribution terms, package provenance and certification requirements for the actual image."
+    }
+  },
+  "Nexus-publisher-toolkit": {
+    "level": "lab",
+    "ru": {
+      "scenario": "Проверка плана создания репозиториев Nexus",
+      "steps": [
+        "Подготовьте описание одного тестового raw-репозитория. Сверьте его с примером для create_repos.sh.",
+        "Выполните предварительный просмотр в режиме dry run. Сравните имя, формат и адрес с планом, проверьте список репозиториев."
+      ],
+      "result": "Нужный репозиторий виден в плане. В самом Nexus ничего не изменилось.",
+      "limit": "Проверьте поддержку формата выбранным скриптом. Для npm и PyPI предусмотрены отдельные сценарии публикации."
+    },
+    "en": {
+      "scenario": "Review a Nexus repository creation plan",
+      "steps": [
+        "Describe one test raw repository using the create_repos.sh example.",
+        "Run a dry run and compare its name, format and destination with your plan. Check the repository list afterwards."
+      ],
+      "result": "The planned repository appears in the output and Nexus is unchanged.",
+      "limit": "Check the formats supported by the selected script. The toolkit has separate publishing paths for npm and PyPI."
+    }
+  },
+  "Astra-golang-image": {
+    "level": "lab",
+    "ru": {
+      "scenario": "Сборка Go-сервиса под Astra Linux",
+      "steps": [
+        "Подготовьте образ по README и проверьте go version. Возьмите небольшой модуль без внешних зависимостей.",
+        "В контейнере выполните go test ./... и go build ./... Затем проверьте исполняемый файл в целевом образе."
+      ],
+      "result": "Тесты проходят, программа запускается без дополнительных библиотек на машине сборки.",
+      "limit": "При использовании cgo отдельно проверьте системные библиотеки в целевой среде."
+    },
+    "en": {
+      "scenario": "Build a Go service for Astra Linux",
+      "steps": [
+        "Prepare the image following the README and run go version. Pick a small module without external dependencies.",
+        "Run go test ./... and go build ./... in the container. Try the binary in the target image."
+      ],
+      "result": "Tests pass and the program runs independently of the build host.",
+      "limit": "When using cgo, verify shared libraries in the target environment."
+    }
+  },
+  "Astra-python-image": {
+    "level": "lab",
+    "ru": {
+      "scenario": "Проверка окружения Python",
+      "steps": [
+        "Запустите выбранный образ и проверьте версию интерпретатора. Скопируйте небольшой пример и список его зависимостей.",
+        "Установите зависимости в одноразовой среде. Запустите пример и проверьте импорт модулей."
+      ],
+      "result": "Скрипт возвращает контрольный результат, все нужные модули импортируются.",
+      "limit": "Проверьте наличие готовых пакетов для выбранных версии Python и архитектуры."
+    },
+    "en": {
+      "scenario": "Check a Python environment",
+      "steps": [
+        "Start the selected image and check the interpreter version. Copy in a sample script and dependency list.",
+        "Install dependencies in a disposable environment. Run the script and check imports."
+      ],
+      "result": "The script returns the expected value and all dependencies import successfully.",
+      "limit": "Check wheel availability for your Python version and architecture."
+    }
+  },
+  "Astra-nodejs-image": {
+    "level": "lab",
+    "ru": {
+      "scenario": "Запуск приложения на Node.js",
+      "steps": [
+        "Запустите контейнер, проверьте node --version и перенесите в него тестовый проект с lock-файлом.",
+        "Установите зависимости штатным менеджером проекта и запустите тесты в контейнере."
+      ],
+      "result": "Проект проходит тесты без переноса node_modules с рабочей станции.",
+      "limit": "Если есть нативные модули, проверьте их совместимость с версией Node.js и системными библиотеками."
+    },
+    "en": {
+      "scenario": "Run a Node.js application",
+      "steps": [
+        "Start the container, check node --version and copy a sample project with its lockfile.",
+        "Install dependencies using the project’s package manager and run tests inside the container."
+      ],
+      "result": "Tests pass without copying node_modules from the workstation.",
+      "limit": "Verify that native modules match the Node.js version and system libraries."
+    }
+  },
+  "Astra-axiomjdk-image": {
+    "level": "lab",
+    "ru": {
+      "scenario": "Проверка JAR на Axiom JDK",
+      "steps": [
+        "Выберите версию JDK для тестовой сборки. Запустите java -version в контейнере.",
+        "Поместите в него исполняемый JAR и запустите java -jar app.jar с тестовыми параметрами."
+      ],
+      "result": "Приложение запускается без ошибок версии байт-кода и корректно выводит строку на русском языке.",
+      "limit": "Дополнительно проверьте доступную память JVM, часовой пояс и хранилище сертификатов."
+    },
+    "en": {
+      "scenario": "Check a JAR on Axiom JDK",
+      "steps": [
+        "Select the JDK version for a test build. Run java -version in the container.",
+        "Copy an executable JAR into the image and run java -jar app.jar with test settings."
+      ],
+      "result": "The app starts without bytecode version errors and displays a Unicode sample correctly.",
+      "limit": "Also verify JVM memory limits, timezone and trust store."
+    }
+  },
+  "Astra-NGINX-scratch": {
+    "level": "lab",
+    "ru": {
+      "scenario": "Раздача статики из минимального образа",
+      "steps": [
+        "По примеру из README подготовьте конфигурацию NGINX и каталог с одним файлом index.html.",
+        "Запустите контейнер с портом на localhost. Запросите корень сайта и отсутствующий файл с хоста."
+      ],
+      "result": "Корневая страница возвращает контрольный текст и код 200, отсутствующий файл — 404.",
+      "limit": "В scratch может не быть оболочки и утилит диагностики. Продумайте внешнюю проверку доступности."
+    },
+    "en": {
+      "scenario": "Serve static files from a minimal image",
+      "steps": [
+        "Prepare an NGINX configuration using the README and a directory with a single index.html file.",
+        "Bind the container port to localhost. Request the site root and a missing file from the host."
+      ],
+      "result": "The root returns the sample text with HTTP 200. The missing file returns 404.",
+      "limit": "A scratch image may lack a shell and diagnostic tools. Plan an external health check."
+    }
+  },
+  "Astra-apache-httpd": {
+    "level": "lab",
+    "ru": {
+      "scenario": "Проверка конфигурации Apache HTTP Server",
+      "steps": [
+        "Подключите тестовый DocumentRoot с собственной стартовой страницей по примеру из README.",
+        "Проверьте синтаксис конфигурации, запустите контейнер и запросите страницу через localhost."
+      ],
+      "result": "В ответе виден ваш текст, а в журнале доступа появилась запись о запросе.",
+      "limit": "Сверьте набор загруженных модулей и права на каталоги конфигурации и статики."
+    },
+    "en": {
+      "scenario": "Validate an Apache HTTP Server configuration",
+      "steps": [
+        "Use the README to mount a test DocumentRoot with a custom index page.",
+        "Check the configuration syntax, start the container and request the page over localhost."
+      ],
+      "result": "The response contains your sample text and the access log shows the request.",
+      "limit": "Review loaded modules and permissions on configuration and content directories."
+    }
+  },
+  "Astra-postgrespro-image": {
+    "level": "lab",
+    "ru": {
+      "scenario": "Сохранность данных при пересоздании контейнера",
+      "steps": [
+        "Подготовьте пустой тестовый том и запустите Postgres Pro с параметрами из README. Запишите одну контрольную строку.",
+        "Пересоздайте контейнер той же версии с тем же томом и прочитайте строку из новой сессии."
+      ],
+      "result": "Строка доступна после пересоздания контейнера.",
+      "limit": "Отдельно проверьте восстановление из резервной копии и условия лицензирования выбранной редакции."
+    },
+    "en": {
+      "scenario": "Check persistence across container replacement",
+      "steps": [
+        "Create a disposable volume, start Postgres Pro using the README and insert one sample row.",
+        "Recreate the same container version with the same volume. Read the row from a new session."
+      ],
+      "result": "The row survives container replacement.",
+      "limit": "Test recovery from backup separately and review licensing for the selected edition."
+    }
+  },
+  "Astra-docker-image": {
+    "level": "lab",
+    "ru": {
+      "scenario": "Проверка Docker CLI в CI",
+      "steps": [
+        "Запустите клиентский образ на изолированном тестовом исполнителе и проверьте docker --version.",
+        "Для пробной сборки используйте отдельный тестовый Docker Engine. Соберите минимальный образ с текстовым файлом и проверьте его через docker image inspect."
+      ],
+      "result": "В тестовом движке виден образ с ожидаемым тегом и архитектурой.",
+      "limit": "Различайте CLI и Docker-in-Docker. Не передавайте сокет рабочего хоста недоверенным заданиям."
+    },
+    "en": {
+      "scenario": "Check Docker CLI in CI",
+      "steps": [
+        "Run the client image on an isolated test runner and check docker --version.",
+        "Use a dedicated test Docker Engine to build a minimal image containing a text file. Run docker image inspect."
+      ],
+      "result": "The test engine lists an image with the expected tag and architecture.",
+      "limit": "Distinguish CLI usage from Docker-in-Docker. Keep the host socket away from untrusted jobs."
+    }
+  },
+  "Astra-golang-build-utils-image": {
+    "level": "lab",
+    "ru": {
+      "scenario": "Подготовка сборки самого Go",
+      "steps": [
+        "Выберите версию исходников Go и уточните минимальную версию начального компилятора. Соберите среду по README.",
+        "В чистом контейнере соберите Go из подготовленных исходников и вызовите go version у нового бинарного файла."
+      ],
+      "result": "Новый компилятор сообщает выбранную версию и собирает короткую программу.",
+      "limit": "Зафиксируйте версию начального компилятора и целевую архитектуру."
+    },
+    "en": {
+      "scenario": "Prepare to build Go itself",
+      "steps": [
+        "Select a Go source release and check its minimum bootstrap compiler. Prepare the environment using the README.",
+        "Build Go from the selected sources in a fresh container and run go version on the resulting binary."
+      ],
+      "result": "The new compiler reports the chosen version and builds a small program.",
+      "limit": "Pin the bootstrap compiler and target architecture."
+    }
+  },
+  "Astra-python-build-utils-image": {
+    "level": "lab",
+    "ru": {
+      "scenario": "Сборка интерпретатора Python с нужными модулями",
+      "steps": [
+        "Подготовьте среду по README и зафиксируйте версию исходников CPython.",
+        "Соберите интерпретатор и проверьте импорт ssl и sqlite3 именно в собранной версии."
+      ],
+      "result": "Оба модуля доступны. Вывод sys.version соответствует запланированной сборке.",
+      "limit": "Отсутствие заголовочных файлов может отключить дополнительные модули без остановки сборки."
+    },
+    "en": {
+      "scenario": "Build Python with the modules you need",
+      "steps": [
+        "Prepare the environment using the README and pin a CPython source version.",
+        "Build the interpreter and import ssl and sqlite3 using that exact build."
+      ],
+      "result": "Both modules load and sys.version identifies the intended build.",
+      "limit": "Missing development headers can silently disable optional modules."
+    }
+  },
+  "Astra-nodejs-build-utils-image": {
+    "level": "lab",
+    "ru": {
+      "scenario": "Сборка Node.js из исходников",
+      "steps": [
+        "Выберите версию Node.js и сверьте её требования к Python и компилятору C++ с составом образа.",
+        "Соберите Node.js в одноразовом контейнере. Новым бинарным файлом выведите process.versions и запустите тестовый скрипт."
+      ],
+      "result": "Версии Node.js и V8 видны в выводе, скрипт завершается успешно.",
+      "limit": "Оцените пиковое потребление памяти при параллельной сборке и подберите число задач для CI."
+    },
+    "en": {
+      "scenario": "Build Node.js from source",
+      "steps": [
+        "Select a Node.js release and compare its Python and C++ compiler requirements with the image.",
+        "Build Node.js in a disposable container. Print process.versions with the new binary and run a test script."
+      ],
+      "result": "The output identifies Node.js and V8. The script exits successfully.",
+      "limit": "Measure peak memory during parallel builds and tune the job count for CI."
+    }
+  }
+}

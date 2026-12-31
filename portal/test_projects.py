@@ -1,0 +1,88 @@
+"""Regression tests for bilingual project pages. No network or tokens."""
+import tempfile
+import unittest
+from pathlib import Path
+
+import build as b
+
+
+class ProjectTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.seed = [dict(p, stargazers_count=3, forks_count=1, pushed_at='2026-01-03T11:23:00Z')
+                    for p in b.c.seed()]
+        cls.data = b.package(cls.seed)
+        cls.items = {p['name']:p for p in cls.data['projects']}
+
+    def test_notes_are_bilingual(self):
+        for name, row in b.project_pages.NOTES.items():
+            self.assertIn(row['level'], b.project_pages.LEVELS, name)
+            for lang in b.LANGUAGES:
+                text = row[lang]
+                self.assertTrue(all(text[k].strip() for k in ('scenario','result','limit')), name)
+                self.assertEqual(len(text['steps']),2)
+                self.assertTrue(all(step.strip() for step in text['steps']))
+        self.assertEqual(b.project_pages.NOTES['pulsar']['level'],'pre')
+
+    def test_guides_link_both_ways(self):
+        for lang, info in b.LANGUAGES.items():
+            for group in b.seo.groups(self.data):
+                guide = b.render(self.data,lang,group)
+                for name in b.seo.names_for(group):
+                    p = self.items[name]
+                    page = b.render(self.data,lang,p)
+                    self.assertIn('href="'+info['URL']+b.seo.suffix(p)+'"',guide)
+                    self.assertIn('href="'+info['URL']+b.seo.suffix(group)+'"',page)
+                    self.assertIn('git clone '+b.seo.repository(p)+'.git',page)
+                    self.assertNotRegex(page,r'%%[A-Z_]+%%')
+
+    def test_automatic_page(self):
+        example = dict(self.seed[0],name='My.Project_v2',stargazers_count=4500,license={'spdx_id':'MIT'})
+        data = b.package([example])
+        item = data['projects'][0]
+        self.assertEqual(item['route'],'projects/my.project_v2/')
+        for lang,label in [('ru','Требует оценки'),('en','Needs assessment')]:
+            page = b.render(data,lang,item)
+            self.assertIn(label,page)
+            self.assertIn('MIT',page)
+            self.assertIn('href="'+b.LANGUAGES[lang]['URL']+item['route']+'"',page)
+            self.assertNotIn('mc.yandex.ru',page)
+
+    def test_untrusted_description(self):
+        value = '</script><img src=x onerror=alert(0)>%%LOGO%%'
+        p = dict(self.items['FileStorm'],ru=value)
+        page = b.render(self.data,'ru',p)
+        self.assertNotIn(value,page)
+        self.assertIn('&lt;/script&gt;&lt;img',page)
+        self.assertIn('%%LOGO%%',page)
+
+    def test_only_safe_paths(self):
+        for name in ('..', '.', '/root', '', 'foo/..','bad%20data','oops?','b#'):
+            with self.assertRaises(ValueError):
+                b.seo.project_slug(name)
+            self.assertIsNone(b.indexnow.ALLOWED.fullmatch(b.BASE_URL+'projects/'+name+'/'))
+        for name in ('.example','_new','-a','NGR.Test-2'):
+            path = b.seo.suffix({'name':name})
+            self.assertRegex(b.BASE_URL+path,b.indexnow.ALLOWED)
+            self.assertNotIn('/.',path)
+
+    def test_indexnow_ignores_counters(self):
+        p = self.items['FileStorm']
+        def digest(**updates):
+            raw = b.render(self.data,'ru',dict(p,**updates)).encode()
+            return b.indexnow.digest(b.BASE_URL+p['route'],raw)
+        self.assertEqual(digest(),digest(stars=72,forks=5,updated='2026-12-30'))
+        self.assertNotEqual(digest(),digest(ru='Новое описание'))
+        self.assertNotEqual(digest(),digest(license='Apache-2.0'))
+
+    def test_sitemap_and_deletion(self):
+        def snapshot(rows):
+            with tempfile.TemporaryDirectory() as tmp:
+                b.publish(b.package(rows),Path(tmp))
+                def fetch(url):
+                    path = url.removeprefix(b.BASE_URL)
+                    return (Path(tmp)/(path+'index.html' if url.endswith('/') else path)).read_bytes()
+                return b.indexnow.snapshot(fetch)
+        added = dict(self.seed[0],name='new-tool')
+        before, after = snapshot(self.seed+[added]),snapshot(self.seed+[dict(added,archived=True)])
+        self.assertEqual(set(before)-set(after),{v['URL']+'projects/new-tool/' for v in b.LANGUAGES.values()})

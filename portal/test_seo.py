@@ -47,7 +47,7 @@ class SearchTests(unittest.TestCase):
         self.assertCountEqual(self.urls, actual)
         self.assertTrue(all('?' not in u and '#' not in u for u in self.urls))
         groups = b.seo.groups(self.data)
-        self.assertEqual(len(self.urls), 2*(1+len(groups)))
+        self.assertEqual(len(self.urls), 2*(1+len(groups)+len(self.data['projects'])))
 
     def test_canonical_and_languages(self):
         for url, page in self.docs.items():
@@ -64,6 +64,7 @@ class SearchTests(unittest.TestCase):
             links = self.docs[url].links
             for p in self.data['projects']:
                 self.assertIn(b.seo.repository(p), links)
+                self.assertIn(url+b.seo.suffix(p),links)
             for item in self.data['articles'] + self.data['releases']:
                 self.assertIn(item['url'], links)
             for group in b.seo.groups(self.data):
@@ -72,6 +73,10 @@ class SearchTests(unittest.TestCase):
     def test_jsonld_matches_visible_links(self):
         for url, page in self.docs.items():
             self.assertEqual(page.schema['url'], url)
+            if '/projects/' in url:
+                self.assertEqual(page.schema['@type'],'SoftwareSourceCode')
+                self.assertIn(page.schema['codeRepository'],page.links)
+                continue
             if '/topics/' in url:
                 self.assertEqual(page.schema['@type'],'TechArticle')
                 for item in page.schema['about']:
@@ -87,7 +92,7 @@ class SearchTests(unittest.TestCase):
         new = dict(self.data['projects'][0], group='other', name='brand-new')
         data = {'projects':[new]}
         self.assertEqual(b.seo.groups(data), [])
-        self.assertEqual(len(list(b.seo.pages(data,b.LANGUAGES))), 2)
+        self.assertEqual(len(list(b.seo.pages(data,b.LANGUAGES))), 4)
         self.assertIn('/brand-new', b.render(data,'ru'))
 
     def test_removed_repository_disables_only_affected_guide(self):
@@ -104,7 +109,7 @@ class SearchTests(unittest.TestCase):
                 self.assertEqual(page.count('<li>'),3)
                 self.assertIn('<table>',page)
                 self.assertIn('<aside>',page)
-            else:
+            elif '/projects/' not in url:
                 self.assertIn('id="manuals"',page)
 
     def test_guides_have_matching_translations(self):
