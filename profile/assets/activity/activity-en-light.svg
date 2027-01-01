@@ -10,40 +10,39 @@
 <path d="M24 91H744M24 141H744" stroke="#E1D9F3" stroke-dasharray="3 5"/>
 <path d="M24 191H744" stroke="#E1D9F3" stroke-width="2"/>
 <g text-anchor="middle" font-size="21">
-<path d="M36 191V118.22q0 -5 5 -5h26q5 0 5 5V191Z" fill="#7134CB"/>
-<text x="54" y="103.22" font-weight="bold" fill="#211439">7</text>
-<text x="54" y="218" fill="#493660">Jan</text>
-<path d="M96 191V96.0q0 -5 5 -5h26q5 0 5 5V191Z" fill="#7134CB"/>
-<text x="114" y="81.0" font-weight="bold" fill="#211439">9</text>
-<text x="114" y="218" fill="#493660">Feb</text>
+<path d="M36 191V96.0q0 -5 5 -5h26q5 0 5 5V191Z" fill="#7134CB"/>
+<text x="54" y="81.0" font-weight="bold" fill="#211439">9</text>
+<text x="54" y="218" fill="#493660">Feb</text>
+<path d="M96 191V173.78q0 -5 5 -5h26q5 0 5 5V191Z" fill="#7134CB"/>
+<text x="114" y="158.78" font-weight="bold" fill="#211439">2</text>
+<text x="114" y="218" fill="#493660">Mar</text>
 <path d="M156 191V173.78q0 -5 5 -5h26q5 0 5 5V191Z" fill="#7134CB"/>
 <text x="174" y="158.78" font-weight="bold" fill="#211439">2</text>
-<text x="174" y="218" fill="#493660">Mar</text>
-<path d="M216 191V173.78q0 -5 5 -5h26q5 0 5 5V191Z" fill="#7134CB"/>
-<text x="234" y="158.78" font-weight="bold" fill="#211439">2</text>
-<text x="234" y="218" fill="#493660">Apr</text>
-<path d="M276 191V151.56q0 -5 5 -5h26q5 0 5 5V191Z" fill="#7134CB"/>
-<text x="294" y="136.56" font-weight="bold" fill="#211439">4</text>
-<text x="294" y="218" fill="#493660">May</text>
-<path d="M336 191V173.78q0 -5 5 -5h26q5 0 5 5V191Z" fill="#7134CB"/>
-<text x="354" y="158.78" font-weight="bold" fill="#211439">2</text>
-<text x="354" y="218" fill="#493660">Jun</text>
-<path d="M396 191V162.67000000000002q0 -5 5 -5h26q5 0 5 5V191Z" fill="#7134CB"/>
-<text x="414" y="147.67000000000002" font-weight="bold" fill="#211439">3</text>
-<text x="414" y="218" fill="#493660">Jul</text>
-<path d="M456 191V151.56q0 -5 5 -5h26q5 0 5 5V191Z" fill="#7134CB"/>
-<text x="474" y="136.56" font-weight="bold" fill="#211439">4</text>
-<text x="474" y="218" fill="#493660">Aug</text>
-<path d="M516 191V162.67000000000002q0 -5 5 -5h26q5 0 5 5V191Z" fill="#7134CB"/>
-<text x="534" y="147.67000000000002" font-weight="bold" fill="#211439">3</text>
-<text x="534" y="218" fill="#493660">Sep</text>
-<path d="M576 191V173.78q0 -5 5 -5h26q5 0 5 5V191Z" fill="#7134CB"/>
-<text x="594" y="158.78" font-weight="bold" fill="#211439">2</text>
-<text x="594" y="218" fill="#493660">Oct</text>
+<text x="174" y="218" fill="#493660">Apr</text>
+<path d="M216 191V151.56q0 -5 5 -5h26q5 0 5 5V191Z" fill="#7134CB"/>
+<text x="234" y="136.56" font-weight="bold" fill="#211439">4</text>
+<text x="234" y="218" fill="#493660">May</text>
+<path d="M276 191V173.78q0 -5 5 -5h26q5 0 5 5V191Z" fill="#7134CB"/>
+<text x="294" y="158.78" font-weight="bold" fill="#211439">2</text>
+<text x="294" y="218" fill="#493660">Jun</text>
+<path d="M336 191V162.67000000000002q0 -5 5 -5h26q5 0 5 5V191Z" fill="#7134CB"/>
+<text x="354" y="147.67000000000002" font-weight="bold" fill="#211439">3</text>
+<text x="354" y="218" fill="#493660">Jul</text>
+<path d="M396 191V151.56q0 -5 5 -5h26q5 0 5 5V191Z" fill="#7134CB"/>
+<text x="414" y="136.56" font-weight="bold" fill="#211439">4</text>
+<text x="414" y="218" fill="#493660">Aug</text>
+<path d="M456 191V162.67000000000002q0 -5 5 -5h26q5 0 5 5V191Z" fill="#7134CB"/>
+<text x="474" y="147.67000000000002" font-weight="bold" fill="#211439">3</text>
+<text x="474" y="218" fill="#493660">Sep</text>
+<path d="M516 191V173.78q0 -5 5 -5h26q5 0 5 5V191Z" fill="#7134CB"/>
+<text x="534" y="158.78" font-weight="bold" fill="#211439">2</text>
+<text x="534" y="218" fill="#493660">Oct</text>
+<path d="M576 191V162.67000000000002q0 -5 5 -5h26q5 0 5 5V191Z" fill="#7134CB"/>
+<text x="594" y="147.67000000000002" font-weight="bold" fill="#211439">3</text>
+<text x="594" y="218" fill="#493660">Nov</text>
 <path d="M636 191V162.67000000000002q0 -5 5 -5h26q5 0 5 5V191Z" fill="#7134CB"/>
 <text x="654" y="147.67000000000002" font-weight="bold" fill="#211439">3</text>
-<text x="654" y="218" fill="#493660">Nov</text>
-<path d="M696 191V162.67000000000002q0 -5 5 -5h26q5 0 5 5V191Z" fill="url(#stripe)" stroke="#5303B6" stroke-width="1.5"/>
-<text x="714" y="147.67000000000002" font-weight="bold" fill="#211439">3</text>
-<text x="714" y="218" fill="#5303B6">Dec</text>
+<text x="654" y="218" fill="#493660">Dec</text>
+<text x="714" y="181.0" font-weight="bold" fill="#211439">0</text>
+<text x="714" y="218" fill="#5303B6">Jan</text>
 </g></g></svg>

@@ -169,11 +169,11 @@
 <!-- activity:start -->
 ## Активность разработки
 
-янв 2026 – дек 2026 · **213** коммитов · Активные проекты — **22 из 28**
+фев 2026 – янв 2027 · **199** коммитов · Активные проекты — **20 из 28**
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/NGRsoftlab/.github/main/profile/assets/activity/activity-ru-dark.svg?v=b2aa4f49abd2">
-  <img width="100%" src="https://raw.githubusercontent.com/NGRsoftlab/.github/main/profile/assets/activity/activity-ru-light.svg?v=9f9968239e6e" alt="Число активных проектов по месяцам. Данные приведены в таблице ниже.">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/NGRsoftlab/.github/main/profile/assets/activity/activity-ru-dark.svg?v=d18f05e25a73">
+  <img width="100%" src="https://raw.githubusercontent.com/NGRsoftlab/.github/main/profile/assets/activity/activity-ru-light.svg?v=4ad93250a4d8" alt="Число активных проектов по месяцам. Данные приведены в таблице ниже.">
 </picture>
 
 <details>
@@ -183,7 +183,6 @@
 
 | Месяц | Активные проекты | Коммиты |
 | --- | ---: | ---: |
-| янв 2026 | 7 | 14 |
 | фев 2026 | 9 | 10 |
 | мар 2026 | 2 | 8 |
 | апр 2026 | 2 | 5 |
@@ -195,6 +194,7 @@
 | окт 2026 | 2 | 12 |
 | ноя 2026 | 3 | 112 |
 | дек 2026 | 3 | 19 |
+| янв 2027 | 0 | 0 |
 
 </details>
 <!-- activity:end -->
@@ -390,11 +390,11 @@ All linked articles and reviews are in Russian.
 <!-- activity:start -->
 ## Development activity
 
-Jan 2026 – Dec 2026 · **213** commits · **22 of 28** projects updated
+Feb 2026 – Jan 2027 · **199** commits · **20 of 28** projects updated
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/NGRsoftlab/.github/main/profile/assets/activity/activity-en-dark.svg?v=f7fa62740af2">
-  <img width="100%" src="https://raw.githubusercontent.com/NGRsoftlab/.github/main/profile/assets/activity/activity-en-light.svg?v=a10757a031b2" alt="Active projects by month. See the table below for exact counts.">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/NGRsoftlab/.github/main/profile/assets/activity/activity-en-dark.svg?v=9a94ae0b3d7e">
+  <img width="100%" src="https://raw.githubusercontent.com/NGRsoftlab/.github/main/profile/assets/activity/activity-en-light.svg?v=6897c8e9ed9f" alt="Active projects by month. See the table below for exact counts.">
 </picture>
 
 <details>
@@ -404,7 +404,6 @@ A project is active in a month if its default branch contains at least one commi
 
 | Month | Active projects | Commits |
 | --- | ---: | ---: |
-| Jan 2026 | 7 | 14 |
 | Feb 2026 | 9 | 10 |
 | Mar 2026 | 2 | 8 |
 | Apr 2026 | 2 | 5 |
@@ -416,6 +415,7 @@ A project is active in a month if its default branch contains at least one commi
 | Oct 2026 | 2 | 12 |
 | Nov 2026 | 3 | 112 |
 | Dec 2026 | 3 | 19 |
+| Jan 2027 | 0 | 0 |
 
 </details>
 <!-- activity:end -->

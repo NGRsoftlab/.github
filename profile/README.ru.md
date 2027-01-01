@@ -156,11 +156,11 @@
 <!-- activity:start -->
 ## Активность разработки
 
-янв 2026 – дек 2026 · **213** коммитов · Активные проекты — **22 из 28**
+фев 2026 – янв 2027 · **199** коммитов · Активные проекты — **20 из 28**
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/NGRsoftlab/.github/main/profile/assets/activity/activity-ru-dark.svg?v=b2aa4f49abd2">
-  <img width="100%" src="https://raw.githubusercontent.com/NGRsoftlab/.github/main/profile/assets/activity/activity-ru-light.svg?v=9f9968239e6e" alt="Число активных проектов по месяцам. Данные приведены в таблице ниже.">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/NGRsoftlab/.github/main/profile/assets/activity/activity-ru-dark.svg?v=d18f05e25a73">
+  <img width="100%" src="https://raw.githubusercontent.com/NGRsoftlab/.github/main/profile/assets/activity/activity-ru-light.svg?v=4ad93250a4d8" alt="Число активных проектов по месяцам. Данные приведены в таблице ниже.">
 </picture>
 
 <details>
@@ -170,7 +170,6 @@
 
 | Месяц | Активные проекты | Коммиты |
 | --- | ---: | ---: |
-| янв 2026 | 7 | 14 |
 | фев 2026 | 9 | 10 |
 | мар 2026 | 2 | 8 |
 | апр 2026 | 2 | 5 |
@@ -182,6 +181,7 @@
 | окт 2026 | 2 | 12 |
 | ноя 2026 | 3 | 112 |
 | дек 2026 | 3 | 19 |
+| янв 2027 | 0 | 0 |
 
 </details>
 <!-- activity:end -->
